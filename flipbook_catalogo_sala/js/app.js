@@ -10,7 +10,7 @@
   // en blanco que no existen en el PDF: una a la izquierda de la portada (índice 0,
   // nunca visible: la portada la anima .cover-sequence) y otra a la izquierda de
   // la contraportada, que en doble página se oculta y la contraportada se centra.
-  const V = '20261207c'; // al cambiar páginas, subir: /pages/* se cachea como immutable
+  const V = '20261210a'; // al cambiar páginas, subir: /pages/* se cachea como immutable
   const pageFile = (n) => `pages/page-${String(n).padStart(2, '0')}.webp?v=${V}`;
   const interior = Array.from({ length: PDF_TOTAL_PAGES - 1 }, (_, i) => i + 1); // 1…49
   const pageImages = [`pages/blank.webp?v=${V}`, ...interior.map(pageFile), `pages/blank.webp?v=${V}`, pageFile(PDF_TOTAL_PAGES)];
