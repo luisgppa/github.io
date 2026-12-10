@@ -9,7 +9,7 @@
   // portada sola, 2-3 … 16-17 y Biografía + Currículum (18-19) juntas al final.
   const sourcePageNumbers = Array.from({ length: PDF_TOTAL_PAGES }, (_, index) => index + 1);
   const pageImages = sourcePageNumbers.map((pageNumber) =>
-    `pages/page-${String(pageNumber).padStart(2, '0')}.webp?v=20261210a`
+    `pages/page-${String(pageNumber).padStart(2, '0')}.webp?v=20261210b`
   );
   const BOOK_PAGE_COUNT = pageImages.length;
 
