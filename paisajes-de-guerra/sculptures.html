@@ -201,8 +201,6 @@
             max-height: 70vh;
             width: auto;
             height: auto;
-            background: #f4f1ec;
-            padding: 24px;
         }
 
         .modal-info {
@@ -355,6 +353,16 @@
 <script>(function(){try{var q=location.search;if(/[?&]sinestadisticas(?:[=&]|$)/.test(q))localStorage.setItem('lgp-sin-estadisticas','1');if(/[?&]conestadisticas(?:[=&]|$)/.test(q))localStorage.removeItem('lgp-sin-estadisticas');if(localStorage.getItem('lgp-sin-estadisticas'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "ba10a27b16894cfb8f6bfe64a823ceec"}');document.head.appendChild(s)})();</script>
 <!-- End Cloudflare Web Analytics -->
 <link href="galerias.css" rel="stylesheet"/>
+  <style>
+    /* Esculturas: ficha ampliada en crema, sin recuadro (imágenes sin fondo) */
+    html body.pdg-galeria .modal { background: #f4f1ec !important; }
+    html body.pdg-galeria .modal img { filter: none !important; background: none !important; padding: 0 !important; }
+    html body.pdg-galeria .modal-info h2 { color: #111111 !important; }
+    html body.pdg-galeria .modal-info .materials { color: #555555 !important; background: none !important; }
+    html body.pdg-galeria .modal-info .description { color: #222222 !important; }
+    html body.pdg-galeria .close-modal { color: #555555 !important; }
+    html body.pdg-galeria .close-modal:hover { color: #9e5a28 !important; }
+  </style>
 </head>
 <body class="pdg-galeria">
 <nav>
