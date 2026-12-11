@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paisajes de guerra · sala en 3D</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paisajes de guerra · sala en 3D">
+<meta property="og:description" content="Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 31 obras de acero, olivo y papel.">
+<meta property="og:image" content="https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/og.jpg">
+<meta property="og:url" content="https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Recorrido en 3D por una sala de exposiciones realista para treinta y una obras: placas, relieves murales, piezas en peana y un libro en vitrina, a escala real, con focos de carril, sombras suaves y suelo de hormigón pulido. Se anda en primera persona con joystick o teclado, se ve la ficha de cada obra al mirarla y se cambia a una planta cenital numerada. Algunas obras se ven con su fotografía y el resto como volúmenes neutros provisionales. Es una maqueta virtual de montaje, parecida a una galería virtual o a un plano de museografía.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, de catálogo de escultor
+   IDEA: la sala de exposiciones real, recorrida antes de colgar
+   PICTURE: la sala en 3D a pantalla completa, con luz de galería y las obras a su medida
+   COLOUR and TYPE: sistema del catálogo de Luis: #f4f1ec, tinta #1f1d1b, acento #9e5a28; Cormorant Garamond + EB Garamond
+   LAYOUT: escena completa; cabecera y vistas arriba, ficha abajo, joystick y plano en las esquinas */
+:root{--ink:#1f1d1b;--mut:#6d665e;--ac:#9e5a28;--pan:rgba(244,241,236,.93);--ln:rgba(31,29,27,.15)}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--ink:light-dark(#1f1d1b,#ece7df);--mut:light-dark(#6d665e,#aaa196);--pan:light-dark(rgba(244,241,236,.93),rgba(26,24,22,.9));--ln:light-dark(rgba(31,29,27,.15),rgba(236,231,223,.18))}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#d8d2c8;color:var(--ink);font:16px/1.45 "EB Garamond",Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pan{background:var(--pan);border:1px solid var(--ln);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.load{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font:italic 500 22px "Cormorant Garamond",Georgia,serif;color:#4a4540}
+.ret{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;transition:opacity .3s}body.pinned .ret{opacity:0}
+.plan .ret{display:none}
+</style>
+<div id="stage"></div>
+<p id="load" class="load">Montando la sala…</p>
+<i class="ret" aria-hidden="true"></i>
+
+<style>
+.top{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 0;display:grid;gap:8px;pointer-events:none}
+.hd{justify-self:start;border-radius:10px;padding:7px 12px 8px;max-width:100%;pointer-events:auto}
+.hd h1{margin:0;font:600 26px/1.05 "Cormorant Garamond",Georgia,serif}
+.hd p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.views{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:1px}
+.views::-webkit-scrollbar{display:none}
+.views button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;font-size:16px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+</style>
+<div class="top">
+  <header class="hd pan"><h1>Paisajes de guerra</h1><p>Sala propuesta · 20 × 9 m · 180 m² · altura 3,6 m · 31 obras</p></header>
+  <nav class="views" id="views" aria-label="Puntos de vista"></nav>
+</div>
+
+<style>
+.card{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));border-radius:12px;padding:9px 14px 11px;opacity:0;transition:opacity .25s;pointer-events:none}
+.card.on{opacity:1}.card.on.pin{pointer-events:auto}
+.card.min .c,.card.min .d,.card.min .f{display:none}
+.card .cx{display:none;margin-top:6px;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(31,29,27,.25);background:none;color:var(--ink);font:15px "EB Garamond",Georgia,serif;cursor:pointer}.card.pin .cx{display:inline-block}
+@media(min-width:761px){.card{left:16px;transform:none;width:min(400px,calc(100% - 220px))}}
+body.touring .hd{display:none}
+.card:not(.pin) p,.card:not(.pin) .cx{display:none}.card:not(.pin){width:auto;max-width:calc(100% - 24px);padding:7px 14px 8px}.card:not(.pin) h2{font-size:21px}
+.card:not(.pin)::after{content:'Haz clic en la obra para ver su ficha';display:block;font-size:13px;color:var(--mut)}.touch .card:not(.pin)::after{content:'Toca la obra para ver su ficha'}
+@media(max-width:760px){.card{bottom:calc(118px + env(safe-area-inset-bottom))}}
+.touch .card{bottom:calc(150px + env(safe-area-inset-bottom))}
+.plan .card{display:none}
+.card small{display:block;font-size:13px;color:var(--ac)}
+.card h2{margin:1px 0 2px;font:italic 500 23px/1.12 "Cormorant Garamond",Georgia,serif}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.card .f{font-size:13px;font-style:italic;margin-top:3px}.card .f:empty{display:none}
+.card .c{font-size:14px;color:var(--ink);margin-top:2px}.card .c:empty{display:none}
+.card .d{font-size:14.5px;line-height:1.35;margin-top:5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.card .d:empty{display:none}
+@media(min-width:761px){.card .d{-webkit-line-clamp:7}}
+.tour{position:fixed;left:12px;right:196px;bottom:calc(20px + env(safe-area-inset-bottom));height:56px;border-radius:28px;display:flex;align-items:center;gap:4px;padding:4px;max-width:520px}
+.tour[hidden]{display:none}body.touring .joy,body.clean .joy{display:none!important}
+@media(max-width:400px){.tour{right:164px}}
+.tour button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.tour button.x2{background:none;color:var(--ink);font-size:24px}
+.tour span{flex:1;min-width:0;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.touring .card{bottom:calc(88px + env(safe-area-inset-bottom))}
+#fade{position:fixed;inset:0;background:#0d0c0b;opacity:0;transition:opacity .28s;pointer-events:none}#fade.on{opacity:1}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.26) 100%)}.plan .vig{display:none}
+.clean .top,.clean .map,.clean .tour{display:none}#ui{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;min-height:44px;padding:0 16px;border-radius:22px;cursor:pointer}.clean #ui{display:block}
+.joy{position:fixed;left:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;display:none;touch-action:none}
+.touch .joy{display:block}.plan .joy{visibility:hidden}
+.joy i{position:absolute;left:33px;top:33px;width:48px;height:48px;border-radius:50%;background:var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.map{position:fixed;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));width:172px;height:86px;border-radius:10px;padding:0;cursor:pointer;overflow:hidden}
+.map canvas{display:block;width:100%;height:100%}
+@media(max-width:400px){.map{width:140px;height:70px}}
+.hint{position:fixed;left:50%;top:58%;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 32px);text-align:center;border-radius:10px;padding:8px 14px;font-size:15px;opacity:0;transition:opacity .4s;pointer-events:none}
+.hint.on{opacity:1}
+.plan .hint{top:auto;bottom:calc(112px + env(safe-area-inset-bottom))}
+</style>
+<i class="vig" aria-hidden="true"></i>
+<aside class="card pan" id="card" aria-live="polite"><small id="cN"></small><h2 id="cT"></h2><p id="cTec"></p><p id="cM"></p><p id="cC" class="c"></p><p id="cD" class="d"></p><p id="cF" class="f"></p><button id="cX" class="cx" type="button">Ficha completa</button></aside>
+<div class="tour pan" id="tour" hidden><button id="tp" aria-label="Obra anterior">‹</button><span id="tl"></span><button id="tn" aria-label="Obra siguiente">›</button><button id="tx" class="x2" aria-label="Salir de la visita guiada">×</button></div>
+<button class="pan" id="ui">Mostrar controles</button>
+<div id="fade"></div>
+<div class="joy pan" id="joy" aria-hidden="true"><i></i></div>
+<button class="map pan" id="map" aria-label="Ver la planta"><canvas id="mm"></canvas></button>
+<p class="hint pan" id="hint"></p>
+
+<style>
+.info{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(20,18,16,.35)}
+.info[hidden]{display:none}
+.ib{position:relative;width:min(540px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;padding:18px 20px 20px;-webkit-user-select:text;user-select:text}
+.ib h2{margin:0 40px 6px 0;font:600 30px/1.05 "Cormorant Garamond",Georgia,serif}
+.ib h3{margin:14px 0 2px;font:600 17px/1.25 "EB Garamond",Georgia,serif}
+.ib p{margin:4px 0;font-size:16px}
+.ib .n{color:var(--mut);font-size:15px;margin-top:12px}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer}
+</style>
+<div class="info" id="info" hidden role="dialog" aria-modal="true" aria-labelledby="ih">
+  <div class="ib pan">
+    <button class="x" id="ix" aria-label="Cerrar">×</button>
+    <h2 id="ih">Programa de la sala</h2>
+    <p>Planta única de 20 × 9 m (180 m²) y 3,6 m de altura libre. Tres espacios encadenados en serpentín y una cámara final, con entrada y salida separadas: el recorrido solo puede hacerse en el orden de la ficha.</p>
+    <h3>A · Prólogo y Ámbito I — 8 × 9 m, 72 m²</h3>
+    <p>Las dos impresiones junto a la entrada; las siete placas en línea en la pared del fondo, a 83 cm entre ejes; <i>Cenizas y silencio</i> en el tabique, con el poema del olivo en vinilo a su lado; <i>Franja de Gaza</i> y <i>En pie</i> en díptico, en dos peanas a 90 cm entre ejes, frente a las impresiones del Prólogo.</p>
+    <h3>B · Ámbito II — 5 × 9 m, 45 m²</h3>
+    <p>Los cinco relieves seguidos en una pared de 7,2 m, con 70 cm libres entre piezas, y un banco a 2,4 m de ellos. En el extremo norte, antes de pasar a la sala C, <i>La memoria del olivo</i> en peana, de cara a quien recorre la sala.</p>
+    <h3>C · Ámbito III — 7 × 9 m, 63 m² con la cámara</h3>
+    <p>Diez placas en dos paredes enfrentadas, a 1 m entre ejes; <i>Minab</i> y <i>Genocidio</i> en peana sobre el eje central. Paredes blancas y la misma luz neutra dirigida que el resto de la sala.</p>
+    <h3>Cámara · Epílogo — 2,9 × 3,1 m</h3>
+    <p>El libro desplegado en zigzag dentro de una vitrina de 150 × 42 cm, paredes y techo en negro mate y luz baja y difusa sobre toda la vitrina, por conservación del papel. Enfrente, en la pared este, una pantalla de 43 pulgadas con el vídeo del libro, el único sonido de la sala. Salida directa al exterior.</p>
+    <h3>Montaje e iluminación</h3>
+    <p>Centro de las obras murales a 150 cm del suelo (<i>Cenizas y silencio</i>, a 145). Cartela a la derecha de cada pieza, a 127 cm. Un foco de carril por obra, a 1,15 m de la pared. Hacen falta unos 19 m lineales de tabique.</p>
+    <p class="n">Simulación de una sala ideal, no del espacio definitivo. Las obras murales, el libro y las impresiones se muestran con su fotografía. Las cinco piezas en peana son modelos 3D aproximados, generados a partir de fotografías: la forma general es fiel, pero los lados que no salían en las fotos los ha completado el programa.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const touch=matchMedia('(pointer:coarse)').matches;
+if(touch)document.body.classList.add('touch');
+const fontsReady=document.fonts?Promise.race([Promise.all(['600 40px "Cormorant Garamond"','italic 600 24px "Cormorant Garamond"','400 16px "EB Garamond"','italic 400 16px "EB Garamond"'].map(f=>document.fonts.load(f))).catch(()=>0),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+if(!window.THREE)$('#load').textContent='No se pudo cargar el motor 3D. Comprueba la conexión y vuelve a abrir la página.';
+else fontsReady.then(()=>{try{build()}catch(err){$('#load').textContent='Error al montar la sala: '+err.message;console.error(err)}});
+
+function build(){
+const T=THREE,W=20,D=9,H=3.6,PI=Math.PI;
+const PL='Acero reciclado sobre metacrilato',PR='Diseño digital, papel fotográfico',AR='Acero reciclado';
+const pl=(n,a,t,y)=>[n,a,t,PL,'43 × 33 × 4','1,6–2,4',y,'Mural',43,33,4];
+// [n.º, ámbito, obra, técnica, medidas, kg, año, montaje, alto, ancho, fondo]
+const O=[
+[1,'Prólogo','2523',PR,'70 × 50','—',2023,'Mural',70,50,3],
+[2,'Prólogo','Alzan el vuelo',PR,'70 × 50','—',2023,'Mural',70,50,3],
+pl(3,'I','Rafah',2025),pl(4,'I','Campo de refugiados de Jabalia',2025),pl(5,'I','Puerto de Reni',2025),pl(6,'I','Puente de Irpín',2025),pl(7,'I','Central eléctrica de Trypilska',2025),pl(8,'I','Vasylivka: tierra en disputa',2025),pl(9,'I','Heridas y cicatrices',2025),
+[10,'I','Cenizas y silencio','Olivo y hierro corrugado','120 × 77 × 23','9,0',2026,'Mural',120,77,23],
+[11,'I','Franja de Gaza','Haya y grapas de hierro','66 × Ø 15','3,6',2024,'Peana',66,15,15],
+[12,'II','La memoria del olivo','Olivo, acero y hierro corrugado','50 × 45 × 15','5,8',2026,'Peana',50,45,15],
+[13,'II','Tensión',AR,'76 × 64 × 11','3,6',2025,'Mural',76,64,11],
+[14,'II','Epicentro',AR,'76 × 58 × 7','2,7',2025,'Mural',76,58,7],
+[15,'II','Suturas',AR,'76 × 64 × 6','3,4',2025,'Mural',76,64,6],
+[16,'II','Olvido',AR,'76 × 64 × 9','4,2',2025,'Mural',76,64,9],
+[17,'II','Espera','Acero reciclado, clavos, alambre de espino y madera contrachapada','76 × 64 × 12','3,8',2026,'Mural',76,64,12],
+pl(18,'III','Atrapados: sin salida',2025),pl(19,'III','El hambre como arma de guerra I',2025),pl(20,'III','El hambre como arma de guerra II',2025),pl(21,'III','El duelo',2025),pl(22,'III','Víctimas',2025),pl(23,'III','Heridas II',2025),pl(24,'III','Jugando entre ruinas',2026),pl(25,'III','Cuaderno de Amal',2026),
+[26,'III','Minab','Acero inoxidable reciclado y olivo','59 × 50 × 17','7,6',2026,'Peana',59,50,17],
+pl(27,'III','Press',2026),
+[28,'III','Genocidio','Olivo, hierro y mármol','63 × 36 × 38','4,8',2025,'Peana',63,36,38],
+pl(29,'III','El regreso',2026),
+[30,'Epílogo','Aquí había una ciudad. Gaza','Libro de artista, papel 250 g/m²','14 × 30','0,4',2026,'Vitrina',14,30,2],
+[31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','—',2026,'Peana',80,17,13]
+];
+const byN=n=>O[n-1],pad=n=>String(n).padStart(2,'0');
+// fotos de obra, tal cual: la foto entera es el tablero de la pieza. lay: capas en relieve sacadas de la misma foto [archivo, n.º de capas, altura sobre el tablero, tono del canto]
+const FOTO={
+10:{f:'obras/10.webp',side:0x2a2826,lay:[['obras/10r.webp',2,.03,0x4a3426],['obras/10w.webp',24,.19,0x8d6743]]},
+13:{f:'obras/13.webp',side:0xebebea,lay:[['obras/13r.webp',16,.07,0x5d5852]]},
+14:{f:'obras/14.webp',side:0xebebea,ar:.855,lay:[['obras/14r.webp',7,.035,0x4a3a31]]},
+15:{f:'obras/15.webp',side:0xebebea,lay:[['obras/15r.webp',4,.025,0x8f8580]]},
+16:{f:'obras/16.webp',side:0xebebea,lay:[['obras/16r.webp',9,.055,0x8a847c]]},
+17:{f:'obras/17.webp',side:0xebebea,lay:[['obras/17r.webp',16,.08,0x3a3633]]},
+1:{f:'obras/01.webp',bt:.03,side:0xeeeeea},2:{f:'obras/02.webp',bt:.03,side:0xeeeeea}};
+// placas enmarcadas: fondo blanco con la foto, relieve separado del fondo y marco por delante
+for(const n of [3,4,5,6,7,8,9,18,19,20,21,22,23,24,25,27,29]){const s=pad(n);FOTO[n]=Object.assign({f:`obras/${s}.webp`,bt:.008,side:0x161616,frame:.011,lay:[[`obras/${s}r.webp`,6,.022,0x3a3633]]},FOTO[n])}
+// del dosier: [coordenadas, texto de la obra]
+const MC='Múltiples coordenadas',DOS={
+1:['','Niños muertos en Gaza en las primeras semanas de la guerra, según el Ministerio de Salud de Gaza. El fondo lo forman sus nombres y edades.'],
+2:['','Los nombres y las edades de niños de Gaza, sobre fotografías tomadas por el artista en Auschwitz-Birkenau en agosto de 2023.'],
+3:['31.2967° N, 34.2439° E','El último paso de salida hacia Egipto. Imagen: campamento de refugiados de Rafah, 18 de agosto de 2024 (Planet Labs PBC / Reuters).'],
+4:['31.5390° N, 34.4926° E','Bombardeo aéreo israelí contra varios bloques de viviendas, 1 de noviembre de 2023: entre 86 y 90 civiles muertos, al menos 30 de ellos menores (Airwars). Imagen: Maxar Technologies.'],
+5:['45.4280° N, 28.2862° E','Puerto de grano en el Danubio, bombardeado entre julio y septiembre de 2023 tras la suspensión del acuerdo de cereales del mar Negro. Imagen: Planet Labs PBC / BBC Verify, 28 de agosto y 6 de septiembre de 2023.'],
+6:['50.5196° N, 30.2397° E','Volado por las fuerzas ucranianas en marzo de 2022 para frenar el avance ruso hacia Kiev; miles de civiles huyeron bajo sus restos. Imagen: Maxar Technologies, marzo de 2022.'],
+7:['50.133377° N, 30.746670° E','La mayor central térmica de la región de Kiev, inutilizada por un ataque con misiles el 11 de abril de 2024 y atacada de nuevo en septiembre y noviembre de 2025. Imagen: Maxar Technologies, vía Esri World Imagery Wayback, 9 de julio de 2024.'],
+8:['47.436° N, 35.271° E','Trincheras y defensas en Zaporiyia: un frente que no se mueve. Imagen: Maxar Technologies / Reuters, 4 de marzo de 2023.'],
+9:['31.4639° N, 34.3763° E · 48.38° N, 31.17° E','Gaza: la carretera Al-Rashid, por la que cientos de miles de desplazados volvieron al norte el 27 de enero de 2025. Ucrania: con dos decimales, el centro del país, no un edificio. Imagen: Omar Isshaq (Informe IRDNA 2025, Banco Mundial–ONU).'],
+10:['','Al-Mughayyir (Cisjordania), agosto de 2025: el ejército israelí arrancó 10000 olivos.'],
+11:['','La primera escultura del proyecto: un tronco de haya ceñido con grapas de hierro. Cada grapa es un límite más.'],
+12:['','Hierro corrugado que atraviesa el olivo. Arrancar olivos es destruir la memoria de un pueblo.'],
+13:['','La tensión contenida antes del estallido.'],14:['','El momento del colapso.'],15:['','La convivencia con heridas abiertas.'],16:['','El silencio que no es resolución.'],
+17:['','La guerra que dejamos de mirar no termina: se pone en camino.'],
+18:['31.42° N, 34.33° E','La Franja de Gaza: 365 km² y unos 2,3 millones de personas sin salida por tierra ni por mar. Con dos decimales, la coordenada señala el centro del territorio. Imagen: UNOSAT / UNITAR.'],
+19:['31.2967° N, 34.2439° E','En marzo de 2024, más del 90 % de la población de Gaza sufría inseguridad alimentaria aguda (IPC). Imagen: Shaima, 8 años, espera alimentos en Rafah, al sur de la Franja de Gaza, diciembre de 2023 (Abed Zagout / UNICEF).'],
+20:[MC,'El artículo 54 del Protocolo I de los Convenios de Ginebra prohíbe desde 1977 utilizar el hambre como método de guerra.'],
+21:['31.3471° N, 34.2930° E','Khan Younis, 17 de octubre de 2023: en la morgue del Hospital Nasser, Inas Abu Maamar sostiene el cuerpo de su sobrina Saly, de cinco años, muerta con su madre y su hermana cuando un misil alcanzó su casa. Imagen: Mohammed Salem / Reuters, World Press Photo del Año 2024.'],
+22:[MC,'La muerte convertida en cifra, en Gaza y en Ucrania. Imagen: cuerpos amortajados con el nombre escrito en árabe, Rafah, 16 de octubre de 2023 (Said Khatib / AFP).'],
+23:['50.5489° N, 30.2061° E','Bucha (Ucrania): fosa común junto a la iglesia de San Andrés, 31 de marzo de 2022. Imagen: Maxar Technologies, vía Google Earth.'],
+24:[MC,'Niños que siguen jugando entre los escombros, en cualquier lugar de Gaza y de Ucrania. Imagen: Universidad Islámica de Gaza, 18 de abril de 2026 (Saeed Jaras / Middle East Images / AFP).'],
+25:['31.535802° N, 34.466236° E','Escuela Hamama, Sheikh Radwan (Ciudad de Gaza), 3 de agosto de 2024: las siguientes bombas cayeron mientras rescataban a los heridos de la primera (Airwars). Amal significa «esperanza»: es un nombre posible, no comprobado.'],
+26:['27.109833° N, 57.084475° E','Escuela de niñas Shajareh Tayyebeh, Minab (Irán), 28 de febrero de 2026. 180 marcas soldadas: la cifra que circulaba los días siguientes al ataque. Después se confirmaron 156.'],
+27:['31.4783° N, 34.4206° E','Netzarim (Gaza), 21 de enero de 2026: un dron israelí mata a tres periodistas que documentaban campamentos para desplazados. Entre 242 y 249 periodistas muertos en Gaza desde octubre de 2023 (ONU, CPJ). Imagen: Mohamed El Saife / CBC News.'],
+28:['','Olivo y ferralla sobre mármol, el material de las lápidas.'],
+29:[MC,'Volver a casas que ya son escombros, en Gaza y en Ucrania. Imagen: vista aérea de Gaza, 30 de julio de 2025 (Heidi Levine / The Washington Post).'],
+30:['','El formato desplegable convierte la lectura en un recorrido por los restos de una ciudad.'],
+31:['','Desde el alto el fuego de octubre de 2025, la línea amarilla parte Gaza en dos. En noviembre de 2026, el 65 % de la Franja es de acceso restringido (OCHA). En el resto, hacinada, la gente sigue en pie.']};
+const QR=['111111100101000000111101001111111','100000100101100110101110101000001','101110101111001110000111101011101','101110101111000000100011101011101','101110101000011110001111001011101','100000101000011001110100001000001','111111101010101010101010101111111','000000001010001010011110000000000','101111100111111001010010001111100','000110010010111011111101001101111','001100101101011111000000111010110','011100000001110011101101010011110','010110111100001010011011010111001','111001011000010101100011001100111','100001110100010110101110011011010','010100010010000100000101011101100','110010100101100101000010110110001','010000000000111010111101001101101','110010110111100110101000010110110','010000010001011000000101000111110','100100111001100100100011110011000','100110001010011111001101001000101','101111101111000001010110011001110','101100000101011010011110000001110','100100110011000001010011111110000','000000001001011011011110100010101','111111100101110101000101101010110','100000101011001011100111100011100','101110101000010010000000111111000','101110101111111100100001010010011','101110101010001111101001101100000','100000100010010100011100010011100','111111101010001101111010110100010'];
+const dims=o=>{const h=o[8]/100,p=FOTO[o[0]];return[h,p&&p.ar?h*p.ar:o[9]/100,o[10]/100]};
+
+// ---------- motor y luz de galería ----------
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+$('#stage').appendChild(renderer.domElement);
+const C=h=>new T.Color(h).convertSRGBToLinear();
+const scene=new T.Scene();scene.background=C(0xd8d2c8);
+const env=!!T.RoomEnvironment;
+if(env){const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}
+scene.add(new T.HemisphereLight(0xffffff,C(0x8a8178),env?.3:1.1));
+const dl=new T.DirectionalLight(0xfff2e2,env?.35:.6);dl.position.set(-4,10,-2);scene.add(dl);
+const cam=new T.PerspectiveCamera(62,1,.05,300);cam.rotation.order='YXZ';
+
+// ---------- texturas ----------
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+function cv(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=aniso;return t}
+function noise(g,w,h,r,n,a,lo,hi){for(let i=0;i<n;i++){const v=lo+r()*(hi-lo)|0;g.fillStyle=`rgba(${v},${v},${v},${a})`;g.fillRect(r()*w,r()*h,1+r()*3,1+r()*3)}}
+function grain(g,w,h,r,base,dk,lt,n){g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.strokeStyle=r()<.55?dk:lt;g.lineWidth=1+r()*3;g.beginPath();let x=r()*w;g.moveTo(x,0);for(let y=0;y<=h+16;y+=16){x+=(r()-.5)*7;g.lineTo(x,y)}g.stroke()}}
+const woodT=(s,base)=>cv(256,256,(g,w,h)=>{const r=rng(s);grain(g,w,h,r,base||'#86663f','rgba(62,42,24,.4)','rgba(185,150,105,.28)',48)});
+// volúmenes neutros: material genérico, sin inventar la imagen de la obra
+const plateT=cv(256,334,(g,w,h)=>{const r=rng(5),gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#e3e7e8');gr.addColorStop(1,'#c9d0d2');g.fillStyle=gr;g.fillRect(0,0,w,h);const m=22;g.fillStyle='#5b5753';g.fillRect(m,m,w-2*m,h-2*m);g.save();g.beginPath();g.rect(m,m,w-2*m,h-2*m);g.clip();noise(g,w,h,r,1400,.18,40,150);for(let y=m;y<h-m;y+=2){g.fillStyle=`rgba(255,255,255,${r()*.05})`;g.fillRect(m,y,w-2*m,1)}g.restore()});
+const steelT=s=>cv(256,304,(g,w,h)=>{const r=rng(s*31+7);g.fillStyle='#5f5751';g.fillRect(0,0,w,h);noise(g,w,h,r,2200,.16,30,170);for(let y=0;y<h;y+=2){g.fillStyle=`rgba(255,255,255,${r()*.04})`;g.fillRect(0,y,w,1)}});
+const printT=cv(256,358,(g,w,h)=>{const m=18;g.fillStyle='#f6f4f0';g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,m,0,h-m);gr.addColorStop(0,'#827b73');gr.addColorStop(1,'#9b948b');g.fillStyle=gr;g.fillRect(m,m,w-2*m,h-2*m)});
+const beechT=cv(256,512,(g,w,h)=>{const r=rng(11);grain(g,w,h,r,'#c8a477','rgba(120,86,50,.3)','rgba(235,205,160,.3)',40);g.fillStyle='rgba(47,43,40,.8)';for(let y=12;y<h;y+=14)for(let x=(y/14%2)*8;x<w;x+=18)if(r()<.8)g.fillRect(x,y,10,2.5)});
+const inoxT=cv(256,300,(g,w,h)=>{const r=rng(26);g.fillStyle='#a7acaf';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle=r()<.5?'rgba(255,255,255,.16)':'rgba(60,64,68,.12)';g.fillRect(0,r()*h,w,1)}});
+const genoT=cv(256,400,(g,w,h)=>{const r=rng(28);grain(g,w,h,r,'#6f5236','rgba(45,30,18,.5)','rgba(160,125,85,.26)',50);g.fillStyle='rgba(38,36,35,.85)';g.fillRect(0,h*.3,w,10);g.fillRect(0,h*.62,w,10)});
+const marbleT=cv(256,128,(g,w,h)=>{const r=rng(5);g.fillStyle='#eeebe6';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,118,115,.3)';for(let i=0;i<9;i++){g.lineWidth=.5+r()*1.5;g.beginPath();let x=r()*w,y=0;g.moveTo(x,y);while(y<h){x+=(r()-.5)*40;y+=10;g.lineTo(x,y)}g.stroke()}});
+const bookT=cv(300,140,(g,w,h)=>{g.fillStyle='#f2eee6';g.fillRect(0,0,w,h);g.fillStyle='#d2ccc1';g.fillRect(w/2-1,0,2,h);g.fillStyle='#a9a299';for(let p=0;p<2;p++)for(let l=0;l<9;l++)g.fillRect(p*w/2+16,18+l*12,(w/2-32)*(l%4===3?.6:1),3)});
+function wrap(g,t,x,y,mw,lh,max){const ws=t.split(' ');let l='',n=0;for(const wd of ws){const tt=l?l+' '+wd:wd;if(l&&g.measureText(tt).width>mw&&n<max-1){g.fillText(l,x,y+n*lh);n++;l=wd}else l=tt}g.fillText(l,x,y+n*lh);return n+1}
+function drawQR(g,x,y,sz,col){const n=QR.length,c=sz/n;g.fillStyle=col;for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(QR[r][k]==='1')g.fillRect(x+k*c,y+r*c,c+.4,c+.4)}
+const cartT=(o,dk)=>cv(512,320,(g,w,h)=>{const bg=dk?'#262422':'#fbfaf7',ink=dk?'#ece6dc':'#1f1d1b',mut=dk?'rgba(236,230,220,.7)':'rgba(31,29,27,.66)',m=22,tw=w-150-m;g.fillStyle=bg;g.fillRect(0,0,w,h);
+  g.fillStyle=mut;g.font='500 19px "EB Garamond",Georgia,serif';g.fillText(pad(o[0])+'  ·  Luis González Palacios',m,40);
+  g.fillStyle=ink;g.font='italic 600 36px "Cormorant Garamond",Georgia,serif';let y=82;y+=wrap(g,o[2],m,y,tw,34,2)*34;
+  g.font='19px "EB Garamond",Georgia,serif';g.fillStyle=ink;y+=wrap(g,o[6]+' · '+o[3],m,y,tw,24,3)*24;g.fillText(o[4]+' cm',m,y);y+=24;
+  const cc=(DOS[o[0]]||[''])[0];if(cc){g.fillStyle=mut;g.font='17px "EB Garamond",Georgia,serif';wrap(g,cc,m,y+4,tw,21,2)}
+  g.fillStyle='#fff';g.fillRect(w-140,h-140,124,124);drawQR(g,w-133,h-133,110,'#111')});
+function layoutWall(g,sp,dk,w,draw){const ink=dk?'rgba(236,231,223,.94)':'rgba(31,29,27,.92)',mut=dk?'rgba(236,231,223,.62)':'rgba(31,29,27,.6)',m=44;let y=m*.6;
+  const F_={big:['600 104px "Cormorant Garamond",Georgia,serif',ink,108],sub:['italic 500 46px "Cormorant Garamond",Georgia,serif',ink,54],kick:['500 27px "EB Garamond",Georgia,serif',mut,38],h:['600 68px "Cormorant Garamond",Georgia,serif',ink,74],p:['31px "EB Garamond",Georgia,serif',ink,43],b:['27px "EB Garamond",Georgia,serif',ink,38],q:['italic 34px "EB Garamond",Georgia,serif',ink,45],r:['25px "EB Garamond",Georgia,serif',mut,34]};
+  for(const [k,t] of sp){if(k==='sp'){y+=t;continue}if(k==='rule'){if(draw){g.fillStyle=dk?'rgba(236,231,223,.45)':'rgba(158,90,40,.85)';g.fillRect(m,y+14,130,3)}y+=36;continue}
+    const [font,col,lh]=F_[k];g.font=font;g.fillStyle=col;const txt=k==='kick'?t.toUpperCase():t;
+    if(draw)y+=wrap(g,txt,m,y+lh*.78,w-2*m,lh,40)*lh;else{const ws=txt.split(' ');let l='',n=1;for(const wd of ws){const tt=l?l+' '+wd:wd;if(l&&g.measureText(tt).width>w-2*m){n++;l=wd}else l=tt}y+=n*lh}}
+  return y+m*.6}
+function wallT(sp,dk){const scratch=document.createElement('canvas').getContext('2d'),W_=1024,H_=Math.ceil(layoutWall(scratch,sp,dk,W_,false));return [cv(W_,H_,(g,w,h)=>layoutWall(g,sp,dk,w,true)),H_/W_]}
+const panelT=(hd,dk)=>cv(512,512,(g,w,h)=>{g.fillStyle=dk?'rgba(236,231,223,.92)':'rgba(31,29,27,.9)';g.font='600 64px "Cormorant Garamond",Georgia,serif';g.fillText(hd,24,78);g.globalAlpha=.32;for(let i=0;i<13;i++)g.fillRect(24,126+i*26,(i%5===4?.5:.94)*(w-48),8);g.globalAlpha=.7;g.font='italic 26px "EB Garamond",Georgia,serif';g.fillText('texto de sala',24,h-24)});
+const titleT=cv(1024,256,g=>{g.fillStyle='#2a2725';g.font='600 112px "Cormorant Garamond",Georgia,serif';g.fillText('Paisajes de guerra',36,124);g.fillStyle='#4a443f';g.font='40px "EB Garamond",Georgia,serif';g.fillText('Luis González Palacios · treinta y una obras, 2023–2026',40,196)});
+const numT=n=>cv(64,64,g=>{g.fillStyle='#9e5a28';g.beginPath();g.arc(32,32,29,0,7);g.fill();g.fillStyle='#fff';g.font='600 28px "EB Garamond",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,32,34)});
+const poolT=cv(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,58,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+const softT=cv(128,128,g=>{g.shadowColor='#000';g.shadowBlur=16;g.shadowOffsetX=1000;g.fillStyle='#000';g.fillRect(24-1000,24,80,80)});
+const grad=(stops)=>cv(4,128,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);stops.forEach(([p,a])=>gr.addColorStop(p,`rgba(0,0,0,${a})`));g.fillStyle=gr;g.fillRect(0,0,w,h)});
+const aoWallT=grad([[0,0],[.55,.07],[1,.42]]),aoFloorT=grad([[0,.38],[.4,.1],[1,0]]),aoCeilT=grad([[0,.2],[1,0]]);
+const floorT=(rx,rz)=>{const t=cv(512,512,(g,w,h)=>{const r=rng(3);g.fillStyle='#c9c3b9';g.fillRect(0,0,w,h);for(let i=0;i<14;i++){const x=r()*w,y=r()*h,s=60+r()*160,gr=g.createRadialGradient(x,y,0,x,y,s);gr.addColorStop(0,`rgba(${r()<.5?'255,255,255':'90,85,80'},.07)`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}noise(g,w,h,r,9000,.16,110,230)});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,rz);return t};
+
+// ---------- materiales y arquitectura ----------
+const std=o=>new T.MeshStandardMaterial(Object.assign({roughness:.9,metalness:0},o));
+const bas=o=>new T.MeshBasicMaterial(o);
+const mL=std({color:C(0xe6e2db),roughness:.95}),mD=mL,mK=std({color:C(0x1c1b1a),roughness:.95,envMapIntensity:.1}),mX=std({color:C(0xcdc6bb)}),mTop=bas({color:C(0x2e2b28)});
+const mPeL=std({color:C(0xf1efea),roughness:.8}),mPeD=std({color:C(0x232120),roughness:.8,envMapIntensity:.15}),mBlk=std({color:C(0x1c1b1a),roughness:.5}),mRust=std({color:C(0x4a3b31),roughness:.7,metalness:.3}),mFix=std({color:C(0x1b1a19),roughness:.45,metalness:.4});
+const mEdge=std({color:C(0xd3dadd),roughness:.15}),mInox=std({color:C(0x9da2a5),roughness:.35,metalness:.6}),mLens=bas({color:C(0xfff1d6)});
+const aoW=bas({map:aoWallT,transparent:true,depthWrite:false}),aoF=bas({map:aoFloorT,transparent:true,depthWrite:false}),aoC=bas({map:aoCeilT,transparent:true,depthWrite:false});
+const ray=[],col=[],wallsPlan=[],ceil=[],nums=[],dots=[],rails={},stops={},GEO={};
+const F={E:[1,0],W:[-1,0],N:[0,1],S:[0,-1]},PHI={E:PI/2,W:-PI/2,N:PI,S:0};
+function box(x1,z1,x2,z2,y1,y2,mat,solid){const m=new T.Mesh(new T.BoxGeometry(x2-x1,y2-y1,z2-z1),mat);m.position.set((x1+x2)/2,(y1+y2)/2,-(z1+z2)/2);scene.add(m);if(solid)col.push([x1,z1,x2,z2]);return m}
+function ao(cx,cz,L,f){const [fx,fz]=F[f];
+  const w=new T.Mesh(new T.PlaneGeometry(L,.42),aoW);w.position.set(cx+fx*.003,.21,-(cz+fz*.003));w.rotation.y=PHI[f];scene.add(w);
+  const c=new T.Mesh(new T.PlaneGeometry(L,.3),aoC);c.position.set(cx+fx*.003,H-.15,-(cz+fz*.003));c.rotation.y=PHI[f];scene.add(c);ceil.push(c);
+  const g=new T.Group(),p=new T.Mesh(new T.PlaneGeometry(L,.5),aoF);g.position.set(cx,0,-cz);g.rotation.y=PHI[f];p.rotation.x=-PI/2;p.position.set(0,.004,.25);g.add(p);scene.add(g)}
+// caras de BoxGeometry: este, oeste, arriba, abajo, sur, norte
+function wall(x1,z1,x2,z2,f,y1=0){const d=f.d||mL,m=box(x1,z1,x2,z2,y1,H,[f.e||d,f.w||d,mTop,d,f.s||d,f.n||d],!y1);
+  if(!y1){wallsPlan.push([x1,z1,x2,z2]);ray.push(m);
+    const faces=[['e',x2,(z1+z2)/2,z2-z1,'E'],['w',x1,(z1+z2)/2,z2-z1,'W'],['n',(x1+x2)/2,z2,x2-x1,'N'],['s',(x1+x2)/2,z1,x2-x1,'S']];
+    for(const [k,a,b,L,dir] of faces){const mt=f[k]||d;if(mt===mX||L<.3)continue;if(dir==='E'||dir==='W')ao(a,b,L,dir);else ao(a,b,L,dir)}}
+  return m}
+// muros exteriores (huecos: entrada al sur, salida al norte desde la cámara)
+wall(-.25,-.25,.8,0,{n:mL,d:mX});wall(.8,-.25,2.4,0,{n:mL,d:mX},2.5);wall(2.4,-.25,13,0,{n:mL,d:mX});wall(13,-.25,20.25,0,{n:mD,d:mX});
+wall(-.25,9,13,9.25,{s:mL,d:mX});wall(13,9,17,9.25,{s:mD,d:mX});wall(17,9,18.5,9.25,{s:mK,d:mX});wall(18.5,9,19.6,9.25,{s:mK,d:mX},2.5);wall(19.6,9,20.25,9.25,{s:mK,d:mX});
+wall(-.25,0,0,9,{e:mL,d:mX});wall(20,0,20.25,5.8,{w:mD,d:mX});wall(20,5.8,20.25,9,{w:mK,d:mX});
+// tabiques y cámara
+wall(7.92,2.2,8.08,9,{});
+wall(12.92,0,13.08,7.2,{e:mD});
+wall(16.92,5.8,17.08,9,{e:mK,d:mD});
+wall(17.08,5.72,18.8,5.88,{n:mK,d:mD});wall(18.8,5.72,20,5.88,{n:mK,d:mD},2.5);
+const fl=(x1,z1,x2,z2,y,mat,down)=>{const m=new T.Mesh(new T.PlaneGeometry(x2-x1,z2-z1),mat);m.rotation.x=down?PI/2:-PI/2;m.position.set((x1+x2)/2,y,-(z1+z2)/2);scene.add(m);return m};
+const floors=[fl(0,0,13,9,0,std({map:floorT(3.2,2.2),color:C(0xaaa49b),roughness:.55})),fl(13,0,20,9,0,std({map:floorT(1.75,2.2),color:C(0xaaa49b),roughness:.55})),fl(-40,-40,60,50,-.02,std({color:C(0x9c968c)}))];
+ceil.push(fl(0,0,13,9,H,std({color:C(0xf4f2ee)}),true),fl(13,0,20,9,H,std({color:C(0xf4f2ee)}),true),fl(17.08,5.88,20,9,H-.003,mK,true));
+// banco
+{const wd=std({map:woodT(40,'#6e5338'),roughness:.6});box(10.3,3,10.75,4.6,.38,.45,wd,true);box(10.35,3.1,10.7,3.16,0,.38,mFix,false);box(10.35,4.44,10.7,4.5,0,.38,mFix,false);}
+
+// ---------- luz sobre las obras ----------
+const pm={},poolMat=op=>pm[op]||(pm[op]=bas({map:poolT,color:C(0xffe3bd),transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false}));
+const sm={},softMat=op=>sm[op]||(sm[op]=bas({map:softT,color:0x000000,transparent:true,opacity:op,depthWrite:false}));
+function plane(mat,w,h,x,y,z,f){const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.set(x,y,-z);m.rotation.y=PHI[f];scene.add(m);return m}
+function fplane(mat,sx,sz,x,z,y=.005){const m=new T.Mesh(new T.PlaneGeometry(sx,sz),mat);m.rotation.x=-PI/2;m.position.set(x,y,-z);scene.add(m);return m}
+function fixture(px,pz,tx,ty,tz,key,along){const g=new T.Group(),body=new T.Mesh(new T.CylinderGeometry(.034,.046,.17,14).rotateX(PI/2),mFix),lens=new T.Mesh(new T.CircleGeometry(.03,14),mLens);lens.position.z=.086;g.add(body,lens);g.position.set(px,H-.17,-pz);scene.add(g);g.lookAt(tx,ty,-tz);
+  const st=new T.Mesh(new T.CylinderGeometry(.008,.008,.12,6),mFix);st.position.set(px,H-.08,-pz);scene.add(st);ceil.push(g,st);
+  if(key){(rails[key]=rails[key]||{a:[],px,pz,along}).a.push(along==='x'?px:pz)}}
+function railsBuild(){for(const k in rails){const r=rails[k],lo=Math.min(...r.a)-.5,hi=Math.max(...r.a)+.5;const m=r.along==='x'?box(lo,r.pz-.015,hi,r.pz+.015,H-.035,H,mFix,false):box(r.px-.015,lo,r.px+.015,hi,H-.035,H,mFix,false);ceil.push(m)}}
+function wallLight(x,z,f,w,h,y,dk){const [fx,fz]=F[f];plane(poolMat(dk?.5:.08),w+.9,h+1.2,x+fx*.0025,y+.15,z+fz*.0025,f);
+  const px=x+fx*1.15,pz=z+fz*1.15;fixture(px,pz,x,y,z,f+(f==='E'||f==='W'?x.toFixed(2):z.toFixed(2)),f==='E'||f==='W'?'z':'x')}
+
+// ---------- obras ----------
+function num(n,x,z){const s=new T.Sprite(new T.SpriteMaterial({map:numT(n),depthTest:false}));s.scale.set(.68,.68,1);s.position.set(x,3.2,-z);s.visible=false;s.renderOrder=5;scene.add(s);nums.push(s)}
+const bx=(w,h,d,front,side)=>new T.Mesh(new T.BoxGeometry(w,h,d),[side,side,side,side,front,side]);
+const TL=new T.TextureLoader();
+const v3=new T.Vector3();
+function hdTick(){let busy=false,live=0;for(const e of HD){if(!e.pos){e.pos=new T.Vector3();e.g.getWorldPosition(e.pos)}e.d=cam.position.distanceTo(e.pos);if(e.st===1)busy=true;if(e.st)live++}
+  for(const e of HD)if(e.st===2&&e.d>8){e.front.map=e.lo;for(const L of e.lays){L.fr.map=L.ly.map=L.lo;L.fr.alphaMap=L.ly.alphaMap=null;L.fr.needsUpdate=L.ly.needsUpdate=true}e.front.needsUpdate=true;e.tex.forEach(t=>t.dispose());e.tex=[];e.st=0;live--}
+  if(busy||live>=6||plan)return;let best=null;for(const e of HD)if(!e.st&&e.d<3.5&&(!best||e.d<best.d))best=e;if(!best)return;
+  const e=best;e.st=1;const urls=[e.url,...e.lays.map(L=>L.mask)];let left=urls.length,fail=false;const got=[];
+  urls.forEach((u,i)=>TL.load(u,t=>{got[i]=t;if(--left===0)done()},undefined,()=>{fail=true;if(--left===0)done()}));
+  function done(){if(fail){got.forEach(t=>t&&t.dispose());e.st=3;return}const [rgb,...ms]=got;rgb.encoding=T.sRGBEncoding;rgb.anisotropy=aniso;
+    e.lo=e.front.map;e.front.map=rgb;e.front.needsUpdate=true;e.lays.forEach((L,i)=>{const m=ms[i];m.format=T.LuminanceFormat;m.anisotropy=aniso;m.needsUpdate=true;L.lo=L.fr.map;L.fr.map=L.ly.map=rgb;L.fr.alphaMap=L.ly.alphaMap=m;L.fr.needsUpdate=L.ly.needsUpdate=true});
+    e.tex=got;e.st=2}}
+function photo(url,mats){TL.load(url,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=aniso;mats.forEach(m=>{m.map=t;m.visible=true;m.needsUpdate=true})})}
+const HD=[],PHOTO_TONE=0xf2f2f2;
+function photoWork(o){const p=FOTO[o[0]],[h,w,d]=dims(o),g=new T.Group(),bt=p.bt||.025,z0=-d/2+bt;
+  const front=bas({color:PHOTO_TONE,toneMapped:false}),bd=bx(w,h,bt,front,std({color:C(p.side||0xe9e6e0),roughness:.85}));front.visible=false;bd.position.z=-d/2+bt/2;g.add(bd);photo(p.f,[front]);
+  const hd={g,front,lays:[],url:p.f.replace('obras/','obras/hd/'),st:0,tex:[],pos:null};
+  for(const [url,n,depth,tint] of (p.lay||[])){const fr=bas({alphaTest:.5,alphaToCoverage:true,color:PHOTO_TONE,toneMapped:false}),ly=std({alphaTest:.5,alphaToCoverage:true,color:C(tint),roughness:.9,side:T.DoubleSide});fr.visible=ly.visible=false;
+    for(let k=1;k<=n;k++){const q=new T.Mesh(new T.PlaneGeometry(w,h),k===n?fr:ly);q.position.z=z0+depth*k/n;g.add(q)}photo(url,[fr,ly]);
+    hd.lays.push({fr,ly,mask:url.replace('obras/','obras/hd/').replace(/\.webp$/,'.png')})}
+  HD.push(hd);
+  if(p.frame){const t=p.frame,fd=d-bt,zc=z0+fd/2,mf=std({color:C(0x161616),roughness:.45,metalness:.3});
+    for(const [bw,bh,x,y] of [[w,t,0,h/2-t/2],[w,t,0,-h/2+t/2],[t,h-2*t,-w/2+t/2,0],[t,h-2*t,w/2-t/2,0]]){const b=new T.Mesh(new T.BoxGeometry(bw,bh,fd),mf);b.position.set(x,y,zc);g.add(b)}}
+  g.userData.o=o;return g}
+function makeWork(o){const n=o[0],h=o[8]/100,w=o[9]/100,d=o[10]/100,t=o[3];let m;
+  if(FOTO[n])return photoWork(o);
+  if(t===PL)m=bx(w,h,d,std({map:plateT,roughness:.2}),mEdge);
+  else if(t===PR)m=bx(w,h,d,std({map:printT,roughness:.6}),mBlk);
+  else if(n===10)m=bx(w,h,d,std({map:woodT(10)}),std({map:woodT(11)}));
+  else if(n===11)m=new T.Mesh(new T.CylinderGeometry(w/2,w/2,h,32),std({map:beechT,roughness:.7}));
+  else if(n===12){const wd=std({map:woodT(12,'#7a5a39'),roughness:.7});m=bx(w,h,d,wd,wd)}
+  else if(n===26)m=bx(w,h,d,std({map:inoxT,roughness:.35,metalness:.6}),mInox);
+  else if(n===28){m=new T.Group();const b=new T.Mesh(new T.BoxGeometry(w,.08,d),std({map:marbleT,roughness:.3})),c=new T.Mesh(new T.BoxGeometry(w,h-.08,d),std({map:genoT,roughness:.75}));b.position.y=-h/2+.04;c.position.y=.04;m.add(b,c)}
+  else m=bx(w,h,d,std({map:steelT(n),roughness:.62,metalness:.35}),mRust);
+  m.userData.o=o;return m}
+function mural(n,x,z,f,dk){const o=byN(n),m=makeWork(o),[fx,fz]=F[f],[h,w,d]=dims(o),y=h>1?1.45:1.5,p=FOTO[n];
+  m.position.set(x+fx*(d/2+.012),y,-(z+fz*(d/2+.012)));m.rotation.y=PHI[f];scene.add(m);ray.push(m);
+  {const dy=.015+Math.min(d,.12)*.35;plane(softMat(dk?.6:.42),(w+.03)/.625,(h+.03)/.625,x+fx*.002,y-dy,z+fz*.002,f)}
+  const rx=-fz,rz=fx,k=w/2+.13;plane(std({map:cartT(o,dk),roughness:.8}),.15,.094,x+fx*.004+rx*k,1.27,z+fz*.004+rz*k,f);
+  GEO[n]={x:x+fx*(d+.012),z:z+fz*(d+.012),y,fx,fz,w,h,dmin:Math.max(w,h)<.6?.65:1.0};
+  {const dist=Math.max(1.25,Math.min(2.2,.85+h*1.05));stops[n]={x:x+fx*dist,z:z+fz*dist,yaw:Math.atan2(-fx,-fz),pitch:Math.atan2(y-1.6,dist)*.9}}
+  wallLight(x,z,f,w,h,y,dk);
+  num(n,x+fx*.5,z+fz*.5);dots.push([x+fx*.15,z+fz*.15])}
+function panel(sp,x,z,f,dk,pw=.9){const [fx,fz]=F[f],[t,r]=wallT(sp,dk),ph=pw*r,y=2.0-ph/2;plane(std({map:t,transparent:true,roughness:.9}),pw,ph,x+fx*.004,y,z+fz*.004,f);plane(poolMat(dk?.32:.07),pw+.6,ph+.7,x+fx*.0025,y+.1,z+fz*.0025,f);fixture(x+fx*1.15,z+fz*1.15,x,y,z)}
+const MODEL={11:{url:'obras/3d/franja.glb',s:.957,ry:-PI/2},12:{url:'obras/3d/memoria.glb',s:.704,ry:-PI/2},31:{url:'obras/3d/enpie.glb',s:1.04,ry:0},28:{url:'obras/3d/genocidio.glb',s:.643,ry:-PI/2},26:{url:'obras/3d/minab.glb',s:.601,ry:-PI/2}};
+const gltf=window.THREE&&T.GLTFLoader?new T.GLTFLoader():null;
+function loadModel(n,ph,x,z,f,ph0,m){const M=MODEL[n];if(!M||!gltf)return;
+  gltf.load(M.url,g=>{const o=byN(n),root=new T.Group(),mdl=g.scene;mdl.scale.setScalar(M.s);mdl.rotation.y=M.ry;root.add(mdl);root.rotation.y=PHI[f];root.updateMatrixWorld(true);
+    mdl.traverse(q=>{if(q.isMesh){q.material.envMapIntensity=.9;if(q.material.map)q.material.map.anisotropy=aniso}});
+    const b=new T.Box3().setFromObject(root),c=b.getCenter(new T.Vector3());root.position.set(x-c.x,ph-b.min.y,-z-c.z);
+    root.userData.o=o;scene.add(root);ray.push(root);scene.remove(m);const k=ray.indexOf(m);if(k>=0)ray.splice(k,1);
+    const sz=b.getSize(new T.Vector3());GEO[n].h=sz.y;GEO[n].y=ph+sz.y/2;GEO[n].w=Math.max(sz.x,sz.z);
+    // varillas de acero inoxidable: la IA las dio color madera; por encima del corte se pintan de acero
+    if(M.metalTop){renderer.localClippingEnabled=true;const yc=ph+M.metalTop*sz.y,meshes=[];mdl.traverse(q=>{if(q.isMesh)meshes.push(q)});
+      for(const q of meshes){q.material.clippingPlanes=[new T.Plane(new T.Vector3(0,-1,0),yc)];
+        const q2=new T.Mesh(q.geometry,std({color:0xd3d7da,metalness:1,roughness:.22,normalMap:q.material.normalMap,envMapIntensity:1.4,clippingPlanes:[new T.Plane(new T.Vector3(0,1,0),-yc)]}));
+        q2.position.copy(q.position);q2.quaternion.copy(q.quaternion);q2.scale.copy(q.scale);q.parent.add(q2)}}},undefined,()=>{})}
+function peana(n,x,z,f,ph,pw,pd,dk){const o=byN(n),[fx,fz]=F[f],sx=fx?pd:pw,sz=fx?pw:pd,pe=box(x-sx/2,z-sz/2,x+sx/2,z+sz/2,0,ph,dk?mPeD:mPeL,true);pe.userData.o=o;ray.push(pe);
+  fplane(softMat(.55),(sx+.08)/.625,(sz+.08)/.625,x,z);
+  const m=makeWork(o),h=o[8]/100;m.position.set(x,ph+h/2,-z);m.rotation.y=PHI[f];scene.add(m);ray.push(m);setTimeout(()=>loadModel(n,ph,x,z,f,ph,m),1500);
+  plane(std({map:cartT(o,dk),roughness:.8}),.15,.094,x+fx*(pd/2+.004),ph-.14,z+fz*(pd/2+.004),f);
+  stops[n]={x:x+fx*1.35,z:z+fz*1.35,yaw:Math.atan2(-fx,-fz),pitch:Math.atan2(ph+h/2-1.6,1.35)};GEO[n]={x,z,y:ph+h/2,fx,fz,w:Math.max(o[9],o[10])/100,h,dmin:1.2};
+  fplane(poolMat(dk?.3:.12),2.2,2.2,x,z);
+  fixture(x+fx*1.1,z+fz*1.1,x,ph+h/2,z);
+  num(n,x,z);dots.push([x,z])}
+
+plane(std({map:titleT,transparent:true}),4.4,1.1,5.6,2.25,-.256,'S');
+// A · Prólogo y Ámbito I
+panel([['big','Paisajes de guerra'],['sub','Cartografía, materia y memoria'],['kick','Luis González Palacios'],['rule'],['sp',22],['kick','Prólogo'],['h','El origen de una pregunta'],['sp',6],['b','En agosto de 2023 estuve en Auschwitz-Birkenau. Al volver hice un poema visual con algunas de las fotografías que tomé allí.'],['sp',8],['b','En octubre empezaron los bombardeos sobre Gaza. Morían niños cada día. Lo que había visto en Auschwitz volvió. ¿De qué sirve la memoria del horror si no nos compromete con quienes lo sufren hoy?'],['sp',8],['b','En los registros del Ministerio de Sanidad de Gaza busqué los nombres de los niños muertos. Con ellos hice los dos primeros poemas visuales. En uno están también las fotografías de Auschwitz.']],0,2.1,'E',false,1.3);mural(1,0,3.9,'E');mural(2,0,5.1,'E');panel([['kick','Ámbito I'],['h','Borrar el paisaje'],['rule'],['b','Las imágenes de satélite llegaron por casualidad. En ellas vi cómo las bombas borraban el paisaje, los lugares donde la gente vivía y que no volverán a ser lo que eran. Con ellos desaparecían las personas y su memoria. Quise localizar esos lugares y fijarlos.'],['sp',8],['b','Después miré hacia Ucrania. Es otra guerra, con otras causas. En las dos, la destrucción, la muerte, la huida.'],['sp',8],['b','Las coordenadas acompañan al título. Son la misma notación con la que un misil localiza su objetivo; aquí permiten que cualquiera localice el lugar y lo compruebe.']],0,7.35,'E',false,1.3);
+for(let i=0;i<7;i++)mural(3+i,1.51+i*.83,9,'S');
+mural(10,7.92,5.6,'W');
+peana(11,3.7,4.85,'W',.75,.36,.36);peana(31,3.7,3.95,'W',.67,.32,.32);
+// poema en vinilo, en el tabique, junto a Cenizas y silencio y La memoria del olivo
+panel([['sp',10],['p','Yo era la memoria.'],['p','Guardaba en el tronco los nombres,'],['p','las canciones en la raíz,'],['p','el tiempo de las cosechas'],['p','en la corteza más antigua.'],['p','Vinieron de noche con sus máquinas'],['p','y me arrancaron, a otros'],['p','los amontonaron y prendieron fuego.'],['p','Me cortaron en pedazos,'],['p','quedé disperso entre la tierra y el humo,'],['p','entre el sueño roto de los brotes,'],['p','entre los nombres que nadie pronuncia,'],['p','entre el olor de las cosechas en octubre.'],['p','Y el sol siguió cayendo'],['p','sobre lo que ya no era campo'],['p','sino ceniza.'],['sp',22],['r','Luis González Palacios']],7.92,4.15,'W',false,.72);
+// B · Ámbito II
+panel([['kick','Ámbito II'],['h','La estructura del conflicto'],['rule'],['b','Junto a las piezas que señalan un lugar, el proyecto reúne obras que no lo señalan: la estructura del conflicto en cinco tiempos, los poemas visuales y la madera herida. No documentan un punto del mapa. Dan forma a lo que el mapa no registra.'],['sp',8],['b','El acero, la madera de olivo y los componentes industriales llegan al taller rescatados. Sus cicatrices y oxidaciones entran en la obra. Lo que fue abandonado sostiene lo que corre el riesgo de desaparecer.']],8.08,3.7,'E',false,1.3);
+peana(12,9.5,6.7,'S',1.0,.42,.32);
+[.95,2.26,3.57,4.91,6.25].forEach((z,i)=>mural(13+i,12.92,z,'W'));
+// C · Ámbito III
+panel([['kick','Ámbito III'],['h','Habitar la ausencia'],['rule'],['b','Susan Sontag advirtió que no debería suponerse un «nosotros» cuando miramos el dolor ajeno. Yo no soy ellos. Miro desde el taller, desde una distancia que ninguna soldadura puede cerrar. Pero miro, y negarse a apartar la vista ya es una forma mínima de justicia.'],['sp',8],['b','Frente al dolor ajeno hay tres posiciones: el voyeur, el testigo, el consumidor. Escojo una cuarta: el que recuerda y se sabe deudor.'],['sp',14],['q','Frente a la fugacidad de la noticia, la permanencia de la materia.']],13.08,6.6,'E',false,1.2);
+[5.4,4.4,3.4,2.4,1.4].forEach((z,i)=>mural(18+i,13.08,z,'E'));
+[[23,1],[24,2],[25,3],[27,4],[29,5]].forEach(([n,z])=>mural(n,20,z,'W'));
+peana(26,16.4,3.9,'W',.95,.46,.3);peana(28,16.4,1.9,'W',.85,.5,.5);
+// Cámara · Epílogo
+panel([['kick','Epílogo'],['h','Aquí había una ciudad'],['rule'],['q','Si mi deber es morir'],['q','el tuyo es vivir'],['q','para contar mi historia.'],['r','Refaat Alareer (trad. Maurizio Montipó Spagnoli)'],['sp',18],['p','El formato desplegable convierte la lectura en un recorrido por los restos de una ciudad.']],17.08,7.45,'E',true);
+// pantalla del vídeo del libro: pared este de la cámara, frente al libro (pasa las páginas mientras no haya vídeo)
+const scr=(()=>{const c=document.createElement('canvas');c.width=640;c.height=360;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,640,360);
+  const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const imgs=[];let t0=0,li=-1,ok=false;
+  for(let k=1;k<=28;k++){const im=new Image();im.src=`obras/libro/p${pad(k)}.webp`;imgs.push(im)}
+  const draw=(im,a)=>{if(!im.complete||!im.naturalWidth)return false;const sc=Math.min(600/im.naturalWidth,330/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;g.globalAlpha=a;g.drawImage(im,(640-w)/2,(360-h)/2,w,h);g.globalAlpha=1;return true};
+  return{tx,tick(t){if(!t0)t0=t;const e=(t-t0)/1000,per=6,ph=e%per,i=Math.floor(e/per)%28,f=ph>per-1?ph-(per-1):0;
+    if(i!==li||f>0||!ok){g.fillStyle='#000';g.fillRect(0,0,640,360);ok=draw(imgs[i],1);if(f>0)draw(imgs[(i+1)%28],f);li=i;tx.needsUpdate=true}}}})();
+const scrMat=bas({map:scr.tx,color:0xd4d4d4,toneMapped:false});box(19.955,6.97,20,7.93,1.22,1.78,mBlk,false);const scrMesh=plane(scrMat,.94,.53,19.953,1.5,7.45,'W');
+const scrIco=plane(bas({map:cv(256,256,(g,w,h)=>{g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(w/2,h/2,118,0,2*PI);g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.moveTo(98,70);g.lineTo(98,186);g.lineTo(194,128);g.closePath();g.fill()}),transparent:true,depthWrite:false,toneMapped:false}),.2,.2,19.946,1.5,7.45,'W');scrIco.visible=false;
+// vídeo del libro: suena según lo cerca que estés de la pantalla (muy bajo fuera de la cámara)
+const vid=document.createElement('video');vid.src='obras/libro.mp4';vid.loop=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';
+let vOK=false,soundOn=true,actv=false,sndHint=false,uPause=false;
+vid.addEventListener('playing',()=>{if(!vOK){const vt=new T.VideoTexture(vid);vt.encoding=T.sRGBEncoding;scrMat.map=vt;scrMat.needsUpdate=true;vOK=true}});
+function vidTick(){const inside=px>17.08&&pz>5.88;
+  // solo dentro de la cámara negra: al salir se para, al volver a entrar sigue
+  if(plan||!inside){if(!vid.paused)vid.pause();scrIco.visible=uPause;return}
+  scrIco.visible=uPause;
+  if(vid.paused&&!uPause)vid.play().catch(()=>{});
+  try{vid.volume=1}catch(_){}
+  if(!sndHint){sndHint=true;hint((touch?'Toca':'Haz clic en')+' la pantalla del vídeo para pararlo o ponerlo en marcha.',5500)}
+  if(actv)vid.muted=!soundOn}
+function activate(){actv=true;if(!plan)vidTick()}
+addEventListener('pointerdown',activate,true);addEventListener('keydown',activate,true);
+// señal de salida sobre la puerta de la cámara
+plane(bas({map:cv(256,96,(g,w,h)=>{g.fillStyle='#0b7a3e';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='700 50px Helvetica,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('SALIDA',w/2,h/2+2)}),toneMapped:false}),.4,.15,19.05,2.74,9-.012,'S');
+{const mDoor=std({color:C(0x262524),roughness:.6,metalness:.2,envMapIntensity:.2}),mBar=std({color:C(0xb9b6b0),roughness:.3,metalness:.9});box(18.5,9.02,19.6,9.09,0,2.5,mDoor,true);box(18.6,8.955,19.5,8.985,1.0,1.04,mBar);box(18.62,8.985,18.66,9.02,.99,1.05,mBar);box(19.44,8.985,19.48,9.02,.99,1.05,mBar);box(18.47,8.99,18.5,9.02,0,2.53,mBar);box(19.6,8.99,19.63,9.02,0,2.53,mBar);box(18.47,8.99,19.63,9.02,2.5,2.53,mBar)}
+{// libro en acordeón: 14 hojas de 29,7 × 14 cm en zigzag; cara = páginas 1-14, dorso = 28-15
+  const o=byN(30),x=18.0,z=7.4,L=.297,LH=.14,be=70*PI/180,c=L*Math.cos(be),a=L*Math.sin(be)/2,len=14*c,x1=x-.21,x2=x+.21,z1=z-len/2-.04,z2=z+len/2+.04;
+  const pe=box(x1,z1,x2,z2,0,.95,mPeD,true);pe.userData.o=o;ray.push(pe);fplane(softMat(.6),(x2-x1+.08)/.625,(z2-z1+.08)/.625,x,z);
+  box(x1,z1,x2,z2,.95,1.17,std({color:0xffffff,transparent:true,opacity:.1,roughness:.05,metalness:0,envMapIntensity:1.6,depthWrite:false}),false);
+  const pts=[];for(let k=0;k<=14;k++)pts.push([x+(k%2?-a:a),z-len/2+k*c]);
+  for(let k=0;k<14;k++){const [ax,az]=pts[k],[bx_,bz]=pts[k+1],g=new T.Group();g.position.set((ax+bx_)/2,.95+LH/2+.002,-(az+bz)/2);g.rotation.y=Math.atan2(bz-az,bx_-ax);
+    const mf=std({color:0xffffff,roughness:.9}),mb=std({color:0xffffff,roughness:.9}),f=new T.Mesh(new T.PlaneGeometry(L,LH),mf),b=new T.Mesh(new T.PlaneGeometry(L,LH),mb);
+    mf.visible=mb.visible=false;f.position.z=.0006;b.position.z=-.0006;b.rotation.y=PI;g.add(f,b);g.userData.o=o;scene.add(g);ray.push(g);
+    photo(`obras/libro/p${pad(k+1)}.webp`,[mf]);photo(`obras/libro/p${pad(28-k)}.webp`,[mb])}
+  fplane(bas({color:0x000000,transparent:true,opacity:.62,depthWrite:false}),2.92,3.12,18.54,7.44,.003);fplane(poolMat(.4),(x2-x1)*.9,(z2-z1)*.95,x,z,.953);fplane(poolMat(.22),2.4,2.6,x,z);fixture(x+1,z,x,1.02,z);
+  plane(std({map:cartT(o,true),roughness:.8}),.15,.094,x2+.004,.83,z,'E');num(30,x,z);stops[30]={x:18.85,z:7.4,yaw:-PI/2,pitch:-.55};dots.push([x,z])}
+railsBuild();
+
+// marcador del visitante en la planta
+const mk=new T.Group(),cone=new T.Mesh(new T.ConeGeometry(.32,.8,3),bas({color:C(0xd0702f),depthTest:false}));cone.rotation.x=-PI/2;cone.renderOrder=6;mk.add(cone);mk.visible=false;scene.add(mk);
+
+// ---------- recorrido ----------
+let px=1.7,pz=1.0,yaw=.5,pitch=0,plan=false,pin=null,pinT=0,cur=null,jf=0,js=0,viewOn=true,vx=0,vz=0,bob=0,anim=null,tourI=-1;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=.28;
+function blocked(x,z){if(x<-30||x>50||z<-30||z>40)return true;for(const b of col){const cx=Math.max(b[0],Math.min(x,b[2])),cz=Math.max(b[1],Math.min(z,b[3]));if((x-cx)**2+(z-cz)**2<R*R)return true}return false}
+function moved(){if(viewOn){viewOn=false;mark(plan?'p':-1)}}
+function move(dx,dz){if(!blocked(px+dx,pz))px+=dx;if(!blocked(px,pz+dz))pz+=dz;moved()}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,angD=(a,b)=>{let d=(b-a)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;return d};
+function segClear(x1,z1,x2,z2){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)/.12);for(let i=1;i<=n;i++){const t=i/n;if(blocked(x1+(x2-x1)*t,z1+(z2-z1)*t))return false}return true}
+const fadeEl=$('#fade');
+function travel(to,cb){if(plan)setPlan(false);vx=vz=0;lt.x=to.lens?to.lens.x:0;lt.y=to.lens?to.lens.y:0;const d=Math.hypot(to.x-px,to.z-pz);
+  if(d>11||!segClear(px,pz,to.x,to.z)){anim=null;fadeEl.classList.add('on');setTimeout(()=>{px=to.x;pz=to.z;yaw=to.yaw;pitch=to.pitch;ls.x=lt.x;ls.y=lt.y;lens();cb&&cb();setTimeout(()=>fadeEl.classList.remove('on'),80)},300);return}
+  anim={x:px,z:pz,y:yaw,p:pitch,to,t0:performance.now(),dur:Math.max(700,Math.min(4200,d/1.25*1000+500)),cb}}
+const tourEl=$('#tour');
+function regions(){const W=innerWidth,H=innerHeight,out=[];
+  const top=document.body.classList.contains('clean')?8:$('.top').getBoundingClientRect().bottom+8;
+  const cr=card.classList.contains('on')?card.getBoundingClientRect():null,tb=tourEl.hidden?null:tourEl.getBoundingClientRect();
+  let b=H-8;if(cr)b=Math.min(b,cr.top-8);if(tb)b=Math.min(b,tb.top-8);out.push({l:8,r:W-8,t:top,b});
+  if(cr&&cr.right<W*.62)out.push({l:cr.right+12,r:W-8,t:top,b:H-8});
+  return out.filter(q=>q.r-q.l>80&&q.b-q.t>80)}
+// encuadre como con un objetivo descentrable: de frente a la obra, sin inclinar la cámara (sin deformar el cuadro),
+// y desplazando el centro óptico hasta el hueco libre de la pantalla
+function frameStop(n){const g=GEO[n];if(!g)return stops[n];const H=innerHeight,k=H/(2*Math.tan(baseFov(innerWidth/H)*PI/360)),M=.86,e=1.6;
+  let best=null;
+  for(const q of regions()){let d=Math.max(g.dmin,g.h*k/(M*(q.b-q.t)),g.w*k/(M*(q.r-q.l)));d=Math.min(d,3.6);
+    while(d>.55&&blocked(g.x+g.fx*d,g.z+g.fz*d))d-=.05;
+    const area=(q.r-q.l)*(q.b-q.t);if(!best||d<best.d-.03||(Math.abs(d-best.d)<=.03&&area>best.area))best={d,q,area}}
+  if(!best)return stops[n];const {d,q}=best;
+  return {x:g.x+g.fx*d,z:g.z+g.fz*d,yaw:Math.atan2(-g.fx,-g.fz),pitch:0,lens:{x:(q.l+q.r)/2-innerWidth/2,y:(q.t+q.b)/2-H/2+(g.y-e)/d*k}}}
+function reframe(){if(pin&&GEO[pin[0]]&&!plan){const s=frameStop(pin[0]);if(Math.hypot(s.x-px,s.z-pz)<4)travel(s)}}
+$('#cX').addEventListener('click',e=>{e.stopPropagation();full=!full;card.classList.toggle('min',!full);$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(pin)reframe()});
+$('#cX').addEventListener('pointerdown',e=>e.stopPropagation());
+const TOUR=[1,2,3,4,5,6,7,8,9,10,11,31,13,14,15,16,17,12,18,19,20,21,22,23,24,25,26,27,28,29,30];
+function tourGo(i){const N=TOUR.length;tourI=(i+N)%N;mark(-1);const n=TOUR[tourI],o=byN(n);$('#tl').textContent=(tourI+1)+' / '+N;pin=o;pinT=1e15;cur=null;showCard(o);travel(frameStop(n))}
+function tourOn(on){tourEl.hidden=!on;document.body.classList.toggle('touring',on);if(on)tourGo(tourI<0?0:tourI);else unpin()}
+function unpin(){pin=null;pinT=0;card.classList.remove('pin');document.body.classList.remove('pinned')}
+$('#tp').addEventListener('click',()=>tourGo(tourI-1));$('#tn').addEventListener('click',()=>tourGo(tourI+1));$('#tx').addEventListener('click',()=>tourOn(false));
+$('#ui').addEventListener('click',()=>document.body.classList.remove('clean'));
+
+const V=[['Entrada',1.7,1.0,.5,0],['Prólogo',2.4,3.1,-1.2,0],['Ámbito I',4,5.3,0,.04],['Ámbito II',9.4,3.6,PI/2,0],['Ámbito III',15.1,6.9,2.9,-.04],['Epílogo',19.5,6.3,-.94,-.3],['Fachada',2.2,-4.8,.3,0]];
+const nav=$('#views');
+nav.innerHTML='<button class="pan" data-v="g">Visita guiada</button>'+V.map((v,i)=>`<button class="pan" data-v="${i}" aria-pressed="${i?'false':'true'}">${v[0]}</button>`).join('')+'<button class="pan" data-v="p" aria-pressed="false">Planta</button><button class="pan" data-v="i">Programa</button><button class="pan" data-v="snd">Sonido: sí</button><button class="pan" data-v="fs">Pantalla completa</button><button class="pan" data-v="h">Ocultar controles</button>';
+function mark(i){nav.querySelectorAll('button').forEach(b=>{if(!['i','g','fs','h','snd'].includes(b.dataset.v))b.setAttribute('aria-pressed',String(b.dataset.v===String(i)||(b.dataset.v==='p'&&plan)))})}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='i'){openInfo();return}if(v==='p'){setPlan(!plan);return}
+  if(v==='g'){tourOn(true);return}
+  if(v==='snd'){soundOn=!soundOn;b.textContent=soundOn?'Sonido: sí':'Sonido: no';if(!soundOn)vid.muted=true;else vidTick();return}if(v==='h'){document.body.classList.add('clean');hint('Toca «Mostrar controles» para recuperarlos.',3500);return}
+  if(v==='fs'){const d=document,r=d.documentElement;try{if(d.fullscreenElement)d.exitFullscreen();else{const q=(r.requestFullscreen||r.webkitRequestFullscreen).call(r);q&&q.catch&&q.catch(()=>hint('Este visor no permite la pantalla completa.'))}}catch(_){hint('Este visor no permite la pantalla completa.')}return}
+  const a=V[+v];pin=null;pinT=0;travel({x:a[1],z:a[2],yaw:a[3],pitch:a[4]});mark(+v);viewOn=true});
+
+function baseFov(a){return a>=1?62:Math.min(100,2*Math.atan(Math.tan(29*PI/180)/a)*180/PI)}
+const ls={x:0,y:0},lt={x:0,y:0};let lensOn=false;
+function walkFov(){cam.aspect=innerWidth/innerHeight;cam.fov=baseFov(cam.aspect);lensOn=false;if(cam.view&&cam.view.enabled)cam.clearViewOffset();else cam.updateProjectionMatrix();if(Math.abs(ls.x)>.5||Math.abs(ls.y)>.5)lens()}
+function lens(){if(plan)return;const W=innerWidth,H=innerHeight,ax=Math.abs(ls.x),ay=Math.abs(ls.y);
+  if(ax<.5&&ay<.5){if(lensOn){lensOn=false;cam.aspect=W/H;cam.fov=baseFov(W/H);cam.clearViewOffset()}return}
+  const fw=W+2*ax,fh=H+2*ay;cam.aspect=fw/fh;cam.fov=2*Math.atan(Math.tan(baseFov(W/H)*PI/360)*fh/H)*180/PI;
+  cam.setViewOffset(fw,fh,fw/2-(W/2+ls.x),fh/2-(H/2+ls.y),W,H);lensOn=true}
+function planCam(){const a=cam.aspect,t=Math.tan(25*PI/180),f=Math.max(.45,(innerHeight-(touch?290:270))/innerHeight),L=W/2+.6,S=D/2+.6;cam.fov=50;cam.updateProjectionMatrix();
+  const h=a>=1?Math.max(S/(t*f),L/(t*a)):Math.max(L/(t*f),S/(t*a));cam.position.set(W/2,h+H+.5,-D/2);cam.rotation.set(-PI/2,0,a>=1?0:-PI/2)}
+function setPlan(on){if(on){ls.x=ls.y=lt.x=lt.y=0;lensOn=false;cam.aspect=innerWidth/innerHeight;if(cam.view&&cam.view.enabled)cam.clearViewOffset()}plan=on;document.body.classList.toggle('plan',on);ceil.forEach(c=>c.visible=!on);nums.forEach(s=>s.visible=on);mk.visible=on;if(on){planCam();showCard(null);hint('Toca un punto libre de la planta para entrar ahí.')}else walkFov();mark(on?'p':-1)}
+
+const card=$('#card');
+let full=innerWidth>760;card.classList.toggle('min',!full);
+function showCard(o){if(o===cur)return;cur=o;card.classList.toggle('pin',!!(o&&pin===o));document.body.classList.toggle('pinned',!!(o&&pin===o));$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(!o){card.classList.remove('on');return}const a=o[1];
+  $('#cN').textContent=pad(o[0])+' · '+(a==='Prólogo'||a==='Epílogo'?a:'Ámbito '+a);$('#cT').textContent=o[2];$('#cTec').textContent=o[3];
+  $('#cM').textContent=o[4]+' cm'+(o[5]==='—'?'':' · '+o[5]+' kg')+' · '+o[6]+' · '+o[7];const dd=DOS[o[0]]||['',''];$('#cC').textContent=dd[0];$('#cD').textContent=dd[1];const p=FOTO[o[0]];$('#cF').textContent=p?(p.nota||''):MODEL[o[0]]?'Modelo 3D aproximado, generado a partir de fotos':'';card.classList.add('on')}
+const own=ob=>{while(ob&&!ob.userData.o)ob=ob.parent;return ob?ob.userData.o:null};
+const rc=new T.Raycaster(),v2=new T.Vector2(),c0=new T.Vector2(0,0);
+function gaze(){if(plan||(pin&&performance.now()<pinT))return;if(pin){pin=null;card.classList.remove('pin');document.body.classList.remove('pinned')}rc.setFromCamera(c0,cam);rc.far=4.5;const h=rc.intersectObjects(ray,true)[0];showCard(h?own(h.object):null)}
+function onTap(cx,cy){v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);rc.setFromCamera(v2,cam);
+  if(plan){rc.far=500;const h=rc.intersectObjects(floors,false)[0];if(!h)return;const x=h.point.x,z=-h.point.z;if(blocked(x,z)){hint('Ahí hay un muro o una peana: toca un hueco libre.');return}px=x;pz=z;pitch=0;setPlan(false);return}
+  {rc.far=14;const sh=rc.intersectObject(scrMesh,false)[0],inside=px>17.08&&pz>5.88;
+    if(sh&&(inside||segClear(px,pz,18.75,7.45))){activate();
+      if(!inside){uPause=false;mark(-1);travel({x:18.75,z:7.45,yaw:PI/2,pitch:0});return}
+      uPause=!uPause;if(uPause)vid.pause();else vid.play().catch(()=>{});scrIco.visible=uPause;hint(uPause?'Vídeo en pausa.':'Vídeo en marcha.',1500);return}}
+  rc.far=14;const h=rc.intersectObjects(ray,true)[0],o=h&&own(h.object);if(o){pin=o;pinT=1e15;cur=null;showCard(o);mark(-1);travel(frameStop(o[0]));return}
+  rc.far=14;const fh=rc.intersectObjects(floors,false)[0];if(fh&&(!h||fh.distance<=h.distance+.01)){const x=fh.point.x,z=-fh.point.z;if(blocked(x,z)){hint('Ahí no se puede estar: toca un hueco libre.');return}mark(-1);travel({x,z,yaw:Math.atan2(x-px,z-pz),pitch:0})}}
+
+const hintEl=$('#hint');let hintTimer;
+function hint(t,ms=4500){hintEl.textContent=t;hintEl.classList.add('on');clearTimeout(hintTimer);hintTimer=setTimeout(()=>hintEl.classList.remove('on'),ms)}
+
+// ---------- controles ----------
+const el=renderer.domElement;let drag=null;
+el.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(plan||(!dx&&!dy))return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>9){if(anim){anim.to.yaw=yaw-dx*.005;anim.to.pitch=pitch}if(pin&&tourEl.hidden){pin=null;pinT=0;card.classList.remove('pin');document.body.classList.remove('pinned')}}yaw-=dx*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch+dy*.005));moved()});
+el.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const tap=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<9&&performance.now()-drag.t<450;drag=null;if(tap)onTap(e.clientX,e.clientY)});
+el.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});
+el.addEventListener('wheel',e=>{e.preventDefault();if(plan)return;const s=-Math.sign(e.deltaY)*.35;move(Math.sin(yaw)*s,Math.cos(yaw)*s)},{passive:false});
+const joy=$('#joy'),knob=joy.firstElementChild;let jid=null;
+function jm(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const m=Math.hypot(dx,dy),RR=42;if(m>RR){dx*=RR/m;dy*=RR/m}knob.style.transform=`translate(${dx}px,${dy}px)`;js=dx/RR;jf=-dy/RR}
+joy.addEventListener('pointerdown',e=>{jid=e.pointerId;try{joy.setPointerCapture(jid)}catch(_){}jm(e);e.stopPropagation()});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jm(e)});
+const jend=e=>{if(e.pointerId!==jid)return;jid=null;jf=js=0;knob.style.transform=''};
+joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
+const K={},info=$('#info');
+addEventListener('keydown',e=>{if(e.key==='Escape'){info.hidden=true;return}K[e.code]=true;if(!tourEl.hidden&&(e.code==='BracketRight'||e.code==='PageDown'))tourGo(tourI+1);if(!tourEl.hidden&&(e.code==='BracketLeft'||e.code==='PageUp'))tourGo(tourI-1);if(e.code==='KeyP'&&info.hidden)setPlan(!plan);if(e.code.startsWith('Arrow')&&!(e.target.closest&&e.target.closest('.views')))e.preventDefault()});
+addEventListener('keyup',e=>{K[e.code]=false});addEventListener('blur',()=>{for(const k in K)K[k]=false});
+function openInfo(){info.hidden=false;$('#ix').focus()}
+$('#ix').addEventListener('click',()=>{info.hidden=true});info.addEventListener('click',e=>{if(e.target===info)info.hidden=true});
+$('#map').addEventListener('click',()=>setPlan(!plan));
+
+// ---------- plano pequeño ----------
+const mc=$('#mm'),mg=mc.getContext('2d');
+function drawMap(){const dpr=Math.min(devicePixelRatio||1,2),cw=mc.clientWidth,ch=mc.clientHeight;if(!cw)return;const w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(mc.width!==w||mc.height!==h){mc.width=w;mc.height=h}
+  const p=6*dpr,s=Math.min((w-2*p)/W,(h-2*p)/D),ox=(w-W*s)/2,oy=(h-D*s)/2,X=x=>ox+x*s,Y=z=>oy+(D-z)*s;
+  mg.clearRect(0,0,w,h);mg.fillStyle='#e4ded4';mg.fillRect(X(0),Y(D),13*s,D*s);mg.fillRect(X(13),Y(D),7*s,D*s);
+  mg.fillStyle='#1f1d1b';for(const b of wallsPlan)mg.fillRect(X(b[0]),Y(b[3]),Math.max(1,(b[2]-b[0])*s),Math.max(1,(b[3]-b[1])*s));
+  mg.fillStyle='#b5672d';const r=1.6*dpr;for(const d of dots)mg.fillRect(X(d[0])-r,Y(d[1])-r,2*r,2*r);
+  const x=Math.max(5*dpr,Math.min(w-5*dpr,X(px))),y=Math.max(5*dpr,Math.min(h-5*dpr,Y(pz)));mg.save();mg.translate(x,y);mg.rotate(yaw);mg.fillStyle='#d0702f';mg.strokeStyle='#fff';mg.lineWidth=dpr;mg.beginPath();mg.moveTo(0,-6*dpr);mg.lineTo(4*dpr,4*dpr);mg.lineTo(-4*dpr,4*dpr);mg.closePath();mg.fill();mg.stroke();mg.restore()}
+
+let rzT=0;function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;if(plan)planCam();else walkFov();clearTimeout(rzT);rzT=setTimeout(()=>{if(!tourEl.hidden)reframe()},350)}
+addEventListener('resize',resize);resize();
+
+let last=performance.now(),lastG=0;
+function loop(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  if(!plan){let f=jf+((K.KeyW||K.ArrowUp)?1:0)-((K.KeyS||K.ArrowDown)?1:0),s=js+(K.KeyD?1:0)-(K.KeyA?1:0);const tr=((K.ArrowRight||K.KeyE)?1:0)-((K.ArrowLeft||K.KeyQ)?1:0);
+    if(tr){yaw+=tr*1.6*dt;moved();if(anim)anim.to.yaw+=tr*1.6*dt}
+    const m=Math.hypot(f,s);if(m>1){f/=m;s/=m}
+    let tvx=0,tvz=0;if(m>.05){anim=null;if(pin&&pinT>1e14)unpin();const v=(K.ShiftLeft||K.ShiftRight)?2.6:1.35,sn=Math.sin(yaw),cs=Math.cos(yaw);tvx=(sn*f+cs*s)*v;tvz=(cs*f-sn*s)*v}
+    const kk=Math.min(1,dt*(m>.05?6:9));vx+=(tvx-vx)*kk;vz+=(tvz-vz)*kk;let spd=Math.hypot(vx,vz);
+    if(spd>.01)move(vx*dt,vz*dt);else{vx=vz=0;spd=0}
+    if(anim){const k=Math.min(1,(t-anim.t0)/anim.dur),e=ease(k),ox=px,oz=pz;px=anim.x+(anim.to.x-anim.x)*e;pz=anim.z+(anim.to.z-anim.z)*e;yaw=anim.y+angD(anim.y,anim.to.yaw)*e;pitch=anim.p+(anim.to.pitch-anim.p)*e;spd=Math.hypot(px-ox,pz-oz)/Math.max(dt,.001);if(k>=1){const cb=anim.cb;anim=null;cb&&cb()}}
+    bob+=dt*spd*4.4;const by=calm?0:Math.sin(bob)*.011*Math.min(1,spd/1.2),bx=calm?0:Math.cos(bob*.5)*.006*Math.min(1,spd/1.2);
+    cam.position.set(px+Math.cos(yaw)*bx,1.6+by,-(pz-Math.sin(yaw)*bx));cam.rotation.set(pitch,-yaw,0)}
+  mk.position.set(px,1.2,-pz);mk.rotation.y=-yaw;
+  if(t-lastG>160){lastG=t;gaze();hdTick();vidTick()}
+  if(!plan){if(!pin){lt.x=lt.y=0}const kk2=Math.min(1,dt*4.5),ox=ls.x,oy=ls.y;ls.x+=(lt.x-ls.x)*kk2;ls.y+=(lt.y-ls.y)*kk2;if(Math.abs(ls.x-ox)>.05||Math.abs(ls.y-oy)>.05||(lensOn&&Math.abs(ls.x)<.5&&Math.abs(ls.y)<.5))lens()}
+  if(!plan&&px>17&&pz>5.6&&!vOK)scr.tick(t);
+  drawMap();renderer.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$('#load').remove();
+hint(touch?'Toca el suelo para andar o una obra para acercarte · arrastra para mirar · «Visita guiada» recorre las 31 obras':'Clic en el suelo para andar o en una obra para acercarte · W A S D y arrastrar · «Visita guiada» recorre las 31 obras',8000);
+}
+}
+</script>
+</body>
+</html>
