@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../estilos.css">
   <style>
     .pg-catalogo{display:inline-block;margin-top:36px;font-family:var(--serif-b);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:.5px solid var(--ink);padding:10px 24px;text-decoration:none;transition:background .2s,color .2s}.pg-catalogo:hover{background:var(--ink);color:var(--bg)}
+    .pg-botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.pg-botones .pg-catalogo{margin-top:0}
     :root{--bg:#f4f1ec;--ink:#111111;--ink-2:#555555;--ink-3:#736d66;--oxide:#9e5a28;--border:#d8d4cd;--serif-d:'Cormorant Garamond',Georgia,serif;--serif-b:'EB Garamond',Georgia,serif}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -214,8 +215,11 @@
         No sé qué legitimidad tengo para construir testimonios, pero alguien tiene que fijar las coordenadas antes de que las borren.
       </p>
     </div>
-    <a class="pg-catalogo" href="../flipbook_catalogo_sala/index.html" target="_blank" rel="noopener" data-es="Ver el catálogo de sala" data-en="View the exhibition catalogue (in Spanish)">Ver el catálogo de sala</a>
-    <a class="pg-catalogo" style="margin-left:12px" href="sala-3d/" data-es="Visita la sala en 3D" data-en="Visit the 3D exhibition room">Visita la sala en 3D</a>
+    <div class="pg-botones">
+      <a class="pg-catalogo" href="../flipbook_catalogo_sala/index.html" target="_blank" rel="noopener" data-es="Ver el catálogo de sala" data-en="View the exhibition catalogue (in Spanish)">Ver el catálogo de sala</a>
+      <a class="pg-catalogo" href="sala-3d/" data-es="Visita la sala en 3D" data-en="Visit the 3D exhibition room">Visita la sala en 3D</a>
+      <a class="pg-catalogo" href="../flipbook_dossier_paisajes_de_guerra/" target="_blank" rel="noopener" data-es="Ver el dossier" data-en="View the dossier (in Spanish)">Ver el dossier</a>
+    </div>
     </div>
     <figure class="pg-hero">
       <a href="minab.html"><img src="imagenes/portada-hero.webp" width="520" height="768" fetchpriority="high" alt="Minab — Luis González Palacios. Acero inoxidable reciclado, 2026."></a>
