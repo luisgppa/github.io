@@ -8,7 +8,7 @@
     (() => {
       const refreshMode = () => {
         const touchCapable = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
-        const singlePage = innerWidth <= 720 || (touchCapable && innerWidth <= 1400);
+        const singlePage = innerWidth <= 1600 || (touchCapable && innerWidth <= 1800);
         window.__flipbookForcePortrait = singlePage;
         document.documentElement.classList.toggle('flipbook-single-page', singlePage);
       };
@@ -16,21 +16,21 @@
       refreshMode();
     })();
   </script>
-  <meta name="description" content="Portfolio 2025–2026 de Luis González Palacios. Escultura contemporánea.">
-  <title>Luis González Palacios — Portfolio 2025–2026</title>
-  <meta name="flipbook-build" content="tablet-zoom-20261111c">
-  <link rel="stylesheet" href="css/style.css?v=20261122a">
+  <meta name="description" content="Portfolio de Luis González Palacios: Paisajes de Guerra, Cartografía del movimiento, Ferrum, Ecos del fuego y Tierra. Escultura, ensamblaje y poesía.">
+  <title>Portfolio · Luis González Palacios</title>
+  <meta name="flipbook-build" content="portfolio-20261214b">
+  <link rel="stylesheet" href="css/style.css?v=20261214b">
 </head>
 <body>
   <main class="viewer" aria-label="Portfolio interactivo de Luis González Palacios">
     <header class="toolbar">
       <div class="identity">
         <span class="artist">Luis González Palacios</span>
-        <span class="portfolio-label">Portfolio 2025–2026</span>
+        <span class="portfolio-label">Portfolio</span>
       </div>
 
       <nav class="controls" aria-label="Controles del portfolio">
-        <span class="page-counter" id="pageCounter" aria-live="polite">1 / 19</span>
+        <span class="page-counter" id="pageCounter" aria-live="polite">1 / 14</span>
         <button class="icon-button" id="zoomButton" type="button" aria-label="Ampliar página" title="Ampliar página">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
         </button>
@@ -60,15 +60,15 @@
 
       <div class="cover-sequence" id="coverSequence" aria-label="Portada del portfolio">
         <div class="under-spread" aria-hidden="true">
-          <img class="under-left" src="pages/page-02.webp?v=20261210d" alt="">
-          <img class="under-right" src="pages/page-03.webp?v=20261210d" alt="">
+          <img class="under-left" src="pages/page-02.webp?v=20261214b" alt="">
+          <img class="under-right" src="pages/page-03.webp?v=20261214b" alt="">
         </div>
         <div class="cover-card" id="coverCard">
           <div class="cover-face cover-front">
-            <img src="pages/page-01.webp?v=20261210d" alt="Portada del portfolio de Luis González Palacios" draggable="false">
+            <img src="pages/page-01.webp?v=20261214b" alt="Portada del portfolio de Luis González Palacios" draggable="false">
           </div>
           <div class="cover-face cover-back" aria-hidden="true">
-            <img src="pages/page-02.webp?v=20261210d" alt="" draggable="false">
+            <img src="pages/page-02.webp?v=20261214b" alt="" draggable="false">
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@
   </main>
 
   <noscript>Este portfolio necesita JavaScript para mostrar la animación de paso de página.</noscript>
-  <script src="js/page-flip.browser.js?v=20261122a"></script>
-  <script src="js/app.js?v=20261210d"></script>
+  <script src="js/page-flip.browser.js?v=20261214b"></script>
+  <script src="js/app.js?v=20261214b"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
   --text: #f2f2f2;
   --muted: #9f9f9f;
   --button-hover: rgba(255, 255, 255, 0.10);
-  --page-size: min(calc((100vw - 80px) / 2), calc(100dvh - 138px), 900px);
+  --page-ratio: 0.7071; /* A4 apaisado */
+  --page-size: min(calc((100vw - 80px) / 2), calc((100dvh - 138px) / var(--page-ratio)), 1100px);
 }
 
 * { box-sizing: border-box; }
@@ -104,7 +105,7 @@ img { -webkit-user-drag: none; user-select: none; }
   left: 50%;
   top: 50%;
   width: calc(var(--page-size) * 2);
-  height: var(--page-size);
+  height: calc(var(--page-size) * var(--page-ratio));
   transform: translate(-50%, -50%);
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -121,7 +122,7 @@ img { -webkit-user-drag: none; user-select: none; }
   left: 50%;
   top: 50%;
   width: var(--page-size);
-  height: var(--page-size);
+  height: calc(var(--page-size) * var(--page-ratio));
   transform-origin: left center;
   transform: translate(-50%, -50%) translateX(var(--cover-shift)) rotateY(var(--cover-angle));
   transform-style: preserve-3d;
@@ -206,7 +207,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .footer-note { display: flex; align-items: center; justify-content: center; padding-bottom: max(7px, env(safe-area-inset-bottom)); color: #777; font-size: 10px; letter-spacing: .035em; }
 
 @media (max-width: 720px) {
-  :root { --page-size: min(calc(100vw - 20px), calc(100dvh - 96px), 900px); }
+  :root { --page-size: min(calc(100vw - 20px), calc((100dvh - 96px) / var(--page-ratio)), 1100px); }
   .viewer { grid-template-rows: 54px minmax(0, 1fr) 24px; }
   .toolbar { padding-left: 10px; padding-right: 10px; gap: 8px; }
   .identity { gap: 0; }
@@ -227,7 +228,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 
 @media (max-height: 520px) {
-  :root { --page-size: min(calc((100vw - 50px) / 2), calc(100dvh - 64px)); }
+  :root { --page-size: min(calc((100vw - 50px) / 2), calc((100dvh - 64px) / var(--page-ratio))); }
   .viewer { grid-template-rows: 48px minmax(0, 1fr); }
   .footer-note { display: none; }
   .toolbar { padding-top: 5px; padding-bottom: 5px; }
@@ -240,32 +241,19 @@ img { -webkit-user-drag: none; user-select: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Contraportada independiente. El motor dibuja la última hoja en la mitad
-   izquierda de un lienzo doble; aquí recortamos esa mitad y la centramos. */
+/* Contraportada: es la hoja derecha del último pliego (la izquierda es una hoja
+   en blanco añadida). Se oculta la mitad izquierda y se desplaza el libro medio
+   pliego para centrarla, sin tocar el lienzo del motor. */
 @media (min-width: 721px) and (min-height: 521px) {
-  #book.last-page-centered {
-    width: var(--page-size) !important;
-    max-width: var(--page-size) !important;
-    min-width: 0 !important;
-    overflow: hidden;
-  }
-  #book.last-page-centered .stf__wrapper {
-    width: 100% !important;
-    padding-bottom: 100% !important;
-    overflow: hidden;
-  }
-  #book.last-page-centered .stf__canvas {
-    width: 200% !important;
-    max-width: none !important;
-    height: 100% !important;
-    transform: translateX(0);
+  html:not(.flipbook-single-page) #book.last-page-centered {
+    clip-path: inset(0 0 0 50%);
+    transform: translateX(-25%);
   }
 }
 
-
 /* Versión tablet + zoom --------------------------------------------------- */
 html.flipbook-single-page {
-  --page-size: min(calc(100vw - 88px), calc(100dvh - 126px), 900px);
+  --page-size: min(calc(100vw - 88px), calc((100dvh - 126px) / var(--page-ratio)), 1100px);
 }
 html.flipbook-single-page .under-spread {
   width: var(--page-size);
@@ -382,7 +370,7 @@ html.flipbook-single-page .under-spread .under-left { display: none; }
 }
 
 @media (max-width: 720px) {
-  html.flipbook-single-page { --page-size: min(calc(100vw - 20px), calc(100dvh - 90px), 900px); }
+  html.flipbook-single-page { --page-size: min(calc(100vw - 20px), calc((100dvh - 90px) / var(--page-ratio)), 1100px); }
   .page-arrow { width: 43px; height: 43px; }
   .page-arrow-prev { left: max(5px, env(safe-area-inset-left)); }
   .page-arrow-next { right: max(5px, env(safe-area-inset-right)); }
@@ -408,7 +396,7 @@ html.flipbook-single-page #book {
    tiene en cuenta el alto disponible. Sin esto el motor llena todo el ancho y,
    en pantallas apaisadas o con la barra del navegador, el libro se sale por
    arriba y por abajo. */
-html:not(.flipbook-single-page) #book:not(.last-page-centered) {
+html:not(.flipbook-single-page) #book {
   width: calc(var(--page-size) * 2) !important;
   max-width: calc(var(--page-size) * 2) !important;
   min-width: 0 !important;
@@ -417,5 +405,20 @@ html:not(.flipbook-single-page) #book:not(.last-page-centered) {
 /* Pantallas bajas (móvil en horizontal): sin pie de página, el libro de una
    sola hoja aprovecha todo el alto. Va al final para ganar a la regla anterior. */
 @media (max-height: 520px) {
-  html.flipbook-single-page { --page-size: min(calc(100vw - 110px), calc(100dvh - 64px), 900px); }
+  html.flipbook-single-page { --page-size: min(calc(100vw - 110px), calc((100dvh - 64px) / var(--page-ratio)), 1100px); }
 }
+
+/* Contraseña */
+.lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 44%,#292929 0%,#181818 38%,var(--bg) 78%)}
+.lock.hidden{display:none}
+.lock-box{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(86vw,300px);text-align:center}
+.lock-artist{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.lock-title{font-size:13px;color:var(--muted);margin-bottom:18px}
+.lock-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left}
+.lock-input{font:inherit;font-size:16px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);outline:none}
+.lock-input:focus{border-color:rgba(255,255,255,.4)}
+.lock-button{font:inherit;font-size:13px;letter-spacing:.08em;padding:10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--text);cursor:pointer}
+.lock-button:hover{background:rgba(255,255,255,.16)}
+.lock-button:disabled{opacity:.5;cursor:default}
+.lock-msg{min-height:18px;font-size:12px;color:var(--muted)}
+.lock-msg.error{color:#e08a7f}

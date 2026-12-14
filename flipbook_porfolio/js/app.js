@@ -1,17 +1,25 @@
 (() => {
+  const V = '20261214b'; // al cambiar páginas, subir aquí y en index.html: /pages/* se cachea como immutable
+  const PAGES = new Proxy({}, { get: (_, k) => `pages/${k}.webp?v=${V}` });
   'use strict';
 
-  const PDF_TOTAL_PAGES = 19;
+  const PDF_TOTAL_PAGES = 14;
   const FLIP_TIME = 900;
 
-  // El motor necesita un total impar de hojas. El PDF tiene 19 páginas (desde el
-  // 22-11-2026, con Espera), así que ya no hace falta la hoja en blanco tras la portada:
-  // portada sola, 2-3 … 16-17 y Biografía + Currículum (18-19) juntas al final.
-  const sourcePageNumbers = Array.from({ length: PDF_TOTAL_PAGES }, (_, index) => index + 1);
-  const pageImages = sourcePageNumbers.map((pageNumber) =>
-    `pages/page-${String(pageNumber).padStart(2, '0')}.webp?v=20261210d`
-  );
-  const BOOK_PAGE_COUNT = pageImages.length;
+  // Portfolio, 14 páginas apaisadas (A4), emparejadas como un libro: portada sola,
+  // 2-3 … 12-13 y contraportada sola. El motor trabaja sin "tapas duras"
+  // (showCover: false), porque deforma la última hoja; por eso se añaden dos hojas
+  // en blanco que no existen en el PDF: una a la izquierda de la portada (índice 0,
+  // nunca visible: la portada la anima .cover-sequence) y otra a la izquierda de
+  // la contraportada, que en doble página se oculta y la contraportada se centra.
+  const pageFile = (n) => PAGES[`page-${String(n).padStart(2, '0')}`];
+  const interior = Array.from({ length: PDF_TOTAL_PAGES - 1 }, (_, i) => i + 1);
+  const pageImages = [PAGES.blank, ...interior.map(pageFile), PAGES.blank, pageFile(PDF_TOTAL_PAGES)];
+  const sourcePageNumbers = [1, ...interior, PDF_TOTAL_PAGES - 1, PDF_TOTAL_PAGES];
+  const BOOK_PAGE_COUNT = pageImages.length;      // 14 + 2 hojas en blanco
+  const FIRST_INSIDE_INDEX = 2;                    // pág. 2
+  const BACK_COVER_INDEX = BOOK_PAGE_COUNT - 1;    // última página
+  const BACK_BLANK_INDEX = BOOK_PAGE_COUNT - 2;
 
   const bookElement = document.getElementById('book');
   const stage = document.getElementById('stage');
@@ -94,16 +102,16 @@
   }
 
   function firstContentPageIndex() {
-    return 1;
+    return FIRST_INSIDE_INDEX;
   }
 
   function lastBookIndex() {
-    // En doble página, las dos últimas hojas se ven juntas.
-    return isPortrait() ? BOOK_PAGE_COUNT - 1 : BOOK_PAGE_COUNT - 2;
+    // En doble página el último pliego empieza en la hoja en blanco añadida.
+    return isPortrait() ? BACK_COVER_INDEX : BACK_BLANK_INDEX;
   }
 
   function setLastPageLayout(index) {
-    const isLastPage = !coverMode && !isPortrait() && index >= BOOK_PAGE_COUNT - 1;
+    const isLastPage = !coverMode && !isPortrait() && index >= BACK_BLANK_INDEX;
     bookElement.classList.toggle('last-page-centered', isLastPage);
   }
 
@@ -120,7 +128,7 @@
     const atEnd = index >= lastBookIndex();
     const current = atEnd ? PDF_TOTAL_PAGES : sourcePageNumbers[safeIndex];
     pageCounter.textContent = `${current} / ${PDF_TOTAL_PAGES}`;
-    const atBeginning = index <= 1;
+    const atBeginning = index <= FIRST_INSIDE_INDEX;
     prevButton.disabled = transitioning ? true : false;
     nextButton.disabled = transitioning || atEnd;
     prevButton.dataset.closesCover = atBeginning ? 'true' : 'false';
@@ -152,20 +160,20 @@
     if (!window.St?.PageFlip) throw new Error('No se ha cargado el motor de paso de página.');
 
     pageFlip = new St.PageFlip(bookElement, {
-      width: 760,
-      height: 760,
+      width: 842,
+      height: 595,
       size: 'stretch',
       minWidth: 260,
-      maxWidth: 900,
-      minHeight: 260,
-      maxHeight: 900,
+      maxWidth: 1100,
+      minHeight: 184,
+      maxHeight: 778,
       drawShadow: true,
       flippingTime: FLIP_TIME,
       usePortrait: true,
       startPage: 0,
       autoSize: true,
       maxShadowOpacity: 0.48,
-      showCover: true,
+      showCover: false,
       mobileScrollSupport: false,
       swipeDistance: 25,
       useMouseEvents: true,
@@ -174,8 +182,8 @@
 
     pageFlip.on('init', () => {
       bookReady = true;
-      // El motor mide su lienzo al arrancar, con el libro oculto, y la medida sale
-      // corta: se fuerza una nueva medida ya maquetado.
+      // El motor mide su lienzo al arrancar, con el libro aún oculto; con hojas
+      // verticales esa primera medida sale corta. Se vuelve a medir ya maquetado.
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
       loading.classList.add('hidden');
       updateInterface(0);
@@ -186,14 +194,31 @@
       }
     });
 
+    let previousIndex = 0;
     pageFlip.on('flip', (event) => {
-      if (!coverMode) updateInterface(event.data);
+      const index = event.data;
+      if (!coverMode && !transitioning) {
+        // No dejar ver las hojas en blanco añadidas ni la portada dentro del motor.
+        if (index < FIRST_INSIDE_INDEX) {
+          pageFlip.turnToPage(FIRST_INSIDE_INDEX);
+          return;
+        }
+        if (isPortrait() && index === BACK_BLANK_INDEX) {
+          pageFlip.turnToPage(index > previousIndex ? BACK_COVER_INDEX : BACK_BLANK_INDEX - 1);
+          return;
+        }
+      }
+      previousIndex = index;
+      if (!coverMode) updateInterface(index);
       gestureHint.classList.remove('visible');
     });
 
     pageFlip.on('changeOrientation', () => {
       if (!coverMode) {
         const index = pageFlip.getCurrentPageIndex();
+        if (pageFlip.getOrientation() === 'portrait' && index === BACK_BLANK_INDEX) {
+          pageFlip.turnToPage(BACK_COVER_INDEX);
+        }
         updateInterface(pageFlip.getCurrentPageIndex());
       }
     });
@@ -204,7 +229,7 @@
   function showLoadError(error) {
     console.error(error);
     loading.classList.remove('hidden');
-    loading.innerHTML = '<div class="loading-text loading-error">No se ha podido preparar el libro. Comprueba que las carpetas “js” y “pages” se han subido completas.</div>';
+    loading.innerHTML = '<div class="loading-text loading-error">No se ha podido preparar el portfolio. Comprueba que las carpetas “js” y “pages” se han subido completas.</div>';
     nextButton.disabled = true;
   }
 
@@ -278,7 +303,7 @@
   function goPrev() {
     if (coverMode || transitioning || !pageFlip) return;
     const index = pageFlip.getCurrentPageIndex();
-    const returnsToCover = index <= 1;
+    const returnsToCover = index <= FIRST_INSIDE_INDEX;
     if (returnsToCover) {
       closeCover();
     } else {
@@ -319,7 +344,7 @@
         coverMode = false;
         bookElement.classList.add('visible');
       }
-      pageFlip.turnToPage(BOOK_PAGE_COUNT - 1);
+      pageFlip.turnToPage(BACK_COVER_INDEX);
       updateInterface(pageFlip.getCurrentPageIndex());
     }
   });
@@ -372,7 +397,10 @@
 
   function currentZoomPageIndex() {
     if (coverMode || !pageFlip) return 0;
-    return clamp(pageFlip.getCurrentPageIndex(), 0, BOOK_PAGE_COUNT - 1);
+    const index = clamp(pageFlip.getCurrentPageIndex(), 0, BOOK_PAGE_COUNT - 1);
+    // La lupa no abre las hojas en blanco añadidas.
+    if (index >= BACK_BLANK_INDEX) return BACK_COVER_INDEX;
+    return Math.max(index, FIRST_INSIDE_INDEX);
   }
 
   function clampZoomPan() {
@@ -547,6 +575,8 @@
   }, { passive: true });
 
   stage.addEventListener('contextmenu', (event) => event.preventDefault());
+  // Sin menú contextual (guardar imagen) tampoco en la vista ampliada.
+  zoomViewer.addEventListener('contextmenu', (event) => event.preventDefault());
 
   refreshDeviceMode();
   updateInterface(0);
