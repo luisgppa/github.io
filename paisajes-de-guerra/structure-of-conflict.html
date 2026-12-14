@@ -517,7 +517,8 @@
       "isPartOf": {
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
-      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-tension.webp"
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-tension.webp",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/tension.html"
      }
     },
     {
@@ -537,7 +538,8 @@
       "isPartOf": {
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
-      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-epicentro.webp"
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-epicentro.webp",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/epicenter.html"
      }
     },
     {
@@ -557,7 +559,8 @@
       "isPartOf": {
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
-      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-suturas.webp"
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-suturas.webp",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/sutures.html"
      }
     },
     {
@@ -577,7 +580,8 @@
       "isPartOf": {
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
-      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-olvido.webp"
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-olvido.webp",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/oblivion.html"
      }
     },
     {
@@ -597,7 +601,8 @@
       "isPartOf": {
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
-      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-espera.webp"
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/ec-espera.webp",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/waiting.html"
      }
     }
    ]
@@ -716,6 +721,7 @@
 <div class="concept" id="modal-concept"></div>
 <div class="materials" id="modal-materials"></div>
 <div class="description" id="modal-description"></div>
+<!-- enlace-ficha:inicio --><a id="modal-ficha" href="#" style="display:none;margin-top:1.6rem;font-size:.95rem;letter-spacing:.04em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px" data-es="Ver ficha completa →" data-en="View full record →">View full record →</a><!-- enlace-ficha:fin -->
 </div>
 </div>
 </div>
@@ -904,5 +910,6 @@
             if (e.key === 'ArrowLeft') prevImage();
         });
     </script>
+<!-- enlace-ficha:inicio --><script>(function(){var M={"TENSIÓN": "obras/tension.html", "TENSION": "works/tension.html", "EPICENTRO": "obras/epicentro.html", "EPICENTER": "works/epicenter.html", "SUTURAS": "obras/suturas.html", "SUTURES": "works/sutures.html", "OLVIDO": "obras/olvido.html", "OBLIVION": "works/oblivion.html", "ESPERA": "obras/espera.html", "WAITING": "works/waiting.html"};var t=document.getElementById("modal-title"),a=document.getElementById("modal-ficha");if(!t||!a)return;function u(){var h=M[(t.textContent||"").trim().toUpperCase()];if(h){a.href=h;a.style.display="inline-block";a.textContent=a.getAttribute(h.indexOf("works/")===0?"data-en":"data-es");}else{a.style.display="none";}}new MutationObserver(u).observe(t,{childList:true,characterData:true,subtree:true});u();})();</script><!-- enlace-ficha:fin -->
 </body>
 </html>
