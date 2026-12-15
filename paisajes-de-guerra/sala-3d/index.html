@@ -197,6 +197,8 @@ pl(29,'III','El regreso',2026),
 [31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','3,2',2025,'Peana',80,17,13]
 ];
 const byN=n=>O[n-1],pad=n=>String(n).padStart(2,'0');
+// número que se muestra = orden del dossier (15-12-2026); n sigue siendo la clave interna de O, DOS, FOTO y MODEL
+const SHOW={11:12,12:11,31:13},shown=n=>SHOW[n]||(n>=13&&n<=30?n+1:n);
 // fotos de obra, tal cual: la foto entera es el tablero de la pieza. lay: capas en relieve sacadas de la misma foto [archivo, n.º de capas, altura sobre el tablero, tono del canto]
 const FOTO={
 10:{f:'obras/10.webp',side:0x2a2826,lay:[['obras/10r.webp',2,.03,0x4a3426],['obras/10w.webp',24,.19,0x8d6743]]},
@@ -215,14 +217,14 @@ for(const n of [3,4,5,6,7,8,9,18,19,20,21,22,23,24,25,27,29]){const s=pad(n);FOT
 const MC='Múltiples coordenadas',DOS={
 1:['','Niños muertos en Gaza en las primeras semanas de la guerra, según el Ministerio de Salud de Gaza. El fondo lo forman sus nombres y edades.'],
 2:['','Los nombres y las edades de niños de Gaza, sobre fotografías tomadas por el artista en Auschwitz-Birkenau en agosto de 2023.'],
-3:['31.2967° N, 34.2439° E','El último paso de salida hacia Egipto. Imagen: campamento de refugiados de Rafah, 18 de agosto de 2024 (Planet Labs PBC / Reuters).'],
+3:['31.2967° N, 34.2439° E','La última ciudad antes del paso hacia Egipto. Imagen: campamento de refugiados de Rafah, 18 de agosto de 2024 (Planet Labs PBC / Reuters).'],
 4:['31.5390° N, 34.4926° E','Bombardeo aéreo israelí contra varios bloques de viviendas, 1 de noviembre de 2023: entre 86 y 90 civiles muertos, al menos 30 de ellos menores (Airwars). Imagen: Maxar Technologies.'],
 5:['45.4280° N, 28.2862° E','Puerto de grano en el Danubio, bombardeado entre julio y septiembre de 2023 tras la suspensión del acuerdo de cereales del mar Negro. Imagen: Planet Labs PBC / BBC Verify, 28 de agosto y 6 de septiembre de 2023.'],
 6:['50.491° N, 30.259° E','Volado por las fuerzas ucranianas el 25 de febrero de 2022 para frenar el avance ruso hacia Kiev. En marzo, miles de civiles huyeron bajo sus restos. Imagen: Maxar Technologies, marzo de 2022.'],
 7:['50.133377° N, 30.746670° E','La mayor central térmica de la región de Kiev, inutilizada por un ataque con misiles el 11 de abril de 2024 y atacada de nuevo en septiembre y noviembre de 2025. Imagen: Maxar Technologies, vía Esri World Imagery Wayback, 9 de julio de 2024.'],
 8:['47.44° N, 35.28° E','Trincheras y defensas rusas al este de Vasylivka (Zaporiyia): un frente que no se mueve. Con dos decimales, la coordenada señala la ciudad. Imagen: Maxar Technologies / Reuters, 4 de marzo de 2023.'],
 9:['31.4639° N, 34.3763° E · 48.38° N, 31.17° E','Gaza: la carretera Al-Rashid, por la que cientos de miles de desplazados volvieron al norte el 27 de enero de 2025. Ucrania: con dos decimales, el centro del país, no un edificio. Imagen: Omar Isshaq (Informe IRDNA 2025, Banco Mundial–ONU).'],
-10:['','Al-Mughayyir (Cisjordania), agosto de 2025: el ejército israelí arrancó 10\u00a0000 olivos.'],
+10:['','Al-Mughayyir (Cisjordania), agosto de 2025: el ejército israelí arrancó 10\u00a0676 olivos.'],
 11:['','La primera escultura del proyecto: un tronco de haya ceñido con grapas de hierro. Cada grapa es un límite más.'],
 12:['','Hierro corrugado que atraviesa el olivo. Arrancar olivos es destruir la memoria de un pueblo.'],
 13:['','La tensión contenida antes del estallido.'],14:['','El momento del colapso.'],15:['','La convivencia con heridas abiertas.'],16:['','El silencio que no es resolución.'],
@@ -276,7 +278,7 @@ const bookT=cv(300,140,(g,w,h)=>{g.fillStyle='#f2eee6';g.fillRect(0,0,w,h);g.fil
 function wrap(g,t,x,y,mw,lh,max){const ws=t.split(' ');let l='',n=0;for(const wd of ws){const tt=l?l+' '+wd:wd;if(l&&g.measureText(tt).width>mw&&n<max-1){g.fillText(l,x,y+n*lh);n++;l=wd}else l=tt}g.fillText(l,x,y+n*lh);return n+1}
 function drawQR(g,x,y,sz,col){const n=QR.length,c=sz/n;g.fillStyle=col;for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(QR[r][k]==='1')g.fillRect(x+k*c,y+r*c,c+.4,c+.4)}
 const cartT=(o,dk)=>cv(512,320,(g,w,h)=>{const bg=dk?'#262422':'#fbfaf7',ink=dk?'#ece6dc':'#1f1d1b',mut=dk?'rgba(236,230,220,.7)':'rgba(31,29,27,.66)',m=22,tw=w-150-m;g.fillStyle=bg;g.fillRect(0,0,w,h);
-  g.fillStyle=mut;g.font='500 19px "EB Garamond",Georgia,serif';g.fillText(pad(o[0])+'  ·  Luis González Palacios',m,40);
+  g.fillStyle=mut;g.font='500 19px "EB Garamond",Georgia,serif';g.fillText(pad(shown(o[0]))+'  ·  Luis González Palacios',m,40);
   g.fillStyle=ink;g.font='italic 600 36px "Cormorant Garamond",Georgia,serif';let y=82;y+=wrap(g,o[2],m,y,tw,34,2)*34;
   g.font='19px "EB Garamond",Georgia,serif';g.fillStyle=ink;y+=wrap(g,o[6]+' · '+o[3],m,y,tw,24,3)*24;g.fillText(o[4]+' cm',m,y);y+=24;
   const cc=(DOS[o[0]]||[''])[0];if(cc){g.fillStyle=mut;g.font='17px "EB Garamond",Georgia,serif';wrap(g,cc,m,y+4,tw,21,2)}
@@ -345,7 +347,7 @@ function wallLight(x,z,f,w,h,y,dk){const [fx,fz]=F[f];plane(poolMat(dk?.5:.08),w
   const px=x+fx*1.15,pz=z+fz*1.15;fixture(px,pz,x,y,z,f+(f==='E'||f==='W'?x.toFixed(2):z.toFixed(2)),f==='E'||f==='W'?'z':'x')}
 
 // ---------- obras ----------
-function num(n,x,z){const s=new T.Sprite(new T.SpriteMaterial({map:numT(n),depthTest:false}));s.scale.set(.68,.68,1);s.position.set(x,3.2,-z);s.visible=false;s.renderOrder=5;scene.add(s);nums.push(s)}
+function num(n,x,z){const s=new T.Sprite(new T.SpriteMaterial({map:numT(shown(n)),depthTest:false}));s.scale.set(.68,.68,1);s.position.set(x,3.2,-z);s.visible=false;s.renderOrder=5;scene.add(s);nums.push(s)}
 const bx=(w,h,d,front,side)=>new T.Mesh(new T.BoxGeometry(w,h,d),[side,side,side,side,front,side]);
 const TL=new T.TextureLoader();
 const v3=new T.Vector3();
@@ -535,7 +537,7 @@ function setPlan(on){if(on){ls.x=ls.y=lt.x=lt.y=0;lensOn=false;cam.aspect=innerW
 const card=$('#card');
 let full=innerWidth>760;card.classList.toggle('min',!full);
 function showCard(o){if(o===cur)return;cur=o;card.classList.toggle('pin',!!(o&&pin===o));document.body.classList.toggle('pinned',!!(o&&pin===o));$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(!o){card.classList.remove('on');return}const a=o[1];
-  $('#cN').textContent=pad(o[0])+' · '+(a==='Prólogo'||a==='Epílogo'?a:'Ámbito '+a);$('#cT').textContent=o[2];$('#cTec').textContent=o[3];
+  $('#cN').textContent=pad(shown(o[0]))+' · '+(a==='Prólogo'||a==='Epílogo'?a:'Ámbito '+a);$('#cT').textContent=o[2];$('#cTec').textContent=o[3];
   $('#cM').textContent=o[4]+' cm'+(o[5]==='—'?'':' · '+o[5]+' kg')+' · '+o[6]+' · '+o[7];const dd=DOS[o[0]]||['',''];$('#cC').textContent=dd[0];$('#cD').textContent=dd[1];const p=FOTO[o[0]];$('#cF').textContent=p?(p.nota||''):MODEL[o[0]]?'Modelo 3D aproximado, generado a partir de fotos':'';card.classList.add('on')}
 const own=ob=>{while(ob&&!ob.userData.o)ob=ob.parent;return ob?ob.userData.o:null};
 const rc=new T.Raycaster(),v2=new T.Vector2(),c0=new T.Vector2(0,0);
