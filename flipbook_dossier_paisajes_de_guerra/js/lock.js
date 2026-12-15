@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const C = window.DOSSIER_LOCK;
-  const TOTAL = 36, V = '20261212b';
+  const TOTAL = 36, V = '20261215a';
   const names = ['blank', ...Array.from({ length: TOTAL }, (_, i) => `page-${String(i + 1).padStart(2, '0')}`)];
   const lock = document.getElementById('lock');
   const form = document.getElementById('lockForm');
