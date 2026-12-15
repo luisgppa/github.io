@@ -194,7 +194,7 @@ pl(27,'III','Press',2026),
 [28,'III','Genocidio','Olivo, hierro y mármol','63 × 36 × 38','4,8',2025,'Peana',63,36,38],
 pl(29,'III','El regreso',2026),
 [30,'Epílogo','Aquí había una ciudad. Gaza','Libro de artista, papel 250 g/m²','14 × 30','0,4',2026,'Vitrina',14,30,2],
-[31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','—',2026,'Peana',80,17,13]
+[31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','3,2',2025,'Peana',80,17,13]
 ];
 const byN=n=>O[n-1],pad=n=>String(n).padStart(2,'0');
 // fotos de obra, tal cual: la foto entera es el tablero de la pieza. lay: capas en relieve sacadas de la misma foto [archivo, n.º de capas, altura sobre el tablero, tono del canto]
@@ -205,6 +205,9 @@ const FOTO={
 15:{f:'obras/15.webp',side:0xebebea,lay:[['obras/15r.webp',4,.025,0x8f8580]]},
 16:{f:'obras/16.webp',side:0xebebea,lay:[['obras/16r.webp',9,.055,0x8a847c]]},
 17:{f:'obras/17.webp',side:0xebebea,lay:[['obras/17r.webp',16,.08,0x3a3633]]},
+4:{nota:'La coordenada correcta es la de esta ficha; la foto muestra un rótulo anterior.'},
+5:{nota:'La coordenada correcta es la de esta ficha; la foto muestra un rótulo anterior.'},
+6:{nota:'La coordenada correcta es la de esta ficha; la foto muestra un rótulo anterior.'},
 1:{f:'obras/01.webp',bt:.03,side:0xeeeeea},2:{f:'obras/02.webp',bt:.03,side:0xeeeeea}};
 // placas enmarcadas: fondo blanco con la foto, relieve separado del fondo y marco por delante
 for(const n of [3,4,5,6,7,8,9,18,19,20,21,22,23,24,25,27,29]){const s=pad(n);FOTO[n]=Object.assign({f:`obras/${s}.webp`,bt:.008,side:0x161616,frame:.011,lay:[[`obras/${s}r.webp`,6,.022,0x3a3633]]},FOTO[n])}
@@ -215,16 +218,16 @@ const MC='Múltiples coordenadas',DOS={
 3:['31.2967° N, 34.2439° E','El último paso de salida hacia Egipto. Imagen: campamento de refugiados de Rafah, 18 de agosto de 2024 (Planet Labs PBC / Reuters).'],
 4:['31.5390° N, 34.4926° E','Bombardeo aéreo israelí contra varios bloques de viviendas, 1 de noviembre de 2023: entre 86 y 90 civiles muertos, al menos 30 de ellos menores (Airwars). Imagen: Maxar Technologies.'],
 5:['45.4280° N, 28.2862° E','Puerto de grano en el Danubio, bombardeado entre julio y septiembre de 2023 tras la suspensión del acuerdo de cereales del mar Negro. Imagen: Planet Labs PBC / BBC Verify, 28 de agosto y 6 de septiembre de 2023.'],
-6:['50.5196° N, 30.2397° E','Volado por las fuerzas ucranianas en marzo de 2022 para frenar el avance ruso hacia Kiev; miles de civiles huyeron bajo sus restos. Imagen: Maxar Technologies, marzo de 2022.'],
+6:['50.491° N, 30.259° E','Volado por las fuerzas ucranianas el 25 de febrero de 2022 para frenar el avance ruso hacia Kiev. En marzo, miles de civiles huyeron bajo sus restos. Imagen: Maxar Technologies, marzo de 2022.'],
 7:['50.133377° N, 30.746670° E','La mayor central térmica de la región de Kiev, inutilizada por un ataque con misiles el 11 de abril de 2024 y atacada de nuevo en septiembre y noviembre de 2025. Imagen: Maxar Technologies, vía Esri World Imagery Wayback, 9 de julio de 2024.'],
-8:['47.436° N, 35.271° E','Trincheras y defensas en Zaporiyia: un frente que no se mueve. Imagen: Maxar Technologies / Reuters, 4 de marzo de 2023.'],
+8:['47.44° N, 35.28° E','Trincheras y defensas rusas al este de Vasylivka (Zaporiyia): un frente que no se mueve. Con dos decimales, la coordenada señala la ciudad. Imagen: Maxar Technologies / Reuters, 4 de marzo de 2023.'],
 9:['31.4639° N, 34.3763° E · 48.38° N, 31.17° E','Gaza: la carretera Al-Rashid, por la que cientos de miles de desplazados volvieron al norte el 27 de enero de 2025. Ucrania: con dos decimales, el centro del país, no un edificio. Imagen: Omar Isshaq (Informe IRDNA 2025, Banco Mundial–ONU).'],
-10:['','Al-Mughayyir (Cisjordania), agosto de 2025: el ejército israelí arrancó 10000 olivos.'],
+10:['','Al-Mughayyir (Cisjordania), agosto de 2025: el ejército israelí arrancó 10\u00a0000 olivos.'],
 11:['','La primera escultura del proyecto: un tronco de haya ceñido con grapas de hierro. Cada grapa es un límite más.'],
 12:['','Hierro corrugado que atraviesa el olivo. Arrancar olivos es destruir la memoria de un pueblo.'],
 13:['','La tensión contenida antes del estallido.'],14:['','El momento del colapso.'],15:['','La convivencia con heridas abiertas.'],16:['','El silencio que no es resolución.'],
 17:['','La guerra que dejamos de mirar no termina: se pone en camino.'],
-18:['31.42° N, 34.33° E','La Franja de Gaza: 365 km² y unos 2,3 millones de personas sin salida por tierra ni por mar. Con dos decimales, la coordenada señala el centro del territorio. Imagen: UNOSAT / UNITAR.'],
+18:['31.41° N, 34.38° E','La Franja de Gaza: 365 km² y unos 2,3 millones de personas sin salida por tierra ni por mar. Con dos decimales, la coordenada señala el centro del territorio. Imagen: UNOSAT / UNITAR.'],
 19:['31.2967° N, 34.2439° E','En marzo de 2024, más del 90 % de la población de Gaza sufría inseguridad alimentaria aguda (IPC). Imagen: Shaima, 8 años, espera alimentos en Rafah, al sur de la Franja de Gaza, diciembre de 2023 (Abed Zagout / UNICEF).'],
 20:[MC,'El artículo 54 del Protocolo I de los Convenios de Ginebra prohíbe desde 1977 utilizar el hambre como método de guerra.'],
 21:['31.3471° N, 34.2930° E','Khan Younis, 17 de octubre de 2023: en la morgue del Hospital Nasser, Inas Abu Maamar sostiene el cuerpo de su sobrina Saly, de cinco años, muerta con su madre y su hermana cuando un misil alcanzó su casa. Imagen: Mohammed Salem / Reuters, World Press Photo del Año 2024.'],
@@ -237,7 +240,7 @@ const MC='Múltiples coordenadas',DOS={
 28:['','Olivo y ferralla sobre mármol, el material de las lápidas.'],
 29:[MC,'Volver a casas que ya son escombros, en Gaza y en Ucrania. Imagen: vista aérea de Gaza, 30 de julio de 2025 (Heidi Levine / The Washington Post).'],
 30:['','El formato desplegable convierte la lectura en un recorrido por los restos de una ciudad.'],
-31:['','Desde el alto el fuego de octubre de 2025, la línea amarilla parte Gaza en dos. En noviembre de 2026, el 65 % de la Franja es de acceso restringido (OCHA). En el resto, hacinada, la gente sigue en pie.']};
+31:['','Una línea amarilla parte hoy Gaza en dos: el 65 % de la Franja es de acceso restringido (OCHA, noviembre de 2026). En el resto, hacinada, la gente sigue en pie.']};
 const QR=['111111100101000000111101001111111','100000100101100110101110101000001','101110101111001110000111101011101','101110101111000000100011101011101','101110101000011110001111001011101','100000101000011001110100001000001','111111101010101010101010101111111','000000001010001010011110000000000','101111100111111001010010001111100','000110010010111011111101001101111','001100101101011111000000111010110','011100000001110011101101010011110','010110111100001010011011010111001','111001011000010101100011001100111','100001110100010110101110011011010','010100010010000100000101011101100','110010100101100101000010110110001','010000000000111010111101001101101','110010110111100110101000010110110','010000010001011000000101000111110','100100111001100100100011110011000','100110001010011111001101001000101','101111101111000001010110011001110','101100000101011010011110000001110','100100110011000001010011111110000','000000001001011011011110100010101','111111100101110101000101101010110','100000101011001011100111100011100','101110101000010010000000111111000','101110101111111100100001010010011','101110101010001111101001101100000','100000100010010100011100010011100','111111101010001101111010110100010'];
 const dims=o=>{const h=o[8]/100,p=FOTO[o[0]];return[h,p&&p.ar?h*p.ar:o[9]/100,o[10]/100]};
 
