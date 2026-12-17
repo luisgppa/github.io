@@ -146,7 +146,7 @@ body.touring .hd{display:none}
     <h2 id="ih">Programa de la sala</h2>
     <p>Planta única de 20 × 9 m (180 m²) y 3,6 m de altura libre. Tres espacios encadenados en serpentín y una cámara final, con entrada y salida separadas: el recorrido solo puede hacerse en el orden de la ficha.</p>
     <h3>A · Prólogo y Ámbito I — 8 × 9 m, 72 m²</h3>
-    <p>Las dos impresiones junto a la entrada; las siete placas en línea en la pared del fondo, a 83 cm entre ejes; <i>Cenizas y silencio</i> en el tabique, con el poema del olivo en vinilo a su lado; <i>Franja de Gaza</i> y <i>En pie</i> en díptico, en dos peanas a 90 cm entre ejes, frente a las impresiones del Prólogo.</p>
+    <p>Las dos impresiones junto a la entrada; las siete placas en línea en la pared del fondo, a 83 cm entre ejes; <i>Cenizas y silencio</i> en el tabique, con el poema del olivo, «Yo era la memoria», a su lado; <i>Franja de Gaza</i> y <i>En pie</i> en díptico, en dos peanas a 90 cm entre ejes, frente a las impresiones del Prólogo.</p>
     <h3>B · Ámbito II — 5 × 9 m, 45 m²</h3>
     <p>Los cinco relieves seguidos en una pared de 7,2 m, con 70 cm libres entre piezas, y un banco a 2,4 m de ellos. En el extremo norte, antes de pasar a la sala C, <i>La memoria del olivo</i> en peana, de cara a quien recorre la sala.</p>
     <h3>C · Ámbito III — 7 × 9 m, 63 m² con la cámara</h3>
@@ -391,6 +391,10 @@ function mural(n,x,z,f,dk){const o=byN(n),m=makeWork(o),[fx,fz]=F[f],[h,w,d]=dim
   wallLight(x,z,f,w,h,y,dk);
   num(n,x+fx*.5,z+fz*.5);dots.push([x+fx*.15,z+fz*.15])}
 function panel(sp,x,z,f,dk,pw=.9){const [fx,fz]=F[f],[t,r]=wallT(sp,dk),ph=pw*r,y=2.0-ph/2;plane(std({map:t,transparent:true,roughness:.9}),pw,ph,x+fx*.004,y,z+fz*.004,f);plane(poolMat(dk?.32:.07),pw+.6,ph+.7,x+fx*.0025,y+.1,z+fz*.0025,f);fixture(x+fx*1.15,z+fz*1.15,x,y,z)}
+// cartel impreso (imagen sobre cartón pluma de 5 mm): ancho w, alto por la proporción de la imagen
+function cartel(src,x,z,f,w,ar,dk){const [fx,fz]=F[f],h=w*ar,y=Math.max(1.5,h/2+.6),mat=std({color:0xf4efe6,roughness:.85});TL.load(src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=aniso;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true});
+  const b=new T.Mesh(new T.BoxGeometry(w,h,.005),std({color:0xf2efe9}));b.position.set(x+fx*.0028,y,-(z+fz*.0028));b.rotation.y=PHI[f];scene.add(b);
+  plane(mat,w,h,x+fx*.006,y,z+fz*.006,f);plane(poolMat(dk?.32:.07),w+.6,h+.7,x+fx*.0025,y+.1,z+fz*.0025,f);fixture(x+fx*1.15,z+fz*1.15,x,y,z)}
 const MODEL={11:{url:'obras/3d/franja.glb',s:.957,ry:-PI/2},12:{url:'obras/3d/memoria.glb',s:.704,ry:-PI/2},31:{url:'obras/3d/enpie.glb',s:1.04,ry:0},28:{url:'obras/3d/genocidio.glb',s:.643,ry:-PI/2},26:{url:'obras/3d/minab.glb',s:.601,ry:-PI/2}};
 const gltf=window.THREE&&T.GLTFLoader?new T.GLTFLoader():null;
 function loadModel(n,ph,x,z,f,ph0,m){const M=MODEL[n];if(!M||!gltf)return;
@@ -415,23 +419,22 @@ function peana(n,x,z,f,ph,pw,pd,dk){const o=byN(n),[fx,fz]=F[f],sx=fx?pd:pw,sz=f
 
 plane(std({map:titleT,transparent:true}),4.4,1.1,5.6,2.25,-.256,'S');
 // A · Prólogo y Ámbito I
-panel([['big','Paisajes de guerra'],['sub','Cartografía, materia y memoria'],['kick','Luis González Palacios'],['rule'],['sp',22],['kick','Prólogo'],['h','El origen de una pregunta'],['sp',6],['b','En agosto de 2023 estuve en Auschwitz-Birkenau. Al volver hice un poema visual con algunas de las fotografías que tomé allí.'],['sp',8],['b','En octubre empezaron los bombardeos sobre Gaza. Morían niños cada día. Lo que había visto en Auschwitz volvió. ¿De qué sirve la memoria del horror si no nos compromete con quienes lo sufren hoy?'],['sp',8],['b','En los registros del Ministerio de Sanidad de Gaza busqué los nombres de los niños muertos. Con ellos hice los dos primeros poemas visuales. En uno están también las fotografías de Auschwitz.']],0,2.1,'E',false,1.3);mural(1,0,3.9,'E');mural(2,0,5.1,'E');panel([['kick','Ámbito I'],['h','Borrar el paisaje'],['rule'],['b','Las imágenes de satélite llegaron por casualidad. En ellas vi cómo las bombas borraban el paisaje, los lugares donde la gente vivía y que no volverán a ser lo que eran. Con ellos desaparecían las personas y su memoria. Quise localizar esos lugares y fijarlos.'],['sp',8],['b','Después miré hacia Ucrania. Es otra guerra, con otras causas. En las dos, la destrucción, la muerte, la huida.'],['sp',8],['b','Las coordenadas acompañan al título. Son la misma notación con la que un misil localiza su objetivo; aquí permiten que cualquiera localice el lugar y lo compruebe.']],0,7.35,'E',false,1.3);
+cartel('obras/carteles/presentacion.webp?v=20261217',0,2.1,'E',1.2,1);mural(1,0,3.9,'E');mural(2,0,5.1,'E');cartel('obras/carteles/del-hecho-a-la-materia.webp?v=20261217b',0,7.35,'E',1.2,1);
 for(let i=0;i<7;i++)mural(3+i,1.51+i*.83,9,'S');
 mural(10,7.92,5.6,'W');
 peana(11,3.7,4.85,'W',.75,.36,.36);peana(31,3.7,3.95,'W',.67,.32,.32);
-// poema en vinilo, en el tabique, junto a Cenizas y silencio y La memoria del olivo
-panel([['sp',10],['p','Yo era la memoria.'],['p','Guardaba en el tronco los nombres,'],['p','las canciones en la raíz,'],['p','el tiempo de las cosechas'],['p','en la corteza más antigua.'],['p','Vinieron de noche con sus máquinas'],['p','y me arrancaron, a otros'],['p','los amontonaron y prendieron fuego.'],['p','Me cortaron en pedazos,'],['p','quedé disperso entre la tierra y el humo,'],['p','entre el sueño roto de los brotes,'],['p','entre los nombres que nadie pronuncia,'],['p','entre el olor de las cosechas en octubre.'],['p','Y el sol siguió cayendo'],['p','sobre lo que ya no era campo'],['p','sino ceniza.'],['sp',22],['r','Luis González Palacios']],7.92,4.15,'W',false,.72);
+// poema «Yo era la memoria» (cartel), en el tabique, junto a Cenizas y silencio
+cartel('obras/carteles/yo-era-la-memoria.webp?v=20261217b',7.92,4.15,'W',.72,1484/1060);
 // B · Ámbito II
-panel([['kick','Ámbito II'],['h','La estructura del conflicto'],['rule'],['b','Junto a las piezas que señalan un lugar, el proyecto reúne obras que no lo señalan: la estructura del conflicto en cinco tiempos, los poemas visuales y la madera herida. No documentan un punto del mapa. Dan forma a lo que el mapa no registra.'],['sp',8],['b','El acero, la madera de olivo y los componentes industriales llegan al taller rescatados. Sus cicatrices y oxidaciones entran en la obra. Lo que fue abandonado sostiene lo que corre el riesgo de desaparecer.']],8.08,3.7,'E',false,1.3);
+cartel('obras/carteles/el-que-investiga.webp?v=20261217',8.08,3.7,'E',.8,1448/1086);
 peana(12,9.5,6.7,'S',1.0,.42,.32);
 [.95,2.26,3.57,4.91,6.25].forEach((z,i)=>mural(13+i,12.92,z,'W'));
 // C · Ámbito III
-panel([['kick','Ámbito III'],['h','Habitar la ausencia'],['rule'],['b','Susan Sontag advirtió que no debería suponerse un «nosotros» cuando miramos el dolor ajeno. Yo no soy ellos. Miro desde el taller, desde una distancia que ninguna soldadura puede cerrar. Pero miro, y negarse a apartar la vista ya es una forma mínima de justicia.'],['sp',8],['b','Frente al dolor ajeno hay tres posiciones: el voyeur, el testigo, el consumidor. Escojo una cuarta: el que recuerda y se sabe deudor.'],['sp',14],['q','Frente a la fugacidad de la noticia, la permanencia de la materia.']],13.08,6.6,'E',false,1.2);
 [5.4,4.4,3.4,2.4,1.4].forEach((z,i)=>mural(18+i,13.08,z,'E'));
 [[23,1],[24,2],[25,3],[27,4],[29,5]].forEach(([n,z])=>mural(n,20,z,'W'));
 peana(26,16.4,3.9,'W',.95,.46,.3);peana(28,16.4,1.9,'W',.85,.5,.5);
 // Cámara · Epílogo
-panel([['kick','Epílogo'],['h','Aquí había una ciudad'],['rule'],['q','Si mi deber es morir'],['q','el tuyo es vivir'],['q','para contar mi historia.'],['r','Refaat Alareer (trad. Maurizio Montipó Spagnoli)'],['sp',18],['p','El formato desplegable convierte la lectura en un recorrido por los restos de una ciudad.']],17.08,7.45,'E',true);
+cartel('obras/carteles/si-he-de-morir.webp?v=20261217',17.08,7.45,'E',.75,1248/851,true);
 // pantalla del vídeo del libro: pared este de la cámara, frente al libro (pasa las páginas mientras no haya vídeo)
 const scr=(()=>{const c=document.createElement('canvas');c.width=640;c.height=360;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,640,360);
   const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const imgs=[];let t0=0,li=-1,ok=false;
