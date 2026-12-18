@@ -2,23 +2,24 @@
 window.__startFlipbook = (PAGES) => {
   'use strict';
 
-  const PDF_TOTAL_PAGES = 36;
+  const PDF_TOTAL_PAGES = 37;
+  const BACK_ALONE = PDF_TOTAL_PAGES % 2 === 0; // la última página va sola y centrada
   const FLIP_TIME = 900;
 
-  // Dossier de Paisajes de guerra, 36 páginas apaisadas (A4), emparejadas como el libro impreso: portada sola,
-  // 2-3 … 34-35 y contraportada sola. El motor trabaja sin "tapas duras"
+  // Dossier de Paisajes de guerra, 37 páginas apaisadas (A4), emparejadas como el libro impreso: portada sola,
+  // 2-3 … 36-37 (con un total impar no hay contraportada sola; con uno par, sí). El motor trabaja sin "tapas duras"
   // (showCover: false), porque deforma la última hoja; por eso se añaden dos hojas
   // en blanco que no existen en el PDF: una a la izquierda de la portada (índice 0,
   // nunca visible: la portada la anima .cover-sequence) y otra a la izquierda de
   // la contraportada, que en doble página se oculta y la contraportada se centra.
-  const V = '20261217a'; // al cambiar páginas, subir: /pages/* se cachea como immutable
+  const V = '20261218a'; // al cambiar páginas, subir: /pages/* se cachea como immutable
   const pageFile = (n) => PAGES[`page-${String(n).padStart(2, '0')}`];
   const interior = Array.from({ length: PDF_TOTAL_PAGES - 1 }, (_, i) => i + 1); // 1…49
-  const pageImages = [PAGES.blank, ...interior.map(pageFile), PAGES.blank, pageFile(PDF_TOTAL_PAGES)];
-  const sourcePageNumbers = [1, ...interior, PDF_TOTAL_PAGES - 1, PDF_TOTAL_PAGES];
-  const BOOK_PAGE_COUNT = pageImages.length;      // 38 (36 + 2 hojas en blanco)
+  const pageImages = [PAGES.blank, ...interior.map(pageFile), ...(BACK_ALONE ? [PAGES.blank] : []), pageFile(PDF_TOTAL_PAGES)];
+  const sourcePageNumbers = [1, ...interior, ...(BACK_ALONE ? [PDF_TOTAL_PAGES - 1] : []), PDF_TOTAL_PAGES];
+  const BOOK_PAGE_COUNT = pageImages.length;      // 38 (37 + la hoja en blanco de la portada)
   const FIRST_INSIDE_INDEX = 2;                    // pág. 2
-  const BACK_COVER_INDEX = BOOK_PAGE_COUNT - 1;    // pág. 36
+  const BACK_COVER_INDEX = BOOK_PAGE_COUNT - 1;    // pág. 37
   const BACK_BLANK_INDEX = BOOK_PAGE_COUNT - 2;
 
   const bookElement = document.getElementById('book');
@@ -111,7 +112,7 @@ window.__startFlipbook = (PAGES) => {
   }
 
   function setLastPageLayout(index) {
-    const isLastPage = !coverMode && !isPortrait() && index >= BACK_BLANK_INDEX;
+    const isLastPage = BACK_ALONE && !coverMode && !isPortrait() && index >= BACK_BLANK_INDEX;
     bookElement.classList.toggle('last-page-centered', isLastPage);
   }
 
@@ -203,7 +204,7 @@ window.__startFlipbook = (PAGES) => {
           pageFlip.turnToPage(FIRST_INSIDE_INDEX);
           return;
         }
-        if (isPortrait() && index === BACK_BLANK_INDEX) {
+        if (BACK_ALONE && isPortrait() && index === BACK_BLANK_INDEX) {
           pageFlip.turnToPage(index > previousIndex ? BACK_COVER_INDEX : BACK_BLANK_INDEX - 1);
           return;
         }
@@ -216,7 +217,7 @@ window.__startFlipbook = (PAGES) => {
     pageFlip.on('changeOrientation', () => {
       if (!coverMode) {
         const index = pageFlip.getCurrentPageIndex();
-        if (pageFlip.getOrientation() === 'portrait' && index === BACK_BLANK_INDEX) {
+        if (BACK_ALONE && pageFlip.getOrientation() === 'portrait' && index === BACK_BLANK_INDEX) {
           pageFlip.turnToPage(BACK_COVER_INDEX);
         }
         updateInterface(pageFlip.getCurrentPageIndex());
@@ -399,7 +400,7 @@ window.__startFlipbook = (PAGES) => {
     if (coverMode || !pageFlip) return 0;
     const index = clamp(pageFlip.getCurrentPageIndex(), 0, BOOK_PAGE_COUNT - 1);
     // La lupa no abre las hojas en blanco añadidas.
-    if (index >= BACK_BLANK_INDEX) return BACK_COVER_INDEX;
+    if (BACK_ALONE && index >= BACK_BLANK_INDEX) return BACK_COVER_INDEX;
     return Math.max(index, FIRST_INSIDE_INDEX);
   }
 
