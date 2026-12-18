@@ -120,6 +120,7 @@ body.touring .hd{display:none}
 .hint{position:fixed;left:50%;top:58%;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 32px);text-align:center;border-radius:10px;padding:8px 14px;font-size:15px;opacity:0;transition:opacity .4s;pointer-events:none}
 .hint.on{opacity:1}
 .plan .hint{top:auto;bottom:calc(112px + env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:519px){.plan .hd,.plan .map{display:none}.plan .hint{bottom:8px}}
 </style>
 <i class="vig" aria-hidden="true"></i>
 <aside class="card pan" id="card" aria-live="polite"><small id="cN"></small><h2 id="cT"></h2><p id="cTec"></p><p id="cM"></p><p id="cC" class="c"></p><p id="cD" class="d"></p><p id="cF" class="f"></p><button id="cX" class="cx" type="button">Ficha completa</button></aside>
@@ -349,7 +350,7 @@ function wallLight(x,z,f,w,h,y,dk){const [fx,fz]=F[f];plane(poolMat(dk?.5:.08),w
   const px=x+fx*1.15,pz=z+fz*1.15;fixture(px,pz,x,y,z,f+(f==='E'||f==='W'?x.toFixed(2):z.toFixed(2)),f==='E'||f==='W'?'z':'x')}
 
 // ---------- obras ----------
-function num(n,x,z){const s=new T.Sprite(new T.SpriteMaterial({map:numT(shown(n)),depthTest:false}));s.scale.set(.68,.68,1);s.position.set(x,3.2,-z);s.visible=false;s.renderOrder=5;scene.add(s);nums.push(s)}
+function num(n,x,z){const s=new T.Sprite(new T.SpriteMaterial({map:numT(shown(n)),depthTest:false}));s.scale.set(.68,.68,1);s.position.set(x,3.2,-z);s.visible=false;s.renderOrder=5;s.userData.n=n;scene.add(s);nums.push(s)}
 const bx=(w,h,d,front,side)=>new T.Mesh(new T.BoxGeometry(w,h,d),[side,side,side,side,front,side]);
 const TL=new T.TextureLoader();
 const v3=new T.Vector3();
@@ -542,9 +543,9 @@ function lens(){if(plan)return;const W=innerWidth,H=innerHeight,ax=Math.abs(ls.x
   if(ax<.5&&ay<.5){if(lensOn){lensOn=false;cam.aspect=W/H;cam.fov=baseFov(W/H);cam.clearViewOffset()}return}
   const fw=W+2*ax,fh=H+2*ay;cam.aspect=fw/fh;cam.fov=2*Math.atan(Math.tan(baseFov(W/H)*PI/360)*fh/H)*180/PI;
   cam.setViewOffset(fw,fh,fw/2-(W/2+ls.x),fh/2-(H/2+ls.y),W,H);lensOn=true}
-function planCam(){const a=cam.aspect,t=Math.tan(25*PI/180),f=Math.max(.45,(innerHeight-(touch?290:270))/innerHeight),L=W/2+.6,S=D/2+.6;cam.fov=50;cam.updateProjectionMatrix();
-  const h=a>=1?Math.max(S/(t*f),L/(t*a)):Math.max(L/(t*f),S/(t*a));cam.position.set(W/2,h+H+.5,-D/2);cam.rotation.set(-PI/2,0,a>=1?0:-PI/2)}
-function setPlan(on){if(on){ls.x=ls.y=lt.x=lt.y=0;lensOn=false;cam.aspect=innerWidth/innerHeight;if(cam.view&&cam.view.enabled)cam.clearViewOffset()}plan=on;document.body.classList.toggle('plan',on);ceil.forEach(c=>c.visible=!on);nums.forEach(s=>s.visible=on);mk.visible=on;if(on){planCam();showCard(null);hint('Toca un punto libre de la planta para entrar ahí.')}else walkFov();mark(on?'p':-1)}
+function planCam(){const a=cam.aspect,t=Math.tan(25*PI/180),bajo=a>=1&&innerHeight<520,f=bajo?(innerHeight-78)/innerHeight:Math.max(.45,(innerHeight-(touch?290:270))/innerHeight),L=W/2+.6,S=D/2+.6;cam.fov=50;cam.updateProjectionMatrix();
+  const h=a>=1?Math.max(S/(t*f),L/(t*a)):Math.max(L/(t*f),S/(t*a));cam.position.set(W/2,h+H+.5,-D/2-(bajo?31*2*h*t/innerHeight:0));cam.rotation.set(-PI/2,0,a>=1?0:-PI/2)}
+function setPlan(on){if(on){ls.x=ls.y=lt.x=lt.y=0;lensOn=false;cam.aspect=innerWidth/innerHeight;if(cam.view&&cam.view.enabled)cam.clearViewOffset()}plan=on;document.body.classList.toggle('plan',on);ceil.forEach(c=>c.visible=!on);nums.forEach(s=>s.visible=on);mk.visible=on;if(on){planCam();showCard(null);hint('Toca un número para ir a esa obra, o un punto libre para entrar ahí.',6500)}else{walkFov();el.style.cursor=''}mark(on?'p':-1)}
 
 const card=$('#card');
 let full=innerWidth>760;card.classList.toggle('min',!full);
@@ -554,8 +555,12 @@ function showCard(o){if(o===cur)return;cur=o;card.classList.toggle('pin',!!(o&&p
 const own=ob=>{while(ob&&!ob.userData.o)ob=ob.parent;return ob?ob.userData.o:null};
 const rc=new T.Raycaster(),v2=new T.Vector2(),c0=new T.Vector2(0,0);
 function gaze(){if(plan||(pin&&performance.now()<pinT))return;if(pin){pin=null;card.classList.remove('pin');document.body.classList.remove('pinned')}rc.setFromCamera(c0,cam);rc.far=4.5;const h=rc.intersectObjects(ray,true)[0];showCard(h?own(h.object):null)}
+// planta: número más cercano al punto tocado (a lo sumo, el radio del número o 24 px)
+function numAt(cx,cy){let b=0,bd=1e9;for(const s of nums){const v=s.position.clone().project(cam),e=s.position.clone();e.x+=.34;e.project(cam);const X=(v.x+1)/2*innerWidth,Y=(1-v.y)/2*innerHeight,rr=Math.hypot((e.x-v.x)/2*innerWidth,(e.y-v.y)/2*innerHeight),d=Math.hypot(cx-X,cy-Y);if(d<=Math.max(24,rr+4)&&d<bd){bd=d;b=s.userData.n}}return b}
+function planGo(n){const o=byN(n);anim=null;vx=vz=0;fadeEl.classList.add('on');setTimeout(()=>{setPlan(false);mark(-1);if(!tourEl.hidden){tourI=TOUR.indexOf(n);$('#tl').textContent=(tourI+1)+' / '+TOUR.length}
+  pin=o;pinT=1e15;cur=null;showCard(o);const s=frameStop(n);px=s.x;pz=s.z;yaw=s.yaw;pitch=s.pitch;lt.x=s.lens?s.lens.x:0;lt.y=s.lens?s.lens.y:0;ls.x=lt.x;ls.y=lt.y;lens();hintEl.classList.remove('on');setTimeout(()=>fadeEl.classList.remove('on'),80)},300)}
 function onTap(cx,cy){v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);rc.setFromCamera(v2,cam);
-  if(plan){rc.far=500;const h=rc.intersectObjects(floors,false)[0];if(!h)return;const x=h.point.x,z=-h.point.z;if(blocked(x,z)){hint('Ahí hay un muro o una peana: toca un hueco libre.');return}px=x;pz=z;pitch=0;setPlan(false);return}
+  if(plan){const nn=numAt(cx,cy);if(nn){planGo(nn);return}rc.far=500;const h=rc.intersectObjects(floors,false)[0];if(!h)return;const x=h.point.x,z=-h.point.z;if(blocked(x,z)){hint('Ahí hay un muro o una peana: toca un hueco libre.');return}px=x;pz=z;pitch=0;setPlan(false);return}
   {rc.far=14;const sh=rc.intersectObject(scrMesh,false)[0],inside=px>17.08&&pz>5.88;
     if(sh&&(inside||segClear(px,pz,18.75,7.45))){activate();
       if(!inside){uPause=false;mark(-1);travel({x:18.75,z:7.45,yaw:PI/2,pitch:0});return}
@@ -571,6 +576,7 @@ const el=renderer.domElement;let drag=null;
 el.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(plan||(!dx&&!dy))return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>9){if(anim){anim.to.yaw=yaw-dx*.005;anim.to.pitch=pitch}if(pin&&tourEl.hidden){pin=null;pinT=0;card.classList.remove('pin');document.body.classList.remove('pinned')}}yaw-=dx*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch+dy*.005));moved()});
 el.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const tap=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<9&&performance.now()-drag.t<450;drag=null;if(tap)onTap(e.clientX,e.clientY)});
+el.addEventListener('mousemove',e=>{if(plan)el.style.cursor=numAt(e.clientX,e.clientY)?'pointer':''});
 el.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)drag=null});
 el.addEventListener('wheel',e=>{e.preventDefault();if(plan)return;const s=-Math.sign(e.deltaY)*.35;move(Math.sin(yaw)*s,Math.cos(yaw)*s)},{passive:false});
 const joy=$('#joy'),knob=joy.firstElementChild;let jid=null;
