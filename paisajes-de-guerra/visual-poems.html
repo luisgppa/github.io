@@ -402,7 +402,7 @@
    "@type": "ItemList",
    "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/visual-poems.html#obras",
    "name": "Visual Poems",
-   "numberOfItems": 2,
+   "numberOfItems": 3,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -444,6 +444,27 @@
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
       "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/they-take-flight.html"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "VisualArtwork",
+      "name": "With Their Home on Their Backs",
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/poema-visual-con-la-casa-a-cuestas.webp",
+      "artMedium": "Photograph of a material assemblage",
+      "size": "80 × 60 cm",
+      "artform": "Visual poem",
+      "creator": {
+       "@type": "Person",
+       "@id": "https://lgonzalezpalacios.com/#artista",
+       "name": "Luis González Palacios"
+      },
+      "isPartOf": {
+       "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
+      },
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/works/with-their-home-on-their-backs.html"
      }
     }
    ]
@@ -506,6 +527,13 @@
 <p class="technique" data-en="Digital design, photographic paper · 70 × 50 cm" data-es="Diseño digital, papel fotográfico · 70 × 50 cm">Digital design, photographic paper · 70 × 50 cm</p>
 </div>
 </div>
+<div class="artwork" data-index="2">
+<img width="1500" height="2000" alt="With Their Home on Their Backs — Visual poem. Luis González Palacios, photograph of a material assemblage, 80 × 60 cm." src="imagenes/poema-visual-con-la-casa-a-cuestas.webp"/>
+<div class="artwork-label">
+<h3 data-en="WITH THEIR HOME ON THEIR BACKS" data-es="CON LA CASA A CUESTAS">WITH THEIR HOME ON THEIR BACKS</h3>
+<p class="technique" data-en="Photograph of a material assemblage · 80 × 60 cm" data-es="Fotografía sobre montaje matérico · 80 × 60 cm">Photograph of a material assemblage · 80 × 60 cm</p>
+</div>
+</div>
 </div>
 <div class="modal" id="modal">
 <div class="modal-content">
@@ -519,7 +547,7 @@
 <h2 id="modal-title"></h2>
 <p class="technique" id="modal-technique"></p>
 <p class="dimensions" id="modal-dimensions"></p>
-<p class="description" id="modal-description"></p>
+<p class="description" id="modal-description" style="white-space:pre-line"></p>
 <!-- enlace-ficha:inicio --><a id="modal-ficha" href="#" style="display:none;margin-top:1.6rem;font-size:.95rem;letter-spacing:.04em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px" data-es="Ver ficha completa →" data-en="View full record →">View full record →</a><!-- enlace-ficha:fin -->
 </div>
 </div>
@@ -527,7 +555,8 @@
 <script>
         const artworksData = [
             { img: "imagenes/poema-visual-2523.webp", alt: "2523" },
-            { img: "imagenes/poema-visual-alzan-el-vuelo.webp", alt: "Alzan el vuelo" }
+            { img: "imagenes/poema-visual-alzan-el-vuelo.webp", alt: "Alzan el vuelo" },
+            { img: "imagenes/poema-visual-con-la-casa-a-cuestas.webp", alt: "Con la casa a cuestas" }
         ];
 
         const translations = {
@@ -544,6 +573,12 @@
                         technique: "Diseño digital, papel fotográfico",
                         dimensions: "70 × 50 cm",
                         description: ""
+                    },
+                    {
+                        title: "CON LA CASA A CUESTAS",
+                        technique: "Fotografía sobre montaje matérico",
+                        dimensions: "80 × 60 cm",
+                        description: "¿Dónde van?\nDonde no caigan bombas\n¿Dónde no caen bombas?\n\nEn ninguna parte\nEn ninguna parte"
                     }
                 ]
             },
@@ -560,6 +595,12 @@
                         technique: "Digital design, photographic paper",
                         dimensions: "70 × 50 cm (27.6 × 19.7 in)",
                         description: ""
+                    },
+                    {
+                        title: "WITH THEIR HOME ON THEIR BACKS",
+                        technique: "Photograph of a material assemblage",
+                        dimensions: "80 × 60 cm (31.5 × 23.6 in)",
+                        description: "Where are they going?\nWhere no bombs fall\nWhere do no bombs fall?\n\nNowhere\nNowhere"
                     }
                 ]
             }
@@ -698,6 +739,6 @@
 <a class="nav-sec-next" href="sculptures.html"><div><p class="nav-sec-dir" data-en="Next →" data-es="Siguiente →">Next →</p><p class="nav-sec-nombre" data-en="Sculptures" data-es="Esculturas">Sculptures</p></div></a>
 </div>
 </nav>
-<!-- enlace-ficha:inicio --><script>(function(){var M={"2523": "works/2523.html", "ALZAN EL VUELO": "obras/alzan-el-vuelo.html", "THEY TAKE FLIGHT": "works/they-take-flight.html"};var t=document.getElementById("modal-title"),a=document.getElementById("modal-ficha");if(!t||!a)return;function u(){var h=M[(t.textContent||"").trim().toUpperCase()];if(h){a.href=h;a.style.display="inline-block";a.textContent=a.getAttribute(h.indexOf("works/")===0?"data-en":"data-es");}else{a.style.display="none";}}new MutationObserver(u).observe(t,{childList:true,characterData:true,subtree:true});u();})();</script><!-- enlace-ficha:fin -->
+<!-- enlace-ficha:inicio --><script>(function(){var M={"2523": "works/2523.html", "ALZAN EL VUELO": "obras/alzan-el-vuelo.html", "THEY TAKE FLIGHT": "works/they-take-flight.html", "CON LA CASA A CUESTAS": "obras/con-la-casa-a-cuestas.html", "WITH THEIR HOME ON THEIR BACKS": "works/with-their-home-on-their-backs.html"};var t=document.getElementById("modal-title"),a=document.getElementById("modal-ficha");if(!t||!a)return;function u(){var h=M[(t.textContent||"").trim().toUpperCase()];if(h){a.href=h;a.style.display="inline-block";a.textContent=a.getAttribute(h.indexOf("works/")===0?"data-en":"data-es");}else{a.style.display="none";}}new MutationObserver(u).observe(t,{childList:true,characterData:true,subtree:true});u();})();</script><!-- enlace-ficha:fin -->
 </body>
 </html>

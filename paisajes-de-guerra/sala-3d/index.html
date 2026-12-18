@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paisajes de guerra · sala en 3D</title>
-<meta name="description" content="Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 31 obras de acero, olivo y papel.">
+<meta name="description" content="Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 32 obras de acero, olivo y papel.">
 <link rel="canonical" href="https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paisajes de guerra · sala en 3D">
-<meta property="og:description" content="Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 31 obras de acero, olivo y papel.">
+<meta property="og:description" content="Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 32 obras de acero, olivo y papel.">
 <meta property="og:image" content="https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/og.jpg">
 <meta property="og:url" content="https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Recorrido en 3D por una sala de exposiciones realista para treinta y una obras: placas, relieves murales, piezas en peana y un libro en vitrina, a escala real, con focos de carril, sombras suaves y suelo de hormigón pulido. Se anda en primera persona con joystick o teclado, se ve la ficha de cada obra al mirarla y se cambia a una planta cenital numerada. Algunas obras se ven con su fotografía y el resto como volúmenes neutros provisionales. Es una maqueta virtual de montaje, parecida a una galería virtual o a un plano de museografía.">
+<meta name="claude:search" content="Recorrido en 3D por una sala de exposiciones realista para treinta y dos obras: placas, relieves murales, piezas en peana y un libro en vitrina, a escala real, con focos de carril, sombras suaves y suelo de hormigón pulido. Se anda en primera persona con joystick o teclado, se ve la ficha de cada obra al mirarla y se cambia a una planta cenital numerada. Algunas obras se ven con su fotografía y el resto como volúmenes neutros provisionales. Es una maqueta virtual de montaje, parecida a una galería virtual o a un plano de museografía.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobria, de catálogo de escultor
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--a
   "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/#pagina",
   "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/sala-3d/",
   "name": "Paisajes de guerra · sala en 3D",
-  "description": "Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 31 obras de acero, olivo y papel.",
+  "description": "Recorrido virtual por la exposición Paisajes de guerra de Luis González Palacios: 32 obras de acero, olivo y papel.",
   "inLanguage": "es",
   "isPartOf": {
     "@id": "https://lgonzalezpalacios.com/#web"
@@ -78,7 +78,7 @@ button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--a
 .views button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 </style>
 <div class="top">
-  <header class="hd pan"><h1>Paisajes de guerra</h1><p>Sala propuesta · 20 × 9 m · 180 m² · altura 3,6 m · 31 obras</p></header>
+  <header class="hd pan"><h1>Paisajes de guerra</h1><p>Sala propuesta · 20 × 9 m · 180 m² · altura 3,6 m · 32 obras</p></header>
   <nav class="views" id="views" aria-label="Puntos de vista"></nav>
 </div>
 
@@ -194,7 +194,8 @@ pl(27,'III','Press',2026),
 [28,'III','Genocidio','Olivo, hierro y mármol','63 × 36 × 38','4,8',2025,'Peana',63,36,38],
 pl(29,'III','El regreso',2026),
 [30,'Epílogo','Aquí había una ciudad. Gaza','Libro de artista, papel 250 g/m²','14 × 30','0,4',2026,'Vitrina',14,30,2],
-[31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','3,2',2025,'Peana',80,17,13]
+[31,'I','En pie','Olivo, hierro corrugado y acero inoxidable','80 × 17 × 13','3,2',2025,'Peana',80,17,13],
+[32,'III','Con la casa a cuestas','Fotografía sobre montaje matérico','80 × 60','—',2026,'Mural',80,60,3]
 ];
 const byN=n=>O[n-1],pad=n=>String(n).padStart(2,'0');
 // número que se muestra = orden del dossier (15-12-2026); n sigue siendo la clave interna de O, DOS, FOTO y MODEL
@@ -210,7 +211,7 @@ const FOTO={
 4:{ar:.752},
 5:{ar:.794},
 6:{ar:.754},
-1:{f:'obras/01.webp',bt:.03,side:0xeeeeea},2:{f:'obras/02.webp',bt:.03,side:0xeeeeea}};
+1:{f:'obras/01.webp',bt:.03,side:0xeeeeea},2:{f:'obras/02.webp',bt:.03,side:0xeeeeea},32:{f:'obras/32.webp',bt:.03,side:0xeeeeea}};
 // placas enmarcadas: fondo blanco con la foto, relieve separado del fondo y marco por delante
 for(const n of [3,4,5,6,7,8,9,18,19,20,21,22,23,24,25,27,29]){const s=pad(n);FOTO[n]=Object.assign({f:`obras/${s}.webp`,bt:.008,side:0x161616,frame:.011,lay:[[`obras/${s}r.webp`,6,.022,0x3a3633]]},FOTO[n])}
 // del dosier: [coordenadas, texto de la obra]
@@ -242,7 +243,8 @@ const MC='Múltiples coordenadas',DOS={
 28:['','Olivo y ferralla sobre mármol, el material de las lápidas.'],
 29:[MC,'Volver a casas que ya son escombros, en Gaza y en Ucrania. Imagen: vista aérea de Gaza, 30 de julio de 2025 (Heidi Levine / The Washington Post).'],
 30:['','El formato desplegable convierte la lectura en un recorrido por los restos de una ciudad.'],
-31:['','Una línea amarilla parte hoy Gaza en dos: el 65 % de la Franja es de acceso restringido (OCHA, noviembre de 2026). En el resto, hacinada, la gente sigue en pie.']};
+31:['','Una línea amarilla parte hoy Gaza en dos: el 65 % de la Franja es de acceso restringido (OCHA, noviembre de 2026). En el resto, hacinada, la gente sigue en pie.'],
+32:['','¿Dónde van? / Donde no caigan bombas / ¿Dónde no caen bombas? / En ninguna parte / En ninguna parte']};
 const QR=['111111100101000000111101001111111','100000100101100110101110101000001','101110101111001110000111101011101','101110101111000000100011101011101','101110101000011110001111001011101','100000101000011001110100001000001','111111101010101010101010101111111','000000001010001010011110000000000','101111100111111001010010001111100','000110010010111011111101001101111','001100101101011111000000111010110','011100000001110011101101010011110','010110111100001010011011010111001','111001011000010101100011001100111','100001110100010110101110011011010','010100010010000100000101011101100','110010100101100101000010110110001','010000000000111010111101001101101','110010110111100110101000010110110','010000010001011000000101000111110','100100111001100100100011110011000','100110001010011111001101001000101','101111101111000001010110011001110','101100000101011010011110000001110','100100110011000001010011111110000','000000001001011011011110100010101','111111100101110101000101101010110','100000101011001011100111100011100','101110101000010010000000111111000','101110101111111100100001010010011','101110101010001111101001101100000','100000100010010100011100010011100','111111101010001101111010110100010'];
 const dims=o=>{const h=o[8]/100,p=FOTO[o[0]];return[h,p&&p.ar?h*p.ar:o[9]/100,o[10]/100]};
 
@@ -291,7 +293,7 @@ function layoutWall(g,sp,dk,w,draw){const ink=dk?'rgba(236,231,223,.94)':'rgba(3
   return y+m*.6}
 function wallT(sp,dk){const scratch=document.createElement('canvas').getContext('2d'),W_=1024,H_=Math.ceil(layoutWall(scratch,sp,dk,W_,false));return [cv(W_,H_,(g,w,h)=>layoutWall(g,sp,dk,w,true)),H_/W_]}
 const panelT=(hd,dk)=>cv(512,512,(g,w,h)=>{g.fillStyle=dk?'rgba(236,231,223,.92)':'rgba(31,29,27,.9)';g.font='600 64px "Cormorant Garamond",Georgia,serif';g.fillText(hd,24,78);g.globalAlpha=.32;for(let i=0;i<13;i++)g.fillRect(24,126+i*26,(i%5===4?.5:.94)*(w-48),8);g.globalAlpha=.7;g.font='italic 26px "EB Garamond",Georgia,serif';g.fillText('texto de sala',24,h-24)});
-const titleT=cv(1024,256,g=>{g.fillStyle='#2a2725';g.font='600 112px "Cormorant Garamond",Georgia,serif';g.fillText('Paisajes de guerra',36,124);g.fillStyle='#4a443f';g.font='40px "EB Garamond",Georgia,serif';g.fillText('Luis González Palacios · treinta y una obras, 2023–2026',40,196)});
+const titleT=cv(1024,256,g=>{g.fillStyle='#2a2725';g.font='600 112px "Cormorant Garamond",Georgia,serif';g.fillText('Paisajes de guerra',36,124);g.fillStyle='#4a443f';g.font='40px "EB Garamond",Georgia,serif';g.fillText('Luis González Palacios · treinta y dos obras, 2023–2026',40,196)});
 const numT=n=>cv(64,64,g=>{g.fillStyle='#9e5a28';g.beginPath();g.arc(32,32,29,0,7);g.fill();g.fillStyle='#fff';g.font='600 28px "EB Garamond",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,32,34)});
 const poolT=cv(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,58,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
 const softT=cv(128,128,g=>{g.shadowColor='#000';g.shadowBlur=16;g.shadowOffsetX=1000;g.fillStyle='#000';g.fillRect(24-1000,24,80,80)});
@@ -382,7 +384,7 @@ function makeWork(o){const n=o[0],h=o[8]/100,w=o[9]/100,d=o[10]/100,t=o[3];let m
   else if(n===28){m=new T.Group();const b=new T.Mesh(new T.BoxGeometry(w,.08,d),std({map:marbleT,roughness:.3})),c=new T.Mesh(new T.BoxGeometry(w,h-.08,d),std({map:genoT,roughness:.75}));b.position.y=-h/2+.04;c.position.y=.04;m.add(b,c)}
   else m=bx(w,h,d,std({map:steelT(n),roughness:.62,metalness:.35}),mRust);
   m.userData.o=o;return m}
-function mural(n,x,z,f,dk){const o=byN(n),m=makeWork(o),[fx,fz]=F[f],[h,w,d]=dims(o),y=h>1?1.45:1.5,p=FOTO[n];
+function mural(n,x,z,f,dk,yc){const o=byN(n),m=makeWork(o),[fx,fz]=F[f],[h,w,d]=dims(o),y=yc||(h>1?1.45:1.5),p=FOTO[n];
   m.position.set(x+fx*(d/2+.012),y,-(z+fz*(d/2+.012)));m.rotation.y=PHI[f];scene.add(m);ray.push(m);
   {const dy=.015+Math.min(d,.12)*.35;plane(softMat(dk?.6:.42),(w+.03)/.625,(h+.03)/.625,x+fx*.002,y-dy,z+fz*.002,f)}
   const rx=-fz,rz=fx,k=w/2+.13;plane(std({map:cartT(o,dk),roughness:.8}),.15,.094,x+fx*.004+rx*k,1.27,z+fz*.004+rz*k,f);
@@ -438,8 +440,8 @@ peana(26,16.4,3.9,'W',.95,.46,.3);peana(28,16.4,1.9,'W',.85,.5,.5);
 // «Habitar la ausencia»: frente a quien entra desde el Ámbito II, en la cara oeste de la cámara
 cartel('obras/carteles/habitar-la-ausencia.webp?v=20261217b',16.92,7.4,'W',2.7,2310/3640,false,1.65);
 // «Con la casa a cuestas»: poema visual y poema, centrados en la pared del fondo (sur)
-cartel('obras/carteles/con-la-casa-a-cuestas-visual.webp?v=20261218',17.34,0,'N',1.1,2400/1697,false,1.6);
-cartel('obras/carteles/con-la-casa-a-cuestas-poema.webp?v=20261218',15.82,0,'N',1.245,1900/1520,false,1.6);
+mural(32,17.09,0,'N',false,1.75);
+cartel('obras/carteles/con-la-casa-a-cuestas-poema.webp?v=20261218',16.02,0,'N',.64,1900/1520,false,1.75);
 // Cámara · Epílogo
 cartel('obras/carteles/si-he-de-morir.webp?v=20261217',17.08,7.45,'E',.75,1248/851,true);
 // pantalla del vídeo del libro: pared este de la cámara, frente al libro (pasa las páginas mientras no haya vídeo)
@@ -516,7 +518,7 @@ function frameStop(n){const g=GEO[n];if(!g)return stops[n];const H=innerHeight,k
 function reframe(){if(pin&&GEO[pin[0]]&&!plan){const s=frameStop(pin[0]);if(Math.hypot(s.x-px,s.z-pz)<4)travel(s)}}
 $('#cX').addEventListener('click',e=>{e.stopPropagation();full=!full;card.classList.toggle('min',!full);$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(pin)reframe()});
 $('#cX').addEventListener('pointerdown',e=>e.stopPropagation());
-const TOUR=[1,2,3,4,5,6,7,8,9,10,11,31,13,14,15,16,17,12,18,19,20,21,22,23,24,25,26,27,28,29,30];
+const TOUR=[1,2,3,4,5,6,7,8,9,10,11,31,13,14,15,16,17,12,18,19,20,21,22,32,23,24,25,26,27,28,29,30];
 function tourGo(i){const N=TOUR.length;tourI=(i+N)%N;mark(-1);const n=TOUR[tourI],o=byN(n);$('#tl').textContent=(tourI+1)+' / '+N;pin=o;pinT=1e15;cur=null;showCard(o);travel(frameStop(n))}
 function tourOn(on){tourEl.hidden=!on;document.body.classList.toggle('touring',on);if(on)tourGo(tourI<0?0:tourI);else unpin()}
 function unpin(){pin=null;pinT=0;card.classList.remove('pin');document.body.classList.remove('pinned')}
@@ -614,7 +616,7 @@ function loop(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
   drawMap();renderer.render(scene,cam);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 $('#load').remove();
-hint(touch?'Toca el suelo para andar o una obra para acercarte · arrastra para mirar · «Visita guiada» recorre las 31 obras':'Clic en el suelo para andar o en una obra para acercarte · W A S D y arrastrar · «Visita guiada» recorre las 31 obras',8000);
+hint(touch?'Toca el suelo para andar o una obra para acercarte · arrastra para mirar · «Visita guiada» recorre las 32 obras':'Clic en el suelo para andar o en una obra para acercarte · W A S D y arrastrar · «Visita guiada» recorre las 32 obras',8000);
 }
 }
 </script>

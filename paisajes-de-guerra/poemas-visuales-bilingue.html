@@ -401,7 +401,7 @@
    "@type": "ItemList",
    "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/poemas-visuales-bilingue.html#obras",
    "name": "Poemas Visuales",
-   "numberOfItems": 2,
+   "numberOfItems": 3,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -443,6 +443,27 @@
        "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
       },
       "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/obras/alzan-el-vuelo.html"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "VisualArtwork",
+      "name": "Con la casa a cuestas",
+      "image": "https://lgonzalezpalacios.com/paisajes-de-guerra/imagenes/poema-visual-con-la-casa-a-cuestas.webp",
+      "artMedium": "Fotografía sobre montaje matérico",
+      "size": "80 × 60 cm",
+      "artform": "Poema visual",
+      "creator": {
+       "@type": "Person",
+       "@id": "https://lgonzalezpalacios.com/#artista",
+       "name": "Luis González Palacios"
+      },
+      "isPartOf": {
+       "@id": "https://lgonzalezpalacios.com/paisajes-de-guerra/#proyecto"
+      },
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/obras/con-la-casa-a-cuestas.html"
      }
     }
    ]
@@ -515,6 +536,14 @@
                 <p class="technique" data-es="Diseño digital, papel fotográfico · 70 × 50 cm" data-en="Digital design, photographic paper · 70 × 50 cm">Diseño digital, papel fotográfico · 70 × 50 cm</p>
             </div>
         </div>
+
+        <div class="artwork" data-index="2">
+            <img width="1500" height="2000" src="imagenes/poema-visual-con-la-casa-a-cuestas.webp" alt="Con la casa a cuestas — Poema visual. Luis González Palacios, fotografía sobre montaje matérico, 80 × 60 cm.">
+            <div class="artwork-label">
+                <h3 data-es="CON LA CASA A CUESTAS" data-en="WITH THEIR HOME ON THEIR BACKS">CON LA CASA A CUESTAS</h3>
+                <p class="technique" data-es="Fotografía sobre montaje matérico · 80 × 60 cm" data-en="Photograph of a material assemblage · 80 × 60 cm">Fotografía sobre montaje matérico · 80 × 60 cm</p>
+            </div>
+        </div>
     </div>
 
     <div class="modal" id="modal">
@@ -531,7 +560,7 @@
                 <h2 id="modal-title"></h2>
                 <p class="technique" id="modal-technique"></p>
                 <p class="dimensions" id="modal-dimensions"></p>
-                <p class="description" id="modal-description"></p>
+                <p class="description" id="modal-description" style="white-space:pre-line"></p>
 <!-- enlace-ficha:inicio --><a id="modal-ficha" href="#" style="display:none;margin-top:1.6rem;font-size:.95rem;letter-spacing:.04em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px" data-es="Ver ficha completa →" data-en="View full record →">Ver ficha completa →</a><!-- enlace-ficha:fin -->
             </div>
         </div>
@@ -540,7 +569,8 @@
     <script>
         const artworksData = [
             { img: "imagenes/poema-visual-2523.webp", alt: "2523" },
-            { img: "imagenes/poema-visual-alzan-el-vuelo.webp", alt: "Alzan el vuelo" }
+            { img: "imagenes/poema-visual-alzan-el-vuelo.webp", alt: "Alzan el vuelo" },
+            { img: "imagenes/poema-visual-con-la-casa-a-cuestas.webp", alt: "Con la casa a cuestas" }
         ];
 
         const translations = {
@@ -557,6 +587,12 @@
                         technique: "Diseño digital, papel fotográfico",
                         dimensions: "70 × 50 cm",
                         description: ""
+                    },
+                    {
+                        title: "CON LA CASA A CUESTAS",
+                        technique: "Fotografía sobre montaje matérico",
+                        dimensions: "80 × 60 cm",
+                        description: "¿Dónde van?\nDonde no caigan bombas\n¿Dónde no caen bombas?\n\nEn ninguna parte\nEn ninguna parte"
                     }
                 ]
             },
@@ -573,6 +609,12 @@
                         technique: "Digital design, photographic paper",
                         dimensions: "70 × 50 cm (27.6 × 19.7 in)",
                         description: ""
+                    },
+                    {
+                        title: "WITH THEIR HOME ON THEIR BACKS",
+                        technique: "Photograph of a material assemblage",
+                        dimensions: "80 × 60 cm (31.5 × 23.6 in)",
+                        description: "Where are they going?\nWhere no bombs fall\nWhere do no bombs fall?\n\nNowhere\nNowhere"
                     }
                 ]
             }
@@ -713,6 +755,6 @@
     </div>
   </nav>
 
-<!-- enlace-ficha:inicio --><script>(function(){var M={"2523": "obras/2523.html", "THEY TAKE FLIGHT": "works/they-take-flight.html", "ALZAN EL VUELO": "obras/alzan-el-vuelo.html"};var t=document.getElementById("modal-title"),a=document.getElementById("modal-ficha");if(!t||!a)return;function u(){var h=M[(t.textContent||"").trim().toUpperCase()];if(h){a.href=h;a.style.display="inline-block";a.textContent=a.getAttribute(h.indexOf("works/")===0?"data-en":"data-es");}else{a.style.display="none";}}new MutationObserver(u).observe(t,{childList:true,characterData:true,subtree:true});u();})();</script><!-- enlace-ficha:fin -->
+<!-- enlace-ficha:inicio --><script>(function(){var M={"2523": "obras/2523.html", "THEY TAKE FLIGHT": "works/they-take-flight.html", "ALZAN EL VUELO": "obras/alzan-el-vuelo.html", "CON LA CASA A CUESTAS": "obras/con-la-casa-a-cuestas.html", "WITH THEIR HOME ON THEIR BACKS": "works/with-their-home-on-their-backs.html"};var t=document.getElementById("modal-title"),a=document.getElementById("modal-ficha");if(!t||!a)return;function u(){var h=M[(t.textContent||"").trim().toUpperCase()];if(h){a.href=h;a.style.display="inline-block";a.textContent=a.getAttribute(h.indexOf("works/")===0?"data-en":"data-es");}else{a.style.display="none";}}new MutationObserver(u).observe(t,{childList:true,characterData:true,subtree:true});u();})();</script><!-- enlace-ficha:fin -->
 </body>
 </html>
