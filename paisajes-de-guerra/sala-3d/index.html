@@ -455,7 +455,7 @@ const scr=(()=>{const c=document.createElement('canvas');c.width=640;c.height=36
 const scrMat=bas({map:scr.tx,color:0xd4d4d4,toneMapped:false});box(19.955,6.97,20,7.93,1.22,1.78,mBlk,false);const scrMesh=plane(scrMat,.94,.53,19.953,1.5,7.45,'W');
 const scrIco=plane(bas({map:cv(256,256,(g,w,h)=>{g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(w/2,h/2,118,0,2*PI);g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.moveTo(98,70);g.lineTo(98,186);g.lineTo(194,128);g.closePath();g.fill()}),transparent:true,depthWrite:false,toneMapped:false}),.2,.2,19.946,1.5,7.45,'W');scrIco.visible=false;
 // vídeo del libro: suena según lo cerca que estés de la pantalla (muy bajo fuera de la cámara)
-const vid=document.createElement('video');vid.src='obras/libro.mp4';vid.loop=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';
+const vid=document.createElement('video');vid.src='obras/libro-y-poema.mp4';vid.loop=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';
 let vOK=false,soundOn=true,actv=false,sndHint=false,uPause=false;
 vid.addEventListener('playing',()=>{if(!vOK){const vt=new T.VideoTexture(vid);vt.encoding=T.sRGBEncoding;scrMat.map=vt;scrMat.needsUpdate=true;vOK=true}});
 function vidTick(){const inside=px>17.08&&pz>5.88;
