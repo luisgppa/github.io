@@ -76,6 +76,7 @@ button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--a
 .views::-webkit-scrollbar{display:none}
 .views button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;font-size:16px;cursor:pointer}
 .views button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(min-width:1000px) and (max-width:1500px){.views button{padding:0 12px}}
 </style>
 <div class="top">
   <header class="hd pan"><h1>Paisajes de guerra</h1><p>Sala propuesta · 20 × 9 m · 180 m² · altura 3,6 m · 32 obras</p></header>
@@ -149,7 +150,7 @@ body.touring .hd{display:none}
     <h3>A · Prólogo y Ámbito I — 8 × 9 m, 72 m²</h3>
     <p>Las dos impresiones junto a la entrada; las siete placas en línea en la pared del fondo, a 83 cm entre ejes; <i>Cenizas y silencio</i> en el tabique, con el poema del olivo, «Yo era la memoria», a su lado; en la pared de la entrada, a la derecha, la cita de Eduardo Galeano sobre el derecho de recordar; <i>Franja de Gaza</i> y <i>En pie</i> en díptico, en dos peanas a 90 cm entre ejes, frente a las impresiones del Prólogo.</p>
     <h3>B · Ámbito II — 5 × 9 m, 45 m²</h3>
-    <p>Los cinco relieves seguidos en una pared de 7,2 m, con 70 cm libres entre piezas, y un banco a 2,4 m de ellos. En el extremo norte, antes de pasar a la sala C, <i>La memoria del olivo</i> en peana, de cara a quien recorre la sala.</p>
+    <p>Los cinco relieves seguidos en una pared de 7,2 m, con 70 cm libres entre piezas, y un banco a 2,4 m de ellos. En el extremo norte, antes de pasar a la sala C, <i>La memoria del olivo</i> en peana, de cara a quien recorre la sala. Detrás, en la pared del fondo, las coordenadas de cincuenta lugares, veinticinco de Gaza y veinticinco de Ucrania, documentados por Airwars y Bellingcat: todas del mismo tamaño, en una línea y en la posición de los ladrillos de un muro de 4,5 m. Al mirarlas o tocarlas aparecen el lugar, la fecha y el hecho.</p>
     <h3>C · Ámbito III — 7 × 9 m, 63 m² con la cámara</h3>
     <p>Diez placas en dos paredes enfrentadas, a 1 m entre ejes; <i>Minab</i> y <i>Genocidio</i> en peana sobre el eje central. Al entrar, de frente, en la pared de la cámara, el texto «Habitar la ausencia». En la pared del fondo, el poema visual <i>Con la casa a cuestas</i> y, a su lado, el poema del mismo título. Paredes blancas y la misma luz neutra dirigida que el resto de la sala.</p>
     <h3>Cámara · Epílogo — 2,9 × 3,1 m</h3>
@@ -398,6 +399,79 @@ function panel(sp,x,z,f,dk,pw=.9){const [fx,fz]=F[f],[t,r]=wallT(sp,dk),ph=pw*r,
 function cartel(src,x,z,f,w,ar,dk,yc){const [fx,fz]=F[f],h=w*ar,y=yc||Math.max(1.5,h/2+.6),mat=std({color:0xf4efe6,roughness:.85});TL.load(src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=aniso;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true});
   const b=new T.Mesh(new T.BoxGeometry(w,h,.005),std({color:0xf2efe9}));b.position.set(x+fx*.0028,y,-(z+fz*.0028));b.rotation.y=PHI[f];scene.add(b);
   plane(mat,w,h,x+fx*.006,y,z+fz*.006,f);plane(poolMat(dk?.32:.07),w+.6,h+.7,x+fx*.0025,y+.1,z+fz*.0025,f);fixture(x+fx*1.15,z+fz*1.15,x,y,z)}
+// mural de coordenadas, rotulado sobre la pared f=S: todas iguales, en la posición de los ladrillos de un muro (una línea por ladrillo, hiladas de 3 y 2, a matajunta, sin dibujar juntas)
+// [latitud, longitud, fecha, localidad, emplazamiento, hecho, código (ISPT = Airwars; los demás, Bellingcat)]; se alternan Gaza y Ucrania
+// Gaza: CSV de PARED DE COORDENADAS y base del muro de 1000 ladrillos; Ucrania: la misma base, solo hechos verificados
+const COORD=[
+  ["31.280780", "34.257354", "2023-10-15", "Rafah", "Sede de la Asociación de Jóvenes Mujeres Musulmanas", "Bombardeo denunciado sobre la sede de la asociación; Airwars documenta seis o siete fallecidos.", "ISPT0201"],
+  ["49.671841", "37.207391", "2023-10-05", "Hroza", "Café y tienda del pueblo", "Un misil cayó sobre un café donde los vecinos celebraban un funeral.", "J78P3R"],
+  ["31.448141", "34.384299", "2024-09-24", "Campo de Nuseirat", "Vivienda de la familia al-Wasify, cerca del club Al-Ahly", "Ataque contra vivienda de al-Wasify; Airwars registra dieciséis civiles fallecidos.", "ISPT240924g"],
+  ["50.028167", "36.334478", "2024-05-25", "Járkov", "Hipermercado Epicentr", "Dos bombas aéreas alcanzaron el hipermercado un sábado por la tarde.", "1VNVT6"],
+  ["31.544458", "34.496863", "2024-10-29", "Beit Lahia", "Edificio de la familia Abu Nasr", "Un bombardeo derribó de madrugada un edificio donde se refugiaban familias desplazadas.", "ISPT291024B"],
+  ["46.649580", "32.628370", "2023-01-01", "Jersón", "Hospital infantil regional", "Un bombardeo en la noche de Año Nuevo dañó el hospital infantil.", "CIV1745"],
+  ["31.326601", "34.342172", "2023-10-10", "Abasan al-Kabira / Jan Yunis", "Residencia de la familia Qadeeh", "Ataque aéreo contra vivienda de familia Qadeeh al este de Jan Yunis; Airwars documenta al menos catorce fallecidos.", "ISPT0102m"],
+  ["46.592628", "30.800804", "2024-03-02", "Odesa", "Bloque de viviendas de nueve plantas", "Un dron derribó de madrugada parte del edificio.", "XR8P2A"],
+  ["31.422730", "34.346688", "2024-07-15", "Deir al-Balah", "Calle Al-Salam", "Ataque aéreo contra un entorno residencial de calle Al-Salam; Airwars documenta tres fallecidos.", "ISPT150724e"],
+  ["47.096504", "37.533650", "2022-03-09", "Mariúpol", "Hospital materno-infantil n.º 3", "Un bombardeo causó graves daños en el hospital.", "CIV0305"],
+  ["31.530995", "34.448368", "2023-10-31", "Campamento Al-Shati, Gaza", "Bloque residencial, calle Hamid", "Bombardeo denunciado contra bloque residencial y vivienda Abu Obeid; Airwars registra al menos veinticuatro muertos.", "ISPT0785"],
+  ["46.974725", "31.997233", "2022-03-29", "Mykolaiv", "Sede de la administración regional", "Un misil destruyó la parte central del edificio.", "CIV0561"],
+  ["31.442103", "34.395885", "2023-10-11", "Campo de Nuseirat", "Vivienda de la familia al-Naqeeb, calle Salah al-Din", "Bombardeo denunciado sobre vivienda de al-Naqeeb; Airwars documenta diecisiete civiles fallecidos.", "ISPT0133"],
+  ["48.419517", "35.067942", "2023-01-14", "Dnipró", "Bloque de viviendas, calle Naberezhna Peremohy, 118", "Un misil derribó un portal entero de un edificio de nueve plantas.", "CIV1780"],
+  ["31.419778", "34.351556", "2023-10-12", "Deir al-Balah", "Vivienda de la familia al-Azayza", "Ataque contra la vivienda de al-Azayza; Airwars registra al menos 26 civiles fallecidos, entre ellos menores.", "ISPT0136"],
+  ["50.451011", "30.481609", "2024-07-08", "Kiev", "Hospital infantil Ojmatdyt", "Un misil destruyó un edificio del mayor hospital infantil del país.", "M5DZBE"],
+  ["31.452680", "34.395334", "2024-08-01", "Campo de Nuseirat", "Vivienda de la familia Saad", "Ataque aéreo contra vivienda de Khamis Saad; dos o tres muertos según Airwars.", "ISPT010824a"],
+  ["49.821321", "24.020827", "2023-07-06", "Lviv", "Viviendas, calles Stryiska y Sakharova", "Un misil alcanzó de madrugada un gran edificio de viviendas.", "CIV2275"],
+  ["31.533320", "34.499070", "2023-10-31", "Yabalia", "Campo de refugiados de Yabalia", "Un bombardeo abrió grandes cráteres en una zona densamente habitada del campo.", "ISPT0783"],
+  ["47.096122", "37.548139", "2022-03-16", "Mariúpol", "Teatro dramático", "Un bombardeo aéreo destruyó el teatro, donde se refugiaban cientos de civiles.", "CIV0400"],
+  ["31.449814", "34.382804", "2023-10-23", "Campo de Nuseirat", "Vivienda de la familia al-Saafin", "Bombardeo denunciado sobre vivienda de al-Saafin; Airwars documenta al menos doce civiles fallecidos.", "ISPT0504"],
+  ["50.905183", "34.794994", "2025-04-13", "Sumy", "Centro de la ciudad", "Dos misiles cayeron en el centro la mañana del Domingo de Ramos.", "MGVV9V"],
+  ["31.553853", "34.489818", "2024-09-29", "Beit Lahia", "Escuela Umm al-Fahm", "Ataque declarado contra escuela Umm al-Fahm que alojaba desplazados; Airwars registra cuatro fallecidos y quince heridos.", "ISPT290924j"],
+  ["47.787277", "35.271217", "2022-09-30", "Zaporiyia", "Convoy de civiles a la salida de la ciudad", "Varios misiles cayeron sobre una fila de coches que iba a cruzar a la zona ocupada.", "CIV1478"],
+  ["31.509642", "34.443460", "2023-11-05", "Ciudad de Gaza", "Edificio Al-Safadi, calle Al-Sinaa", "Dos misiles alcanzaron edificio de siete plantas donde residía la familia al-Rayees; Airwars registra ocho muertos.", "ISPT0905"],
+  ["50.309797", "34.869819", "2022-02-25", "Ojtirka", "Guardería Sonechko", "Munición de racimo alcanzó la guardería, donde se refugiaban vecinos.", "CIV0024"],
+  ["31.411806", "34.323111", "2024-04-01", "Deir al-Balah", "Convoy de World Central Kitchen", "Un ataque contra los vehículos de la ONG mató a siete cooperantes.", "ISPT010424G"],
+  ["48.927561", "38.246117", "2022-05-07", "Bilohorivka", "Escuela", "Una bomba aérea destruyó la escuela, donde se refugiaban unas noventa personas.", "CIV0915"],
+  ["31.534516", "34.502574", "2023-10-30", "Campo de Jabalia", "Vivienda de la familia Nofal", "Bombardeo denunciado sobre vivienda de la familia Nofal, con daños a una ambulancia; Airwars documenta nueve heridos.", "ISPT0747"],
+  ["47.964942", "33.441603", "2025-04-04", "Krivói Rog", "Parque infantil y viviendas", "Un misil cayó junto a un parque infantil en una zona de viviendas.", "ZF8FJY"],
+  ["31.414521", "34.350099", "2023-10-21", "Deir al-Balah", "Vivienda de la familia al-Masry", "Bombardeo denunciado contra la vivienda de la familia al-Masry; al menos seis fallecidos civiles según Airwars.", "ISPT0447"],
+  ["51.500056", "31.278280", "2022-03-03", "Chernígov", "Conjunto de viviendas", "Un bombardeo aéreo alcanzó un conjunto de viviendas.", "CIV0189"],
+  ["31.346369", "34.253842", "2024-09-10", "Al-Mawasi, Jan Yunis", "Campamento de tiendas", "Un bombardeo nocturno abrió cráteres en un campamento de desplazados.", "ISPT100924A"],
+  ["48.725499", "37.543010", "2022-04-08", "Kramatorsk", "Estación de tren", "Un misil con munición de racimo cayó sobre la estación, llena de personas que esperaban ser evacuadas.", "CIV0722"],
+  ["31.535431", "34.464596", "2023-10-22", "Ciudad de Gaza", "Vivienda Abu al-Omrain, barrio Sheikh Radwan", "Bombardeo de vivienda de la familia Abu al-Omrain; Airwars documenta once civiles fallecidos.", "ISPT0480"],
+  ["49.603458", "34.496363", "2025-02-01", "Poltava", "Bloque de viviendas", "Un misil derribó parte de un bloque de viviendas.", "MCF9LU"],
+  ["31.445564", "34.396676", "2023-10-22", "Campo de Nuseirat", "Vivienda de la familia Zaqout, cerca del tribunal de la sharía", "Ataque aéreo denunciado contra vivienda de Zaqout; Airwars registra víctimas heridas, incluidos menores.", "ISPT0478"],
+  ["50.471756", "30.453856", "2022-03-01", "Kiev", "Torre de televisión", "Un ataque contra la torre mató a cinco personas, entre ellas el cámara Yevhenii Sakun.", "CIV0137"],
+  ["31.518689", "34.464382", "2024-08-10", "Al-Daraj, ciudad de Gaza", "Escuela Al-Tabi’een", "Un bombardeo alcanzó la mezquita de la escuela durante el rezo del alba.", "ISPT100824F"],
+  ["49.239303", "28.492370", "2022-07-14", "Vínnitsa", "Centro de la ciudad", "Varios misiles alcanzaron oficinas y comercios en el centro.", "CIV1169"],
+  ["31.281043", "34.260533", "2023-10-25", "Rafah", "Vivienda de la familia al-Shaer, cerca de mezquita Al-Isra", "Bombardeo denunciado sobre vivienda de al-Shaer; Airwars registra siete muertos y varias personas heridas.", "ISPT0615"],
+  ["49.069889", "33.425336", "2022-06-27", "Kremenchuk", "Centro comercial Amstor", "Un misil incendió el centro comercial a media tarde.", "CIV1120"],
+  ["31.503694", "34.462428", "2023-10-19", "Ciudad de Gaza", "Iglesia ortodoxa de San Porfirio", "Un bombardeo derribó parte del recinto de la iglesia, donde se refugiaban cientos de desplazados.", "ISPT0372"],
+  ["50.490049", "30.260190", "2022-03-06", "Irpín", "Cruce en la ruta de evacuación", "Durante horas cayeron proyectiles sobre el cruce por el que huían cientos de civiles.", "CIV0217"],
+  ["31.537684", "34.511293", "2024-10-17", "Beit Lahia", "Escuela Khalifa bin Zayed", "Ataque denunciado contra escuela usada como refugio; un civil muerto y otras personas heridas o desaparecidas según Airwars.", "ISPT171024a"],
+  ["48.735393", "37.586969", "2023-06-27", "Kramatorsk", "Restaurante en el centro", "Un misil alcanzó un restaurante lleno a las 19:30. Entre los muertos, la escritora Victoria Amelina.", "CIV2265"],
+  ["31.418431", "34.355579", "2023-10-21", "Deir al-Balah", "Vivienda de la familia Abu Assad, junto al hospital Al-Aqsa", "Bombardeo denunciado contra vivienda familiar; Airwars documenta siete civiles fallecidos.", "ISPT0446"],
+  ["48.766768", "30.217453", "2023-04-28", "Uman", "Bloque de viviendas", "Un misil derribó de madrugada parte de un bloque de viviendas.", "CIV2023"],
+  ["31.267125", "34.273894", "2023-10-17", "Rafah", "Vivienda de la familia al-Jazzar, zona Al-Tanour", "Bombardeo denunciado sobre vivienda de la familia al-Jazzar; Airwars documenta al menos nueve fallecidos.", "ISPT0291"],
+  ["49.198419", "37.278106", "2022-03-09", "Izium", "Bloque de viviendas, calle Pershotravneva, 2", "Un ataque derribó un bloque de viviendas.", "CIV1922"]];
+const coMark=plane(bas({color:C(0x9e5a28)}),1,.01,0,0,0,'S');coMark.visible=false;   // raya bajo la coordenada que muestra la ficha
+function muralCoord(cx,z,w,y1,nf,ph){const px_=touch?2048:4096,k=px_/w,pw=w/3,H_=nf*ph,x0=cx-w/2,fnt=s=>`${s}px "EB Garamond",Georgia,serif`;
+  // centro de cada ladrillo: hilada f, posición i
+  const pos=[];for(let f=0;f<nf;f++)for(let i=0;i<(f%2?2:3);i++)pos.push([(i+(f%2?1:.5))*pw,(f+.5)*ph]);
+  const tw=pw*.84,th=tw/10.876*.64;
+  const t=cv(px_,Math.round(H_*k),g=>{g.fillStyle='rgba(31,29,27,.93)';g.textBaseline='alphabetic';g.font=fnt(1000);
+    // cifras de ancho fijo, para que grados y decimales caigan en vertical
+    const run=(s,x,y,draw)=>{const d=g.measureText('0').width;for(const c of s){const m=g.measureText(c).width,dig=c>='0'&&c<='9';if(draw)g.fillText(c,x+(dig?(d-m)/2:0),y);x+=dig?d:m}return x};
+    const fs=tw*k/run('00.000000° N  00.000000° E',0,0)*1000;g.font=fnt(fs);
+    COORD.forEach((c,n)=>{const [x,y]=pos[n],l=(x-tw/2)*k,b=(y+th/2)*k;run(c[0]+'° N  '+c[1]+'° E',l,b,true)});
+    // leyenda en el medio ladrillo que queda libre al final de la última hilada
+    const lx=(w-pw/2+(pw-tw)/2)*k,ly=(nf-.5)*ph,lw=(pw/2-(pw-tw)/2)*k,ys=COORD.map(c=>+c[2].slice(0,4)),fit=(s,st,fam,yy)=>{g.font=st+'100px '+fam;const q=lw/g.measureText(s).width*100;g.font=st+q+'px '+fam;g.fillText(s,lx,yy*k)};
+    fit('Gaza y Ucrania, '+Math.min(...ys)+'–'+Math.max(...ys),'italic 600 ','"Cormorant Garamond",Georgia,serif',ly-.012);
+    fit(COORD.length+' lugares. Fuentes: Airwars y Bellingcat','','"EB Garamond",Georgia,serif',ly+th/2)});
+  plane(std({map:t,transparent:true,roughness:.9,depthWrite:false}),w,H_,cx,y1-H_/2,z-.004,'S');
+  plane(poolMat(.08),w+.4,H_+.4,cx,y1-H_/2+.1,z-.0025,'S');
+  for(const q of [-w/3,0,w/3])fixture(cx+q,z-1.15,cx+q,y1-H_/2,z,'S'+z.toFixed(2),'x');
+  COORD.forEach((c,n)=>{const o=['c'+n],x=x0+pos[n][0],y=y1-pos[n][1],m=plane(bas({visible:false}),pw,ph,x,y,z-.006,'S');o.co=c;o.mk=[x,y-th/2-.022,tw];m.userData.o=o;ray.push(m);
+    GEO[o[0]]={x,z,y,fx:0,fz:-1,w:pw,h:ph,dmin:1.6}})}
 const MODEL={11:{url:'obras/3d/franja.glb',s:.957,ry:-PI/2},12:{url:'obras/3d/memoria.glb',s:.704,ry:-PI/2},31:{url:'obras/3d/enpie.glb',s:1.04,ry:0},28:{url:'obras/3d/genocidio.glb',s:.643,ry:-PI/2},26:{url:'obras/3d/minab.glb',s:.601,ry:-PI/2}};
 const gltf=window.THREE&&T.GLTFLoader?new T.GLTFLoader():null;
 function loadModel(n,ph,x,z,f,ph0,m){const M=MODEL[n];if(!M||!gltf)return;
@@ -434,6 +508,8 @@ cartel('obras/carteles/la-memoria-galeano.webp?v=20261217b',5.8,0,'N',5,2100/728
 cartel('obras/carteles/el-que-investiga.webp?v=20261217',8.08,3.7,'E',.8,1448/1086);
 peana(12,9.5,6.7,'S',1.0,.42,.32);
 [.95,2.26,3.57,4.91,6.25].forEach((z,i)=>mural(13+i,12.92,z,'W'));
+// mural de coordenadas, en la pared del fondo (norte): se ve al entrar en el Ámbito II y se pasa ante él para ir al III
+muralCoord(10.5,9,4.5,3.2,20,.142);
 // C · Ámbito III
 [5.4,4.4,3.4,2.4,1.4].forEach((z,i)=>mural(18+i,13.08,z,'E'));
 [[23,1],[24,2],[25,3],[27,4],[29,5]].forEach(([n,z])=>mural(n,20,z,'W'));
@@ -526,7 +602,7 @@ function unpin(){pin=null;pinT=0;card.classList.remove('pin');document.body.clas
 $('#tp').addEventListener('click',()=>tourGo(tourI-1));$('#tn').addEventListener('click',()=>tourGo(tourI+1));$('#tx').addEventListener('click',()=>tourOn(false));
 $('#ui').addEventListener('click',()=>document.body.classList.remove('clean'));
 
-const V=[['Entrada',1.7,1.0,.5,0],['Prólogo',2.4,3.1,-1.2,0],['Ámbito I',4,5.3,0,.04],['Ámbito II',9.4,3.6,PI/2,0],['Ámbito III',15.1,6.9,2.9,-.04],['Epílogo',19.5,6.3,-.94,-.3],['Fachada',2.2,-4.8,.3,0]];
+const V=[['Entrada',1.7,1.0,.5,0],['Prólogo',2.4,3.1,-1.2,0],['Ámbito I',4,5.3,0,.04],['Ámbito II',9.4,3.6,PI/2,0],['Mural',11.1,5.2,-.07,.09],['Ámbito III',15.1,6.9,2.9,-.04],['Epílogo',19.5,6.3,-.94,-.3],['Fachada',2.2,-4.8,.3,0]];
 const nav=$('#views');
 nav.innerHTML='<button class="pan" data-v="g">Visita guiada</button>'+V.map((v,i)=>`<button class="pan" data-v="${i}" aria-pressed="${i?'false':'true'}">${v[0]}</button>`).join('')+'<button class="pan" data-v="p" aria-pressed="false">Planta</button><button class="pan" data-v="i">Programa</button><button class="pan" data-v="snd">Sonido: sí</button><button class="pan" data-v="fs">Pantalla completa</button><button class="pan" data-v="h">Ocultar controles</button>';
 function mark(i){nav.querySelectorAll('button').forEach(b=>{if(!['i','g','fs','h','snd'].includes(b.dataset.v))b.setAttribute('aria-pressed',String(b.dataset.v===String(i)||(b.dataset.v==='p'&&plan)))})}
@@ -549,7 +625,10 @@ function setPlan(on){if(on){ls.x=ls.y=lt.x=lt.y=0;lensOn=false;cam.aspect=innerW
 
 const card=$('#card');
 let full=innerWidth>760;card.classList.toggle('min',!full);
-function showCard(o){if(o===cur)return;cur=o;card.classList.toggle('pin',!!(o&&pin===o));document.body.classList.toggle('pinned',!!(o&&pin===o));$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(!o){card.classList.remove('on');return}const a=o[1];
+function showCard(o){if(o===cur)return;cur=o;coMark.visible=!!(o&&o.co);$('#cT').style.fontVariantNumeric=o&&o.co?'lining-nums':'';card.classList.toggle('pin',!!(o&&pin===o));document.body.classList.toggle('pinned',!!(o&&pin===o));$('#cX').textContent=full?'Ficha breve':'Ficha completa';if(!o){card.classList.remove('on');return}
+  if(o.co){const c=o.co,q=o.mk;coMark.position.set(q[0],q[1],-8.993);coMark.scale.x=q[2];$('#cN').textContent='Ámbito II · Mural de coordenadas';$('#cT').textContent=c[0]+'° N, '+c[1]+'° E';$('#cTec').textContent=c[3]+'. '+c[4];
+    $('#cM').textContent=new Date(c[2]+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});$('#cC').textContent='';$('#cD').textContent=c[5];$('#cF').textContent='Fuente: '+(c[6].startsWith('ISPT')?'Airwars':'Bellingcat')+', '+c[6];card.classList.add('on');return}
+  const a=o[1];
   $('#cN').textContent=pad(shown(o[0]))+' · '+(a==='Prólogo'||a==='Epílogo'?a:'Ámbito '+a);$('#cT').textContent=o[2];$('#cTec').textContent=o[3];
   $('#cM').textContent=o[4]+' cm'+(o[5]==='—'?'':' · '+o[5]+' kg')+' · '+o[6]+' · '+o[7];const dd=DOS[o[0]]||['',''];$('#cC').textContent=dd[0];$('#cD').textContent=dd[1];const p=FOTO[o[0]];$('#cF').textContent=p?(p.nota||''):MODEL[o[0]]?'Modelo 3D aproximado, generado a partir de fotos':'';card.classList.add('on')}
 const own=ob=>{while(ob&&!ob.userData.o)ob=ob.parent;return ob?ob.userData.o:null};
