@@ -62,6 +62,7 @@
     .secciones-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:0.5px solid var(--border)}
 
     .seccion-card{padding:32px;border:0.5px solid var(--border);transition:background .2s;cursor:pointer;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:28px;align-content:start;color:var(--ink)}
+    .seccion-card:last-child:nth-child(odd){grid-column:1 / -1}
     .seccion-card:hover{background:rgba(158,90,40,.04)}
     .seccion-card > :not(.seccion-img){grid-column:2}
     .seccion-img{grid-column:1;grid-row:1 / span 5;display:block;width:132px;height:auto;aspect-ratio:4/5;object-fit:cover;transition:opacity .25s}
@@ -171,6 +172,11 @@
       "@type": "CreativeWork",
       "name": "Minab",
       "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/minab.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Aquí había una ciudad. Gaza",
+      "url": "https://lgonzalezpalacios.com/paisajes-de-guerra/aqui-habia-una-ciudad.html"
     }
   ]
 }
@@ -281,6 +287,15 @@
         <h2 class="seccion-titulo" data-es="Cenizas y silencio" data-en="Ashes and Silence">Cenizas y silencio</h2>
         <p class="seccion-meta" data-es="1 obra · Olivo y hierro corrugado · 120 × 77 × 23 cm" data-en="1 work · Olive wood and corrugated iron · 120 × 77 × 23 cm">1 obra · Olivo y hierro corrugado · 120 × 77 × 23 cm</p>
         <p class="seccion-desc" data-es="Agosto de 2025. El ejército de Israel arrancó 10 676 olivos en la aldea de <span style='white-space:nowrap'>Al-Mughayyir</span>." data-en="August 2025. The Israeli army uprooted 10,676 olive trees in the village of <span style='white-space:nowrap'>Al-Mughayyir</span>.">Agosto de 2025. El ejército de Israel arrancó 10 676 olivos en la aldea de <span style='white-space:nowrap'>Al-Mughayyir</span>.</p>
+        <span class="seccion-enter" data-es="Entrar →" data-en="Enter →">Entrar →</span>
+      </a>
+
+      <a class="seccion-card" href="aqui-habia-una-ciudad.html">
+        <img class="seccion-img" src="imagenes/portada-vii.webp" width="360" height="450" loading="lazy" alt="Aquí había una ciudad. Gaza — Luis González Palacios. Libro de artista en acordeón, 2026.">
+        <p class="seccion-num" data-es="VII" data-en="VII">VII</p>
+        <h2 class="seccion-titulo" data-es="Aquí había una ciudad. Gaza" data-en="There Was a City Here. Gaza">Aquí había una ciudad. Gaza</h2>
+        <p class="seccion-meta" data-es="1 obra · Libro de artista en acordeón · 14 × 30 cm por hoja" data-en="1 work · Accordion-fold artist’s book · 14 × 30 cm per page">1 obra · Libro de artista en acordeón · 14 × 30 cm por hoja</p>
+        <p class="seccion-desc" data-es="El libro nace de unos versos del poeta palestino Refaat Alareer y convierte la lectura en un recorrido por los restos de una ciudad." data-en="The book grows out of lines by the Palestinian poet Refaat Alareer and turns reading into a walk through the remains of a city.">El libro nace de unos versos del poeta palestino Refaat Alareer y convierte la lectura en un recorrido por los restos de una ciudad.</p>
         <span class="seccion-enter" data-es="Entrar →" data-en="Enter →">Entrar →</span>
       </a>
 
