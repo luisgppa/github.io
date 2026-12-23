@@ -524,7 +524,7 @@ cartel('obras/carteles/si-he-de-morir.webp?v=20261217',17.08,7.45,'E',.75,1248/8
 // pantalla del vídeo del libro: pared este de la cámara, frente al libro (pasa las páginas mientras no haya vídeo)
 const scr=(()=>{const c=document.createElement('canvas');c.width=640;c.height=360;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,640,360);
   const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;const imgs=[];let t0=0,li=-1,ok=false;
-  for(let k=1;k<=28;k++){const im=new Image();im.src=`obras/libro/p${pad(k)}.webp`;imgs.push(im)}
+  for(let k=1;k<=28;k++){const im=new Image();im.src=`obras/libro/p${pad(k)}.webp?v=20261223`;imgs.push(im)}
   const draw=(im,a)=>{if(!im.complete||!im.naturalWidth)return false;const sc=Math.min(600/im.naturalWidth,330/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;g.globalAlpha=a;g.drawImage(im,(640-w)/2,(360-h)/2,w,h);g.globalAlpha=1;return true};
   return{tx,tick(t){if(!t0)t0=t;const e=(t-t0)/1000,per=6,ph=e%per,i=Math.floor(e/per)%28,f=ph>per-1?ph-(per-1):0;
     if(i!==li||f>0||!ok){g.fillStyle='#000';g.fillRect(0,0,640,360);ok=draw(imgs[i],1);if(f>0)draw(imgs[(i+1)%28],f);li=i;tx.needsUpdate=true}}}})();
@@ -555,7 +555,7 @@ plane(bas({map:cv(256,96,(g,w,h)=>{g.fillStyle='#0b7a3e';g.fillRect(0,0,w,h);g.f
   for(let k=0;k<14;k++){const [ax,az]=pts[k],[bx_,bz]=pts[k+1],g=new T.Group();g.position.set((ax+bx_)/2,.95+LH/2+.002,-(az+bz)/2);g.rotation.y=Math.atan2(bz-az,bx_-ax);
     const mf=std({color:0xffffff,roughness:.9}),mb=std({color:0xffffff,roughness:.9}),f=new T.Mesh(new T.PlaneGeometry(L,LH),mf),b=new T.Mesh(new T.PlaneGeometry(L,LH),mb);
     mf.visible=mb.visible=false;f.position.z=.0006;b.position.z=-.0006;b.rotation.y=PI;g.add(f,b);g.userData.o=o;scene.add(g);ray.push(g);
-    photo(`obras/libro/p${pad(k+1)}.webp`,[mf]);photo(`obras/libro/p${pad(28-k)}.webp`,[mb])}
+    photo(`obras/libro/p${pad(k+1)}.webp?v=20261223`,[mf]);photo(`obras/libro/p${pad(28-k)}.webp?v=20261223`,[mb])}
   fplane(bas({color:0x000000,transparent:true,opacity:.62,depthWrite:false}),2.92,3.12,18.54,7.44,.003);fplane(poolMat(.4),(x2-x1)*.9,(z2-z1)*.95,x,z,.953);fplane(poolMat(.22),2.4,2.6,x,z);fixture(x+1,z,x,1.02,z);
   plane(std({map:cartT(o,true),roughness:.8}),.15,.094,x2+.004,.83,z,'E');num(30,x,z);stops[30]={x:18.85,z:7.4,yaw:-PI/2,pitch:-.55};dots.push([x,z])}
 railsBuild();
