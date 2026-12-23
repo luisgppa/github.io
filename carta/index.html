@@ -14,9 +14,9 @@
 :root{--papel:#f4f1ec;--tinta:#111;--gris:#555;--mar:#38525c;--oxido:#9e5a28;--linea:#c9c4bb}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--papel);color:var(--tinta);font:20px/1.5 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
-.anverso{display:block;width:100%;height:auto}
-main{padding:28px 24px 56px;max-width:660px;margin:0 auto}
-.saludo{font:500 44px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mar)}
+.anverso{display:block;height:min(56vh,141vw);width:auto;max-width:100%;margin:0 auto}
+main{padding:32px 24px 56px;max-width:660px;margin:0 auto}
+.saludo{font:500 44px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mar);margin-bottom:14px}
 .intro{margin-bottom:20px}
 label{display:block}
 textarea,input[type=text],input[type=email]{width:100%;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--gris);padding:8px 0;-webkit-appearance:none;appearance:none}
@@ -39,20 +39,16 @@ button:hover{background:#263b43}button:disabled{opacity:.6;cursor:default}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vuela .cometa{transform:translate(260px,-1500px) rotate(6deg);transition:transform 3.2s cubic-bezier(.5,0,.7,.4)}
 @media(min-width:900px){
-body{display:grid;grid-template-columns:auto 1fr;align-items:start}
-.postal{position:sticky;top:0;height:100vh}
-.anverso{height:100vh;width:auto;max-width:50vw}
-main{padding:56px 48px;width:100%}
+main{padding-top:64px}
 .saludo{font-size:58px;margin-bottom:18px}
 }
-@media(max-width:899px){#saludo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){.vuela .cometa{transition:none;transform:none}}
 </style>
 <!-- Cloudflare Web Analytics -->
 <script>(function(){try{var q=location.search;if(/[?&]sinestadisticas(?:[=&]|$)/.test(q))localStorage.setItem('lgp-sin-estadisticas','1');if(/[?&]conestadisticas(?:[=&]|$)/.test(q))localStorage.removeItem('lgp-sin-estadisticas');if(localStorage.getItem('lgp-sin-estadisticas'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "ba10a27b16894cfb8f6bfe64a823ceec"}');document.head.appendChild(s)})();</script>
 </head>
 <body>
-<div class="postal" id="postal">
+<div class="postal" id="postal" hidden>
 <svg class="anverso" viewBox="0 0 1050 1480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una cometa blanca de cola larga sobre el mar. Amiga, amigo palestino:">
 <rect width="1050" height="1480" fill="#8ba0a6"/>
 <rect y="1050" width="1050" height="430" fill="#38525c"/>
@@ -118,10 +114,10 @@ if(!BUZON)return falla('El buzón todavía no está abierto. Tu carta no se ha e
 var b=$('enviar');b.disabled=true;b.textContent='Enviando…';
 fetch(BUZON,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({carta:t.value.trim(),nombre:$('nombre').value.trim(),lugar:$('lugar').value.trim(),correo:correo,permiso:$('permiso').checked,web:$('web').value})})
 .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;
-$('carta').hidden=true;$('recibida').hidden=false;$('postal').classList.add('vuela');$('recibida').focus({preventScroll:true});scrollTo({top:0})})
+$('carta').hidden=true;$('recibida').hidden=false;$('postal').hidden=false;$('recibida').focus({preventScroll:true});scrollTo({top:0});setTimeout(function(){$('postal').classList.add('vuela')},900)})
 .catch(function(){falla('No se ha podido enviar. Tu carta sigue aquí: inténtalo de nuevo en un momento.')})
 .then(function(){b.disabled=false;b.textContent='Enviar la carta'})});
-$('otra').addEventListener('click',function(){$('carta').reset();$('cajaPermiso').hidden=true;medir();$('postal').classList.remove('vuela');$('recibida').hidden=true;$('carta').hidden=false;t.focus()});
+$('otra').addEventListener('click',function(){$('carta').reset();$('cajaPermiso').hidden=true;medir();$('postal').classList.remove('vuela');$('postal').hidden=true;$('recibida').hidden=true;$('carta').hidden=false;t.focus()});
 })();
 </script>
 </body>
