@@ -13,24 +13,24 @@
 <style>
 :root{--papel:#f4f1ec;--tinta:#111;--gris:#555;--mar:#38525c;--oxido:#9e5a28;--linea:#c9c4bb}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--papel);color:var(--tinta);font:20px/1.5 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
-.anverso{display:block;height:min(56vh,141vw);width:auto;max-width:100%;margin:0 auto}
-main{padding:32px 24px 56px;max-width:660px;margin:0 auto}
-.saludo{font:500 44px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--mar);margin-bottom:14px}
+body{background:var(--papel);color:var(--tinta);font:23px/1.45 'EB Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+.anverso{display:block;height:min(74vh,141vw);width:auto;max-width:100%;margin:0 auto}
+main{padding:28px 22px 56px;max-width:920px;margin:0 auto}
+.saludo{font:500 clamp(48px,15.2vw,64px)/1 'Cormorant Garamond',Georgia,serif;color:var(--mar);margin-bottom:14px}
 .intro{margin-bottom:20px}
 label{display:block}
 textarea,input[type=text],input[type=email]{width:100%;font:inherit;color:inherit;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--gris);padding:8px 0;-webkit-appearance:none;appearance:none}
-textarea{display:block;font-size:22px;line-height:36px;min-height:289px;padding:0;resize:none;overflow:hidden;border:0;background:repeating-linear-gradient(transparent 0 35px,var(--linea) 35px 36px)}
+textarea{display:block;font-size:26px;line-height:44px;min-height:353px;padding:0;resize:none;overflow:hidden;border:0;background:repeating-linear-gradient(transparent 0 43px,var(--linea) 43px 44px)}
 ::placeholder{color:#6b665f;opacity:1}
 :focus-visible{outline:2px solid var(--oxido);outline-offset:5px}
-.cuenta{text-align:right;font-size:17px;color:var(--gris);margin:6px 0 18px}
+.cuenta{text-align:right;font-size:19px;color:var(--gris);margin:6px 0 18px}
 .campo{margin-bottom:24px}
-.campo small,.legal{font-size:17px;line-height:1.45;color:var(--gris)}
+.campo small,.legal{font-size:19px;line-height:1.45;color:var(--gris)}
 .campo small{display:block;margin-top:6px}
-.permiso{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.4;margin:-6px 0 26px}
-.permiso input{flex:none;width:24px;height:24px;accent-color:var(--mar)}
+.permiso{display:flex;gap:12px;align-items:flex-start;font-size:21px;line-height:1.4;margin:-6px 0 26px}
+.permiso input{flex:none;width:28px;height:28px;accent-color:var(--mar)}
 .trampa{position:absolute;left:-9999px}
-button{width:100%;min-height:58px;font:500 21px 'EB Garamond',Georgia,serif;color:#fff;background:var(--mar);border:0;cursor:pointer}
+button{width:100%;min-height:68px;font:500 25px 'EB Garamond',Georgia,serif;color:#fff;background:var(--mar);border:0;cursor:pointer}
 button:hover{background:#263b43}button:disabled{opacity:.6;cursor:default}
 .aviso{color:#8c2f16;margin-top:14px}.aviso:empty{display:none}
 .legal{margin-top:26px}a{color:var(--oxido)}
@@ -39,8 +39,10 @@ button:hover{background:#263b43}button:disabled{opacity:.6;cursor:default}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vuela .cometa{transform:translate(260px,-1500px) rotate(6deg);transition:transform 3.2s cubic-bezier(.5,0,.7,.4)}
 @media(min-width:900px){
-main{padding-top:64px}
-.saludo{font-size:58px;margin-bottom:18px}
+body{font-size:26px}
+main{padding:56px 40px 72px}
+.saludo{font-size:88px;margin-bottom:22px}
+textarea{font-size:31px;line-height:52px;min-height:417px;background:repeating-linear-gradient(transparent 0 51px,var(--linea) 51px 52px)}
 }
 @media(prefers-reduced-motion:reduce){.vuela .cometa{transition:none;transform:none}}
 </style>
@@ -100,7 +102,7 @@ main{padding-top:64px}
 var BUZON='https://script.google.com/macros/s/AKfycbwns7O1BGM5v9dAcFaNKYvidKttuNtIFW-pMk21uApssQLPmdJIUFTICojolt-xSv-T/exec';
 (function(){
 var $=function(i){return document.getElementById(i)},t=$('texto');
-function medir(){$('n').textContent=700-t.value.length;t.style.height='auto';t.style.height=Math.max(289,t.scrollHeight)+'px'}
+function medir(){$('n').textContent=700-t.value.length;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 t.addEventListener('input',medir);
 $('correo').addEventListener('input',function(){$('cajaPermiso').hidden=!this.value.trim()});
 function falla(m,c){$('aviso').textContent=m;if(c)$(c).focus()}
