@@ -12,7 +12,7 @@ window.__startFlipbook = (PAGES) => {
   // en blanco que no existen en el PDF: una a la izquierda de la portada (índice 0,
   // nunca visible: la portada la anima .cover-sequence) y otra a la izquierda de
   // la contraportada, que en doble página se oculta y la contraportada se centra.
-  const V = '20261218a'; // al cambiar páginas, subir: /pages/* se cachea como immutable
+  const V = '202612231104'; // al cambiar páginas, subir: /pages/* se cachea como immutable
   const pageFile = (n) => PAGES[`page-${String(n).padStart(2, '0')}`];
   const interior = Array.from({ length: PDF_TOTAL_PAGES - 1 }, (_, i) => i + 1); // 1…49
   const pageImages = [PAGES.blank, ...interior.map(pageFile), ...(BACK_ALONE ? [PAGES.blank] : []), pageFile(PDF_TOTAL_PAGES)];
