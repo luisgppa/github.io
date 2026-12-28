@@ -116,7 +116,7 @@ body.touring .hd{display:none}
   <div class="ib pan">
     <button class="x" id="ix" aria-label="Cerrar">×</button>
     <h2 id="ih">Programa de la sala</h2>
-    <p>Sala Polifuncional 2 del Menador Espai Cultural, con las medidas del plano municipal: pared larga de 22,20 m, izquierda de 6,30, derecha de 7,91 y techo a 3,45 m. Las obras, los textos y las peanas están en las posiciones del plano de montaje. En esta variante los dos muros móviles van junto a la pared larga y se pasa de un ámbito a otro por la pared de la entrada, donde van los dieciséis carteles A2, con pinzas en una cuerda de 16 m.</p>
+    <p>Sala Polifuncional 2 del Menador Espai Cultural, con las medidas del plano municipal: pared larga de 22,20 m, izquierda de 6,30, derecha de 7,91 y techo a 3,45 m. Las obras, los textos y las peanas están en las posiciones del plano de montaje. En esta variante los dos muros móviles van junto a la pared larga y se pasa de un ámbito a otro por el lado de la entrada. Allí, otros dos muros móviles, paralelos a la pared, llevan los dieciséis carteles A2: cinco en cada uno y seis en la cuerda que los une.</p>
     <h3>Prólogo y Ámbito I</h3>
     <p>Presentación y dos poemas visuales en la pared izquierda; siete placas en la pared larga; <i>Cenizas y silencio</i> y su poema en el primer muro móvil; <i>Franja de Gaza</i> y <i>En pie</i> en peana.</p>
     <h3>Ámbito II</h3>
@@ -125,7 +125,7 @@ body.touring .hd{display:none}
     <p>Once placas, <i>Con la casa a cuestas</i> y <i>Genocidio</i>. El texto «Habitar la ausencia», en el segundo muro móvil. El libro de artista, en la mesa de 2 m, frente a «Si he de morir», y la pantalla, en la pared del fondo, con cinco sillas.</p>
     <h3>Altura</h3>
     <p>Centro de las obras a 155 cm. En la pared larga, desde los 5,20 m, y en la pared derecha, todo queda entre el cableado (0,90 m) y los fluorescentes (2,20 m).</p>
-    <p class="n">Son supuestos, por confirmar con el Menador: la altura y el grosor de los muros móviles, el aspecto del cableado y los fluorescentes, los focos de carril, el hueco de la pared de abajo y las medidas de peanas, mesa y sillas. Las piezas en peana son modelos 3D aproximados.</p>
+    <p class="n">Son supuestos, por confirmar con el Menador: la altura y el grosor de los muros móviles, el aspecto del cableado y los fluorescentes, los focos de carril, las ventanas, las columnas y el armario contra incendios de la pared de la entrada (medidos en foto) y las medidas de peanas, mesa y sillas. Las piezas en peana son modelos 3D aproximados.</p>
   </div>
 </div>
 
@@ -297,14 +297,20 @@ wall(-.25,1.71,0,HL+.1,{e:mL,d:mX});wall(W,-.25,W+.25,D+.25,{w:mL,d:mX});wall(4.
 {const t=LT/2,cx=W/2,cz=topz(W/2),m=new T.Mesh(new T.BoxGeometry(LT+.3,H,.25),[mX,mX,mTop,mX,mL,mX]);m.position.set(cx-NX*.125,H/2,-(cz-NZ*.125));m.rotation.y=PHI.T;scene.add(m);ray.push(m);ao(cx,cz,LT,'T')}
 // muros móviles
 for(const [x,z0] of [[7.0,3.21],[14.2,3.74]]){const m=box(x-0.06,z0,x+0.06,z0+3.5,0,2.5,[mL,mL,mTop,mL,mL,mL],true);wallsPlan.push([x-0.06,z0,x+0.06,z0+3.5]);ray.push(m);for(const [a,d] of [[x+0.06,'E'],[x-0.06,'W']]){ao(a,z0+1.75,3.5,d);scene.remove(ceil.pop())}}
+// muros móviles 3 y 4, paralelos a la pared de abajo
+for(const x0 of [4.4,13.100000000000001]){const m=box(x0,0.25,x0+3.5,0.37,0,2.5,[mL,mL,mTop,mL,mL,mL],true);wallsPlan.push([x0,0.25,x0+3.5,0.37]);ray.push(m);ao(x0+1.75,0.37,3.5,'N');scene.remove(ceil.pop())}
 // el suelo y el techo siguen la planta real
 const planta=()=>{const q=new T.Shape();q.moveTo(0,0);q.lineTo(W,0);q.lineTo(W,D);q.lineTo(0,HL);q.closePath();return new T.ShapeGeometry(q)};
 const fl=(x1,z1,x2,z2,y,mat)=>{const m=new T.Mesh(new T.PlaneGeometry(x2-x1,z2-z1),mat);m.rotation.x=-PI/2;m.position.set((x1+x2)/2,y,-(z1+z2)/2);scene.add(m);return m};
 const pf=(y,mat)=>{const m=new T.Mesh(planta(),mat);m.rotation.x=-PI/2;m.position.y=y;scene.add(m);return m};
 const floors=[pf(0,std({map:floorT(.25,.25),color:C(0xaaa49b),roughness:.55})),fl(-40,-40,60,50,-.02,std({color:C(0x9c968c)}))];
 ceil.push(pf(H,std({color:C(0xf4f2ee),side:T.BackSide})));
-// hueco de la pared de abajo que marca el plano (sin confirmar)
-{const m=new T.Mesh(new T.PlaneGeometry(21.53-16.66,2.5),std({color:C(0xcfcbc4),roughness:.9}));m.position.set((16.66+21.53)/2,1.25,-.004);m.rotation.y=PI;scene.add(m)}
+// pared de abajo, según la foto del 28-12-2026: ventanas, pilar, columnas de mármol y armario contra incendios (± 30 cm)
+{const vid=bas({color:C(0xe6eef2)}),alu=std({color:C(0x8b9094),roughness:.5}),mar=std({color:C(0x6a4034),roughness:.35}),inx=std({color:C(0xb9b6b0),roughness:.4,metalness:.3}),roj=std({color:C(0xc4241c),roughness:.6});
+  const [a,b]=[16.66,21.53];box(a,0,b,.006,.1,2.9,vid);for(let i=0;i<=4;i++){const x=a+(b-a-.05)*i/4;box(x,0,x+.05,.03,.1,2.9,alu)}for(const y of [.1,2.05,2.85])box(a,0,b,.03,y,y+.05,alu);
+  box(15.66,0,16.6,0.22,0,H,mL,true);
+  for(const [p,q] of [[4.29, 4.97], [8.64, 9.42]])box(p,0,q,.04,0,H,mar);
+  const [e,f,g,h]=[10.57, 11.71, 1.02, 1.79];box(e,0,f,.03,g,h,inx);box(e+.05,.03,e+.17,.034,g+.33,g+.47,roj);box(f-.3,.03,f-.1,.034,g+.33,g+.47,roj);for(const x of [e+.12,e+.33,f-.38])box(x,0,x+.19,.006,2.1,2.36,roj)}
 // cableado (0,90 m) y fluorescentes (2,20 m): pared larga desde 5,20 m y pared derecha
 const inst=new T.Group();scene.add(inst);
 {const tubo=bas({color:0xffffff}),caja=std({color:C(0xe9e7e2),roughness:.6}),can=std({color:C(0xdedbd5),roughness:.7});
@@ -360,6 +366,8 @@ function makeWork(o){const n=o[0],h=o[8]/100,w=o[9]/100,d=o[10]/100,t=o[3];let m
   else if(n===28){m=new T.Group();const b=new T.Mesh(new T.BoxGeometry(w,.08,d),std({map:marbleT,roughness:.3})),c=new T.Mesh(new T.BoxGeometry(w,h-.08,d),std({map:genoT,roughness:.75}));b.position.y=-h/2+.04;c.position.y=.04;m.add(b,c)}
   else m=bx(w,h,d,std({map:steelT(n),roughness:.62,metalness:.35}),mRust);
   m.userData.o=o;return m}
+// cartel colgado de la cuerda, sin pared detrás
+function colgado(src,x,z,w,h,y){const mat=std({color:0xf4efe6,roughness:.85});TL.load(src,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=aniso;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true});box(x-w/2,z-.001,x+w/2,z+.001,y-h/2,y+h/2,std({color:0xf2efe9}));plane(mat,w,h,x,y,z+.003,'N');fixture(x,z+1.15,x,y,z)}
 const cartM=o=>{const m=std({color:0xffffff,roughness:.8});TL.load(`obras/cartelas/${pad(shown(o[0]))}.webp`,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=aniso;m.map=t;m.needsUpdate=true});return m};
 function mural(n,x,z,f,dk,yc){const o=byN(n),m=makeWork(o),[fx,fz]=F[f],[h,w,d]=dims(o),y=yc||(h>1?1.45:1.5),p=FOTO[n];
   m.position.set(x+fx*(d/2+.012),y,-(z+fz*(d/2+.012)));m.rotation.y=PHI[f];scene.add(m);ray.push(m);
@@ -503,23 +511,23 @@ mural(10,6.9400,4.3700,'W',false,1.5);
 cartel('obras/carteles/la-memoria-galeano.webp',7.0600,4.9600,'E',1.0,0.5000,false,1.55);
 cartel('obras/carteles/el-que-investiga.webp',14.1400,5.4900,'W',0.6,1.3333,false,1.55);
 cartel('obras/carteles/habitar-la-ausencia.webp',14.2600,5.4900,'E',1.0,1.0000,false,1.55);
-cartel('obras/carteles/cartel-16.jpg',19.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-15.jpg',18.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-14.jpg',17.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-13.jpg',16.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-12.jpg',15.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-11.jpg',14.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-10.jpg',13.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-09.jpg',12.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-08.jpg',11.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-07.jpg',10.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-06.jpg',9.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-05.jpg',8.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-04.jpg',7.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-03.jpg',6.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-02.jpg',5.8500,0.0000,'N',0.42,1.4143,false,1.55);
-cartel('obras/carteles/cartel-01.jpg',4.8500,0.0000,'N',0.42,1.4143,false,1.55);
-{const cu=std({color:C(0x6b5a45),roughness:.9}),pi=std({color:C(0xb08a5e),roughness:.8});box(4.35,.02,20.35,.026,1.847,1.853,cu);for(const x of [4.85, 5.85, 6.85, 7.85, 8.85, 9.85, 10.85, 11.85, 12.85, 13.85, 14.85, 15.85, 16.85, 17.85, 18.85, 19.85])for(const d of [-.15,.15])box(x+d-.006,.012,x+d+.006,.034,1.812,1.882,pi)}
+cartel('obras/carteles/cartel-05.jpg',7.4567,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-04.jpg',6.8033,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-03.jpg',6.1500,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-02.jpg',5.4967,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-01.jpg',4.8433,0.3700,'N',0.42,1.4143,false,1.55);
+colgado('obras/carteles/cartel-11.jpg',12.7067,0.3100,0.42,0.594,1.55);
+colgado('obras/carteles/cartel-10.jpg',12.1033,0.3100,0.42,0.594,1.55);
+colgado('obras/carteles/cartel-09.jpg',10.1700,0.3100,0.42,0.594,1.55);
+colgado('obras/carteles/cartel-08.jpg',9.5500,0.3100,0.42,0.594,1.55);
+colgado('obras/carteles/cartel-07.jpg',8.9300,0.3100,0.42,0.594,1.55);
+colgado('obras/carteles/cartel-06.jpg',8.3100,0.3100,0.42,0.594,1.55);
+cartel('obras/carteles/cartel-16.jpg',16.1567,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-15.jpg',15.5033,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-14.jpg',14.8500,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-13.jpg',14.1967,0.3700,'N',0.42,1.4143,false,1.55);
+cartel('obras/carteles/cartel-12.jpg',13.5433,0.3700,'N',0.42,1.4143,false,1.55);
+{const cu=std({color:C(0x6b5a45),roughness:.9}),pi=std({color:C(0xb08a5e),roughness:.8});box(7.9,0.307,13.100000000000001,0.313,1.847,1.853,cu);for(const x of [8.31, 8.93, 9.55, 10.17, 12.103, 12.707])for(const d of [-.15,.15])box(x+d-.006,0.300,x+d+.006,0.326,1.812,1.882,pi)}
 peana(11,3.3,3.7,'S',0.9,0.36,0.36);
 peana(31,4.5,3.7,'S',0.9,0.32,0.32);
 peana(12,9.9,4.1,'S',0.9,0.42,0.32);
@@ -606,7 +614,7 @@ function unpin(){pin=null;pinT=0;card.classList.remove('pin');document.body.clas
 $('#tp').addEventListener('click',()=>tourGo(tourI-1));$('#tn').addEventListener('click',()=>tourGo(tourI+1));$('#tx').addEventListener('click',()=>tourOn(false));
 $('#ui').addEventListener('click',()=>document.body.classList.remove('clean'));
 
-const V=[['Entrada',2.6,-.5,.02,0],['Prólogo',3.4,3,-1.35,0],['Eje',4.4,1.5,PI/2,0],['Ámbito I',4.6,2.2,.02,0],['Ámbito II',10.6,1.2,.02,0],['Ámbito III',14.9,3.3,.95,0],['Carteles',5.2,2.5,1.95,0],['Pantalla',18.3,5.7,PI/2,0],['Epílogo',16.6,1.3,.75,-.15]];
+const V=[['Entrada',2.6,-.5,.02,0],['Prólogo',3.4,3,-1.35,0],['Eje',4.4,1.5,PI/2,0],['Ámbito I',4.6,2.2,.02,0],['Ámbito II',10.6,1.2,.02,0],['Ámbito III',14.9,3.3,.95,0],['Carteles',10.5,3.6,PI,0],['Pantalla',18.3,5.7,PI/2,0],['Epílogo',16.6,1.3,.75,-.15]];
 const nav=$('#views');
 nav.innerHTML='<button class="pan" data-v="g">Visita guiada</button>'+V.map((v,i)=>`<button class="pan" data-v="${i}" aria-pressed="${i?'false':'true'}">${v[0]}</button>`).join('')+'<button class="pan" data-v="p" aria-pressed="false">Planta</button><button class="pan" data-v="c">Cableado: sí</button><button class="pan" data-v="i">Programa</button><button class="pan" data-v="snd">Sonido: sí</button><button class="pan" data-v="fs">Pantalla completa</button><button class="pan" data-v="h">Ocultar controles</button>';
 function mark(i){nav.querySelectorAll('button').forEach(b=>{if(!['i','g','fs','h','snd','c'].includes(b.dataset.v))b.setAttribute('aria-pressed',String(b.dataset.v===String(i)||(b.dataset.v==='p'&&plan)))})}
