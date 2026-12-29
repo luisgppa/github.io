@@ -1,5 +1,5 @@
 (() => {
-  const V = '20261214b'; // al cambiar páginas, subir aquí y en index.html: /pages/* se cachea como immutable
+  const V = '20261229a'; // al cambiar páginas, subir aquí y en index.html: /pages/* se cachea como immutable
   const PAGES = new Proxy({}, { get: (_, k) => `pages/${k}.webp?v=${V}` });
   'use strict';
 
