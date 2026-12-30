@@ -521,7 +521,7 @@ const scr=(()=>{const c=document.createElement('canvas');c.width=640;c.height=36
 const scrMat=bas({map:scr.tx,color:0xd4d4d4,toneMapped:false});box(17.45,.17,18.55,.22,1.04,1.68,mBlk,true);box(17.96,.14,18.04,.17,.02,1.3,mFix);box(17.65,.05,18.35,.5,0,.02,mBlk);const scrMesh=plane(scrMat,1.07,.602,18,1.36,.224,'N');
 const scrIco=plane(bas({map:cv(256,256,(g,w,h)=>{g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(w/2,h/2,118,0,2*PI);g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.moveTo(98,70);g.lineTo(98,186);g.lineTo(194,128);g.closePath();g.fill()}),transparent:true,depthWrite:false,toneMapped:false}),.2,.2,18,1.36,.23,'N');scrIco.visible=false;
 // vídeo del libro: suena según lo cerca que estés de la pantalla (muy bajo fuera de la cámara)
-const vid=document.createElement('video');vid.src='../paisajes-de-guerra/sala-3d/obras/libro-y-poema.mp4?v=20261228p';vid.loop=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';
+const vid=document.createElement('video');vid.src='../paisajes-de-guerra/sala-3d/obras/libro-y-poema.mp4?v=20261230a';vid.loop=true;vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='metadata';
 let vOK=false,soundOn=true,actv=false,sndHint=false,uPause=false;
 vid.addEventListener('playing',()=>{if(!vOK){const vt=new T.VideoTexture(vid);vt.encoding=T.sRGBEncoding;scrMat.map=vt;scrMat.needsUpdate=true;vOK=true}});
 function vidTick(){const inside=px>15.4&&px<20.6&&pz>0&&pz<4.4;
